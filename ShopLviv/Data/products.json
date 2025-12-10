@@ -38,6 +38,17 @@
               "Height": "175",
               "Size": "M"
             }
+          },
+          {
+            "guid": "d176a283-c67b-4da4-86e9-53f7f7f505eb",
+            "name": "hhh",
+            "price": 0,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "M"
+            }
           }
         ]
       }

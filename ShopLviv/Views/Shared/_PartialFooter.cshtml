@@ -1,0 +1,79 @@
+﻿@using ShopLviv.Core
+<section class="footer">
+    <div class="padding-global">
+        <div class="container-medium">
+            <div class="footer-wrapper">
+                <div class="footer-left">
+                    <a href="/" class="footer-logo w-inline-block">
+                        <div class="logo-footer w-embed">
+                            <svg width="247" height="11" viewbox="0 0 247 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12.607 0.187304H14.3359L11.195 10.2729H9.72539L7.17518 3.76048L4.6826 10.2729H3.21298L0 0.187304H1.75777L4.03424 7.63623L6.8582 0.331384H7.47774L10.3737 7.63623L12.607 0.187304Z" fill="currentcolor"></path>
+                                <path d="M68.6785 0.187304H70.4939L66.5605 10.2729H65.0188L60.999 0.187304H62.8288L65.7825 7.90998L68.6785 0.187304Z" fill="currentcolor"></path>
+                                <path d="M124.041 0.187304H125.77L122.629 10.2729H121.159L118.609 3.76048L116.117 10.2729H114.647L111.434 0.187304H113.192L115.468 7.63623L118.292 0.331384H118.912L121.808 7.63623L124.041 0.187304Z" fill="currentcolor"></path>
+                                <path d="M150.531 10.4602C149.004 10.4602 147.736 9.96552 146.727 8.97618C145.719 7.97722 145.214 6.72853 145.214 5.2301C145.214 3.73167 145.719 2.48778 146.727 1.49843C147.736 0.499477 149.004 0 150.531 0C152.058 0 153.326 0.499477 154.335 1.49843C155.343 2.48778 155.847 3.73167 155.847 5.2301C155.847 6.20984 155.617 7.10314 155.156 7.90998C154.704 8.70723 154.07 9.33157 153.254 9.78302C152.447 10.2345 151.539 10.4602 150.531 10.4602ZM147.937 7.83794C148.629 8.52953 149.493 8.87532 150.531 8.87532C151.578 8.87532 152.442 8.52953 153.124 7.83794C153.816 7.13676 154.162 6.26747 154.162 5.2301C154.162 4.19272 153.816 3.32824 153.124 2.63666C152.442 1.93547 151.578 1.58488 150.531 1.58488C149.493 1.58488 148.629 1.93547 147.937 2.63666C147.246 3.32824 146.9 4.19272 146.9 5.2301C146.9 6.26747 147.246 7.13676 147.937 7.83794Z" fill="currentcolor"></path>
+                                <path d="M188.428 10.2729H186.743L185.561 2.96805L182.291 10.1144H181.873L178.588 2.96805L177.406 10.2729H175.72L177.363 0.187304H178.991L182.074 7.04551L185.158 0.187304H186.8L188.428 10.2729Z" fill="currentcolor"></path>
+                                <path d="M215.931 10.2729L215.052 8.08288H210.557L209.693 10.2729H207.935L211.998 0.187304H213.554L217.718 10.2729H215.931ZM212.79 2.3485L211.133 6.59886H214.476L212.79 2.3485Z" fill="currentcolor"></path>
+                                <path d="M244.561 0.187304H246.189V10.2729H244.791L239.561 3.0689V10.2729H237.933V0.187304H239.431L244.561 7.27603V0.187304Z" fill="currentcolor"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M40.0572 8.08288L40.9361 10.2729H42.7227L38.5588 0.187304H37.0027L32.9397 10.2729H34.6975L35.5619 8.08288L36.1383 6.59886L37.7952 2.3485L39.4809 6.59886L40.0572 8.08288Z" fill="currentcolor"></path>
+                            </svg>
+                        </div>
+                    </a>
+                    <div class="footer-nav-columns">
+                        <div class="footer-column">
+                            <p class="footer-column-title">Навігація</p>
+                            <a href="/" class="footer-link">ГОЛОВНА</a>
+                            <a href="/Catalog/Index/2" class="footer-link">КАТАЛОГ</a>
+                            <a href="#" class="footer-link">ПРО НАС</a>
+                            <a href="#" class="footer-link">ДОСТАВКА</a>
+                            <a href="#" class="footer-link">ДОПОМОГА</a>
+                            <a href="#" class="footer-link">КОНТАКТИ</a>
+                        </div>
+                        <div class="footer-column">
+                            <p class="footer-column-title">Категорії</p>
+                            @{
+                                var sortedCategories = ViewBag.Categories as List<CategoryInfo>;
+                            }
+                            @foreach (var cat in sortedCategories)
+                            {
+                                <a href="/Catalog/Index/@cat.Id" class="footer-link">@cat.Name.ToUpper()</a>
+                            }
+                            </div>
+                    </div>
+                </div>
+                <div class="footer-left footer-right">
+                    <p class="footer-contact-title">Зв’язатися з нами</p>
+                    <div class="footer-contact-list">
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-left">
+                                <p class="footer-contact-type">instagram</p>
+                                <a href="#" class="footer-contact-value">@@Wavwoman</a>
+                            </div>
+                            <p class="footer-contact-number">01</p>
+                        </div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-left">
+                                <p class="footer-contact-type">telegram</p>
+                                <a href="#" class="footer-contact-value">@@Wavwoman</a>
+                            </div>
+                            <p class="footer-contact-number">02</p>
+                        </div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-left">
+                                <p class="footer-contact-type">Phone</p>
+                                <a href="tel:+380(66)4257169" class="footer-contact-value">+380 (66) 425 71 69</a>
+                            </div>
+                            <p class="footer-contact-number">03</p>
+                        </div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-left">
+                                <p class="footer-contact-type">MAIL</p>
+                                <a href="mailto:Wavwoman@gmail..com" class="footer-contact-value">Wavwoman@gmail..com</a>
+                            </div>
+                            <p class="footer-contact-number">01</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
