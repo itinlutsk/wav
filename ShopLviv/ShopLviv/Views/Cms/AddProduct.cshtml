@@ -1,0 +1,121 @@
+﻿@using ShopLviv.Core
+@model List<ProductModel>
+
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdm.cshtml";
+
+}
+
+<!-- Content wrapper -->
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="row g-6">
+
+
+            <!-- Form controls -->
+            <div class="col-md-12">
+                <div class="card">
+                    <h5 class="card-header">Додати товар</h5>
+                    <form class="form-repeater" method="post" action="/Cms/AddProduct" enctype="multipart/form-data">
+
+                        <input type="hidden" id="uploadedFile" name="uploadedFile" />
+
+
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <label for="exampleFormControlInput1" class="form-label">Назва товару</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="name" name="name" required />
+
+                            </div>
+                            <div class="mb-4">
+                                <div class="row">
+                                    <div class="col-12 col-md-4">
+                                        <label for="exampleFormControlInput1" class="form-label">Виробник</label>
+                                        <input type="text" class="form-control" id="brand" name="brand" />
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label for="exampleFormControlInput2" class="form-label">Артикул</label>
+                                        <input type="text" class="form-control" id="article" name="article" />
+                                    </div>
+                                    <div class="col-12 col-md-4">
+
+                                        <label for="exampleFormControlInput1" class="form-label">Ціна</label>
+                                        <input type="number" min="0"
+                                               class="form-control"
+                                               id="price" name="price" required />
+
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="mb-4">
+                                <label for="exampleFormControlSelect1" class="form-label">Категорія</label>
+                                <select class="form-select" id="categoryId" name="categoryId" aria-label="Default select example">
+
+                                    @{
+                                        var sortedCategories = ViewBag.Categories as List<CategoryInfo>;
+                                    }
+                                    @foreach (var cat in sortedCategories)
+                                    {
+                                        if (cat.FullName.Contains("/"))
+                                        {
+                                            // Підраховуємо глибину вкладеності
+                                            var depth = cat.FullName.Count(c => c == '/');
+                                            var prefix = new string('–', depth); // Наприклад: "–" або "––"
+                                            <option value="@cat.Id">@prefix @cat.FullName</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@cat.Id">🧩 @cat.FullName</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+
+
+                                <label for="TagifyBasic" class="form-label">Основні параметри</label>
+                                <input id="TagifyBasic" class="form-control" name="TagifyBasic" value="Довжина 170см ( приклад )" />
+
+                                <!--/ Tagify -->
+                            </div>
+                            <div class="mb-4">
+                                <div>
+                                    <label for="exampleFormControlTextarea1" class="form-label">Опис</label>
+                                    <textarea class="form-control" id="text" name="text" rows="5"></textarea>
+                                </div>
+                            </div>
+
+
+                            <div class="mb-4" style="margin-top:30px">
+                                <label for="formFileMultiple" class="form-label">Фото</label>
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy" />
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy"/>
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy"/>
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy"/>
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy"/>
+                            </div>
+                            <div class="mb-4">
+                                <button type="submit" class="btn btn-primary mt-xl-6">
+                                    <i class="i" icon-base ti tabler-plus me-1"></i>
+                                    <span class="align-middle">Додати</span>
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / Content -->
+</div>
+<!-- Content wrapper -->
+

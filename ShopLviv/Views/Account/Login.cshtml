@@ -1,0 +1,203 @@
+﻿@{
+    Layout = null;
+}
+
+<!doctype html>
+
+<html lang="uk"
+      class="layout-wide customizer-hide"
+      dir="ltr"
+      data-skin="default"
+      data-assets-path="../../Template/admin/"
+      data-template="vertical-menu-template"
+      data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>Вхід</title>
+
+    <meta name="description" content="" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="~/favicon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+
+    <link rel="stylesheet" href="../../Template/admin/vendor/fonts/iconify-icons.css" />
+
+    <!-- Core CSS -->
+    <!-- build:css assets/vendor/css/theme.css  -->
+
+    <link rel="stylesheet" href="../../Template/admin/vendor/libs/node-waves/node-waves.css" />
+
+    <link rel="stylesheet" href="../../Template/admin/vendor/libs/pickr/pickr-themes.css" />
+
+    <link rel="stylesheet" href="../../Template/admin/vendor/css/core.css" />
+    <link rel="stylesheet" href="../../Template/admin/css/demo.css" />
+
+    <!-- Vendors CSS -->
+
+    <link rel="stylesheet" href="../../Template/admin/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <!-- endbuild -->
+    <!-- Vendor -->
+    <link rel="stylesheet" href="../../Template/admin/vendor/libs/form-validation/form-validation.css" />
+
+    <!-- Page CSS -->
+    <!-- Page -->
+    <link rel="stylesheet" href="../../Template/admin/vendor/css/pages/page-auth.css" />
+
+    <!-- Helpers -->
+    <script src="../../Template/admin/vendor/js/helpers.js"></script>
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Template customizer: To hide customizer set displayCustomizer value false in config.js.  -->
+    <script src="../../Template/admin/vendor/js/template-customizer.js"></script>
+
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+
+    <script src="../../Template/admin/js/config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400&display=swap" rel="stylesheet">
+</head>
+
+<body style="font-family: 'Jost', sans-serif !important">
+
+    <!-- Content -->
+
+    <div class="authentication-wrapper authentication-cover">
+        <!-- Logo -->
+        <a href="/" class="app-brand auth-cover-brand">
+            <span class="app-brand-logo demo">
+                <span class="text-primary">
+                    @*<svg width="32" height="22" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M0.00172773 0V6.85398C0.00172773 6.85398 -0.133178 9.01207 1.98092 10.8388L13.6912 21.9964L19.7809 21.9181L18.8042 9.88248L16.4951 7.17289L9.23799 0H0.00172773Z"
+                                  fill="currentColor" />
+                            <path opacity="0.06"
+                                  fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M7.69824 16.4364L12.5199 3.23696L16.5541 7.25596L7.69824 16.4364Z"
+                                  fill="#161616" />
+                            <path opacity="0.06"
+                                  fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M8.07751 15.9175L13.9419 4.63989L16.5849 7.28475L8.07751 15.9175Z"
+                                  fill="#161616" />
+                            <path fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M7.77295 16.3566L23.6563 0H32V6.88383C32 6.88383 31.8262 9.17836 30.6591 10.4057L19.7824 22H13.6938L7.77295 16.3566Z"
+                                  fill="currentColor" />
+                        </svg>*@
+                </span>
+            </span>
+            <span class="app-brand-text demo text-heading fw-bold">
+                <svg width="247" height="11" viewBox="0 0 247 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.607 0.187304H14.3359L11.195 10.2729H9.72539L7.17518 3.76048L4.6826 10.2729H3.21298L0 0.187304H1.75777L4.03424 7.63623L6.8582 0.331384H7.47774L10.3737 7.63623L12.607 0.187304Z" fill="currentcolor"></path>
+                    <path d="M124.041 0.187304H125.77L122.629 10.2729H121.159L118.609 3.76048L116.117 10.2729H114.647L111.434 0.187304H113.192L115.468 7.63623L118.292 0.331384H118.912L121.808 7.63623L124.041 0.187304Z" fill="currentcolor"></path>
+                    <path d="M150.531 10.4602C149.004 10.4602 147.736 9.96552 146.727 8.97618C145.719 7.97722 145.214 6.72853 145.214 5.2301C145.214 3.73167 145.719 2.48778 146.727 1.49843C147.736 0.499477 149.004 0 150.531 0C152.058 0 153.326 0.499477 154.335 1.49843C155.343 2.48778 155.847 3.73167 155.847 5.2301C155.847 6.20984 155.617 7.10314 155.156 7.90998C154.704 8.70723 154.07 9.33157 153.254 9.78302C152.447 10.2345 151.539 10.4602 150.531 10.4602ZM147.937 7.83794C148.629 8.52953 149.493 8.87532 150.531 8.87532C151.578 8.87532 152.442 8.52953 153.124 7.83794C153.816 7.13676 154.162 6.26747 154.162 5.2301C154.162 4.19272 153.816 3.32824 153.124 2.63666C152.442 1.93547 151.578 1.58488 150.531 1.58488C149.493 1.58488 148.629 1.93547 147.937 2.63666C147.246 3.32824 146.9 4.19272 146.9 5.2301C146.9 6.26747 147.246 7.13676 147.937 7.83794Z" fill="currentcolor"></path>
+                    <path d="M188.428 10.2729H186.743L185.561 2.96805L182.291 10.1144H181.873L178.588 2.96805L177.406 10.2729H175.72L177.363 0.187304H178.991L182.074 7.04551L185.158 0.187304H186.8L188.428 10.2729Z" fill="currentcolor"></path>
+                    <path d="M215.931 10.2729L215.052 8.08288H210.557L209.693 10.2729H207.935L211.998 0.187304H213.554L217.718 10.2729H215.931ZM212.79 2.3485L211.133 6.59886H214.476L212.79 2.3485Z" fill="currentcolor"></path>
+                    <path d="M244.561 0.187304H246.189V10.2729H244.791L239.561 3.0689V10.2729H237.933V0.187304H239.431L244.561 7.27603V0.187304Z" fill="currentcolor"></path>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M40.0572 8.08288L40.9361 10.2729H42.7227L38.5588 0.187304H37.0027L32.9397 10.2729H34.6975L35.5619 8.08288L36.1383 6.59886L37.7952 2.3485L39.4809 6.59886L40.0572 8.08288Z" fill="currentcolor"></path>
+                    <path d="M73.607 0.187304H75.3359L72.195 10.2729H70.7254L68.1752 3.76048L65.6826 10.2729H64.213L61 0.187304H62.7578L65.0342 7.63623L67.8582 0.331383H68.4777L71.3737 7.63623L73.607 0.187304Z" fill="currentcolor"></path>
+                </svg>
+            </span>
+        </a>
+        <!-- /Logo -->
+        <div class="authentication-inner row m-0">
+            <!-- /Left Text -->
+            <div class="d-none d-xl-flex col-xl-8 p-0">
+                <div class="auth-cover-bg d-flex justify-content-center align-items-center">
+                    <img src="../../Template/admin/img/illustrations/auth-register-illustration-light.png"
+                         alt="auth-login-cover"
+                         class="my-5 auth-illustration"
+                         data-app-light-img="illustrations/auth-register-illustration-light.png"
+                         data-app-dark-img="illustrations/auth-register-illustration-dark.png" />
+                    <img src="../../Template/admin/img/illustrations/bg-shape-image-light.png"
+                         alt="auth-login-cover"
+                         class="platform-bg"
+                         data-app-light-img="illustrations/bg-shape-image-light.png"
+                         data-app-dark-img="illustrations/bg-shape-image-dark.png" />
+                </div>
+            </div>
+            <!-- /Left Text -->
+            <!-- Login -->
+            <div class="d-flex col-12 col-xl-4 align-items-center authentication-bg p-sm-12 p-6">
+                <div class="w-px-400 mx-auto mt-12 pt-5">
+                    <h4 class="mb-6">Введіть данні для входу</h4>
+                    @*<p class="mb-6">Введіть данні для входу</p>*@
+
+                    <form id="formAuthentication" class="mb-6" method="POST" action="/Account/Login">
+                        <div class="mb-6 form-control-validation">
+                            <label for="email" class="form-label">Login</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="email_username"
+                                   name="email_username"
+                                   placeholder="Введіть дані"
+                                   autofocus required />
+                        </div>
+                        <div class="mb-6 form-password-toggle form-control-validation">
+                            <label class="form-label" for="password">Password</label>
+                            <div class="input-group input-group-merge">
+                                <input type="password"
+                                       id="password"
+                                       class="form-control"
+                                       name="password"
+                                       placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
+                                       aria-describedby="password" />
+                                <span class="input-group-text cursor-pointer"><i class="icon-base ti tabler-eye-off"></i></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary d-grid w-100">Вхід</button>
+                    </form>
+
+
+                </div>
+            </div>
+            <!-- /Login -->
+        </div>
+    </div>
+
+    <!-- / Content -->
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/theme.js -->
+
+    <script src="../../Template/admin/vendor/libs/jquery/jquery.js"></script>
+
+    <script src="../../Template/admin/vendor/libs/popper/popper.js"></script>
+    <script src="../../Template/admin/vendor/js/bootstrap.js"></script>
+    <script src="../../Template/admin/vendor/libs/node-waves/node-waves.js"></script>
+
+    <script src="../../Template/admin/vendor/libs/algolia/autocomplete-js.js"></script>
+
+    <script src="../../Template/admin/vendor/libs/pickr/pickr.js"></script>
+
+    <script src="../../Template/admin/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="../../Template/admin/vendor/libs/hammer/hammer.js"></script>
+
+    <script src="../../Template/admin/vendor/libs/i18n/i18n.js"></script>
+
+    <script src="../../Template/admin/vendor/js/menu.js"></script>
+
+    <!-- endbuild -->
+    <!-- Vendors JS -->
+    <script src="../../Template/admin/vendor/libs/form-validation/popular.js"></script>
+    <script src="../../Template/admin/vendor/libs/form-validation/bootstrap5.js"></script>
+    <script src="../../Template/admin/vendor/libs/form-validation/auto-focus.js"></script>
+
+    <!-- Main JS -->
+
+    <script src="../../Template/admin/js/main.js"></script>
+
+    <!-- Page JS -->
+    <script src="../../Template/admin/js/pages-auth.js"></script>
+</body>
+</html>

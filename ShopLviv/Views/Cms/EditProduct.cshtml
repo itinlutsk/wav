@@ -1,0 +1,171 @@
+﻿@using ShopLviv.Core
+@model ProductDto
+@using System.Text.RegularExpressions
+@using Newtonsoft.Json
+@{
+    Layout = "~/Views/Shared/_LayoutAdm.cshtml";
+}
+
+<!-- Content wrapper -->
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="row g-6">
+            <!-- Form controls -->
+            <div class="col-md-12">
+                <div class="card">
+                    <h5 class="card-header">Редагувати товар</h5>
+
+
+                    <form class="form-repeater" method="post" action="/Cms/EditProduct" enctype="multipart/form-data">
+
+                        <input type="hidden" name="Id" value="@Model.Guid" />
+
+                        <div class="card-body">
+
+                            <!-- Назва товару -->
+                            <div class="mb-4">
+                                <label class="form-label">Назва товару</label>
+                                <input type="text"
+                                       class="form-control"
+                                       name="Name"
+                                       value="@Model.Name"
+                                       required />
+                            </div>
+
+                            <!-- Категорія + Ціна -->
+                            <div class="row">
+                                <div class="col-12 col-md-6 mb-4">
+                                    <label class="form-label">Категорія</label>
+                                    <select class="form-select" name="CategoryId">
+
+                                        @{
+                                            var sorted = ViewBag.Categories as List<CategoryInfo>;
+                                        }
+
+                                        @foreach (var cat in sorted)
+                                        {
+                                            var selected = cat.Id == Model.CategoryId ? "selected" : "";
+                                            if (cat.FullName.Contains("/"))
+                                            {
+                                                var depth = cat.FullName.Count(c => c == '/');
+                                                var prefix = new string('–', depth);
+
+                                                <option value="@cat.Id" @selected>@prefix @cat.FullName</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@cat.Id" @selected>🧩 @cat.FullName</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="col-12 col-md-6 mb-4">
+                                    <label class="form-label">Ціна / 0 🚫</label>
+                                    <input type="number"
+                                           min="0"
+                                           class="form-control"
+                                           name="Price"
+                                           value="@Model.Price"
+                                           required />
+                                </div>
+                            </div>
+
+                            <!-- Основні параметри моделі -->
+                            <div class="mb-4">
+                                <label class="form-label">Основні параметри моделі (param)</label>
+                                <input class="form-control"
+                                       id="TagifyBasic"
+                                       name="TagifyBasic"
+                                       value="@Model.Wav.Param" />
+                            </div>
+
+                            <!-- Висота + Розмір -->
+                            <div class="row">
+                                <div class="col-12 col-md-6 mb-4">
+                                    <label class="form-label">Висота моделі (height)</label>
+                                    <input type="number"
+                                           min="0"
+                                           class="form-control"
+                                           name="Height"
+                                           value="@Model.Wav.Height"
+                                           required />
+                                </div>
+
+                                <div class="col-12 col-md-6 mb-4">
+                                    <label class="form-label">Розмір на моделі (size)</label>
+                                    <select class="form-select" name="Size">
+
+                                        <option value="XS" @(Model.Wav.Size == "XS" ? "selected" : "")>XS</option>
+                                        <option value="S" @(Model.Wav.Size == "S" ? "selected" : "")>S</option>
+                                        <option value="M" @(Model.Wav.Size == "M" ? "selected" : "")>M</option>
+                                        <option value="L" @(Model.Wav.Size == "L" ? "selected" : "")>L</option>
+                                        <option value="XL" @(Model.Wav.Size == "XL" ? "selected" : "")>XL</option>
+
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Кнопка -->
+                            <div class="mb-4">
+                                <button type="submit" class="btn btn-primary mt-xl-6">                                   
+                                    <span class="align-middle">Оновити</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+
+                    <div class="card-body">
+                        <div class="mb-4" style="margin-top:30px">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                var imagePath = $"/Images/Products/{Model.Guid}/{i}.png";
+                                var serverPath = Server.MapPath(imagePath);
+
+                                if (System.IO.File.Exists(serverPath))
+                                {
+                                    <div class="mb-2 mt-2 d-flex align-items-center gap-3">
+                                        <img src="@imagePath" class="img-thumbnail" style="max-height: 150px;" />
+                                        <form action="/Cms/DeletePhoto" method="post">
+                                            <input type="hidden" name="productId" value="@Model.Guid" />
+                                            <input type="hidden" name="photoNumber" value="@i" />
+                                            <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
+                                        </form>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <form id="addPhotoForm" action="/Cms/AddPhoto" method="post" enctype="multipart/form-data">
+                                        <input type="hidden" name="productId" value="@Model.Guid" />
+                                        <input class="form-control mt-2" type="file" id="addPhoto" name="fileMy" />
+                                    </form>
+
+                                    <script>
+                                        const fileInput = document.getElementById("addPhoto");
+                                        const form = document.getElementById("addPhotoForm");
+
+                                        if (fileInput && form) {
+                                            fileInput.addEventListener("change", function () {
+                                                if (this.files.length > 0) {
+                                                    form.submit();
+                                                }
+                                            });
+                                        }
+                                    </script>
+                                }
+                            }
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / Content -->
+</div>
+<!-- Content wrapper -->

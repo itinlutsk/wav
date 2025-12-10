@@ -1,0 +1,46 @@
+{
+  "?xml": {
+    "@version": "1.0",
+    "@encoding": "UTF-8"
+  },
+  "!DOCTYPE": {
+    "@name": "yml_catalog",
+    "@system": "shops.dtd"
+  },
+  "yml_catalog": {
+    "@date": "2025-04-16 11:40:01",
+    "shop": {
+      "name": "Wav Wooman",
+      "company": "Wav Wooman",
+      "url": "",
+      "email": "Wavwoman@gmail.com",
+      "categories": {
+        "category": [
+          {
+            "@id": "2",
+            "#cdata-section": "Боді"
+          },
+          {
+            "@id": "3",
+            "#cdata-section": "Труси"
+          }
+        ]
+      },
+      "offers": {
+        "offer": [
+          {
+            "guid": "3fea6ca9-cc33-4a14-9b49-2fec868c0733",
+            "name": "Bodysuits long Sleeve",
+            "price": 1010,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "M"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

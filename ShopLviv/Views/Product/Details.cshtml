@@ -1,0 +1,380 @@
+﻿@using ShopLviv.Core
+@using System.Text.RegularExpressions;
+@model ProductModel
+
+@{
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    <style type="text/css">
+        /* Контейнер картки */
+        .swiper-slide {
+            display: flex;
+        }
+
+        .product__card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Фото */
+        .product__card--thumbnail {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product__card--thumbnail__img {
+            width: 100%;
+            height: 200px; /* фіксована висота для всіх фото */
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Контент картки */
+        .product__card--content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+        }
+
+        /* Блок з назвою і ціною */
+        .product__card--info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Назва товару */
+        .product__card--title {
+            margin-bottom: 20px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: 6em;
+        }
+
+        /* Ціна */
+        .product__card--price {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Кнопка внизу */
+        .product__card--footer {
+            margin-top: auto;
+        }
+
+        /* Адаптив для мобільних */
+        @@media (max-width: 768px) {
+            .product__card--thumbnail__img {
+                height: 150px;
+            }
+
+            .product__card--title {
+                font-size: 14px;
+                min-height: 2.8em;
+            }
+        }
+    </style>
+
+}
+
+@section ScriptTop
+{
+
+    <title>@ViewBag.Title</title>
+    <meta name="description" content="@ViewBag.MetaDescription" />
+}
+
+<main class="main__content_wrapper">
+
+    <!-- Start breadcrumb section -->
+    <section class="breadcrumb__section breadcrumb__bg">
+        <div class="container">
+            <div class="row row-cols-1">
+                <div class="col">
+                    <div class="breadcrumb__content text-center">
+                        <ul class="breadcrumb__content--menu d-flex justify-content-center">
+                            <li class="breadcrumb__content--menu__items"><a href="/">Головна</a></li>
+                            <li class="breadcrumb__content--menu__items"><span>Товар</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End breadcrumb section -->
+    <!-- Start product details section -->
+    <section class="product__details--section section--padding">
+        <div class="container">
+            <div class="row row-cols-lg-2 row-cols-md-2">
+                <div class="col">
+                    <div class="product__details--media">
+                        <div class="single__product--preview  swiper mb-25">
+                            <div class="swiper-wrapper">
+                                @foreach (var img in Model.Images)
+                                {
+                                    <div class="swiper-slide">
+                                        <div class="product__media--preview__items">
+                                            <a class="product__media--preview__items--link glightbox" data-gallery="product-media-preview" href="@img">
+
+                                                <img class="product__media--preview__items--img" src="@img" style="max-height:500px !important; width:auto !important; margin:0 auto !important" alt="product-media-img">
+
+                                            </a>
+                                            <div class="product__media--view__icon">
+                                                <a class="product__media--view__icon--link glightbox" href="@img" data-gallery="product-media-zoom">
+                                                    <svg class="product__items--action__btn--svg" xmlns="http://www.w3.org/2000/svg" width="22.51" height="22.443" viewBox="0 0 512 512"><path d="M221.09 64a157.09 157.09 0 10157.09 157.09A157.1 157.1 0 00221.09 64z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"></path><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M338.29 338.29L448 448"></path></svg>
+                                                    <span class="visually-hidden">product view</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="single__product--nav swiper">
+                            <div class="swiper-wrapper">
+                                @foreach (var img in Model.Images)
+                                {
+                                    <div class="swiper-slide">
+                                        <div class="product__media--nav__items">
+                                            <img class="product__media--nav__items--img" src="@img" alt="@Model.Name" />
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <div class="swiper__nav--btn swiper-button-next">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=" -chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <div class="swiper__nav--btn swiper-button-prev">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=" -chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="product__details--info">
+
+                        <h2 class="product__details--info__title mb-15">
+                            @Model.Name
+
+                        </h2>
+                        @{
+
+                            var price = Convert.ToDecimal(@Model.Price);
+                            var discount = @Model.Discount;
+                            var finalPrice = price - (price * discount / 100);
+
+                        }
+                        <div class="product__details--info__price mb-12">
+                            @if (@Model.Discount == 0)
+                            {
+                                <span class="current__price">@Model.Price грн</span>
+                            }
+                            else
+                            {
+
+                                <span class="current__price">@finalPrice грн</span>
+                                <span class="old__price">@Model.Price грн</span>
+                            }
+                        </div>
+                        <div class="product__variant--list mb-15">
+                            <div class="product__details--info__meta">
+                                <p class="product__details--info__meta--list"><strong>Код товару:</strong>  <span> @Model.Id</span> </p>
+
+                            </div>
+                        </div>
+                        @if (@Model.Vendor != null)
+                        {
+                            <div class="product__variant--list mb-15">
+                                <div class="product__details--info__meta">
+                                    <p class="product__details--info__meta--list"><strong>Виробник:</strong>  <span> @Model.Vendor</span> </p>
+
+                                </div>
+                            </div>
+                        }
+
+                        <div class="product__variant">
+
+
+                            @*<div class="product__variant--list quantity d-flex align-items-center mb-20">
+                                    <div class="quantity__box">
+                                        <button type="button" class="quantity__value quickview__value--quantity decrease" aria-label="quantity value" value="Decrease Value">-</button>
+                                        <label>
+                                            <input type="number" class="quantity__number quickview__value--number" value="1" data-counter />
+                                        </label>
+                                        <button type="button" class="quantity__value quickview__value--quantity increase" aria-label="quantity value" value="Increase Value">+</button>
+                                    </div>
+                                    <button class="primary__btn quickview__cart--btn" type="submit">Add To Cart</button>
+                                </div>*@
+                            @*<div class="product__variant--list mb-15">
+                                   <input type="" />
+                                    <button class="variant__buy--now__btn primary__btn" type="submit">Купити в 1 клік</button>
+                                </div>*@
+
+                            <div class="newsletter__subscribe" style="margin-top:30px !important">
+                                <form class="newsletter__subscribe--form" action="/Product/SendOrder" method="post">
+                                    <label>
+                                        <input type="hidden" name="id" id="id" value="@Model.Id" />
+                                        <input class="newsletter__subscribe--input" name="phone" id="phone" pattern="^\+38\s\d{3}\s\d{3}\s\d{2}\s\d{2}$"
+                                               placeholder="+38 ___ ___ __ __" required type="text">
+
+                                    </label>
+                                    <button class="newsletter__subscribe--button" type="submit">Замовити в 1 клік</button>
+                                </form>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End product details section -->
+    <!-- Start product details tab section -->
+    <section class="product__details--tab__section section--padding">
+        <div class="container">
+            <div class="row row-cols-1">
+                <div class="col">
+                    <ul class="product__tab--one product__details--tab d-flex mb-30">
+
+                        <li class="product__details--tab__list active" data-toggle="tab" data-target="#description">Опис</li>
+                        <li class="product__details--tab__list" data-toggle="tab" data-target="#reviews">Характеристики</li>
+                        @*<li class="product__details--tab__list" data-toggle="tab" data-target="#information">Additional Info</li>*@
+                    </ul>
+                    <div class="product__details--tab__inner border-radius-10">
+                        <div class="tab_content">
+                            <div id="description" class="tab_pane active show">
+                                <div class="product__tab--content">
+                                    <div class="product__tab--content__step mb-30">
+
+                                        <p class="product__tab--content__desc">@Html.Raw(Model.Description)</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div id="reviews" class="tab_pane">
+                                <div class="product__reviews">
+                                    <div class="product__reviews--header">
+
+                                        @if (Model.Params?.Any() == true)
+                                        {
+                                            <div class="reviews__ratting d-flex align-items-center">
+                                                <ul class="rating">
+                                                    @foreach (var param in Model.Params)
+                                                    {
+
+                                                        <li class="rating__list p-3">@param.Value</li>
+
+                                                    }
+                                                </ul>
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End product details tab section -->
+    <!-- Start product section -->
+    <section class="product__section section--padding ">
+        <div class="container">
+            <div class="section__heading border-bottom mb-30">
+                <h2 class="section__heading--maintitle">Схожі <span> товари</span></h2>
+            </div>
+            <div class="product__section--inner pb-15 product__swiper--activation swiper">
+                <div class="swiper-wrapper">
+
+                    @{
+                        var similar = ViewData["SimilarProducts"] as List<ProductModel>;
+                    }
+
+                    @if (similar != null && similar.Any())
+                    {
+                        foreach (var t in similar)
+                        {
+                            var profileImagePath = "~/Images/Product/" + t.Id + "/1.jpg";
+                            var profileImagePathSecond = "~/Images/Product/" + t.Id + "/2.jpg";
+                            var defaultImagePath = "~/Template/site/assets/img/no.jpg";
+                            var fileExists = System.IO.File.Exists(Server.MapPath(profileImagePath));
+                            var fileExistsSecond = System.IO.File.Exists(Server.MapPath(profileImagePathSecond));
+                            var itemPrice = Convert.ToDecimal(t.Price);
+                            var itemDiscount = t.Discount != null ? Convert.ToDecimal(t.Discount) : 0;
+                            var itemFinalPrice = itemPrice - (itemPrice * itemDiscount / 100);
+
+                            <div class="swiper-slide">
+                                <article class="product__card">
+                                    <div class="product__card--thumbnail">
+                                        <a class="product__card--thumbnail__link display-block" href="@Url.Action("Details", "Product", new { str = t.Url.ToString().Replace("https://agrolviv.com/goods/", "").TrimEnd('/') })">
+                                            <img class="product__card--thumbnail__img product__primary--img" src="@(fileExists ? Url.Content(profileImagePath) : Url.Content(defaultImagePath))" alt="product-img">
+                                            <img class="product__card--thumbnail__img product__secondary--img" src="@(fileExistsSecond ? Url.Content(profileImagePathSecond) : Url.Content(defaultImagePath))" alt="product-img">
+                                        </a>
+                                        @if (itemDiscount > 0)
+                                        {
+                                            <span class="product__badge">-@itemDiscount%</span>
+                                        }
+                                    </div>
+
+                                    <div class="product__card--content">
+                                        <div class="product__card--info">
+                                            <h3 class="product__card--title">
+                                                <a href="@Url.Action("Details", "Product", new { str = t.Url.ToString().Replace("https://agrolviv.com/goods/", "").TrimEnd('/') })">
+                                                    @t.Name
+                                                </a>
+                                            </h3>
+                                            <div class="product__card--price">
+                                                <span class="current__price">@itemFinalPrice ₴</span>
+                                                @if (itemDiscount > 0)
+                                                {
+                                                    <span class="old__price">@itemPrice ₴</span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="product__card--footer mt-2 mb-4">
+                                            <a class="product__card--btn primary__btn" href="@Url.Action("Details", "Product", new { str = t.Url.ToString().Replace("https://agrolviv.com/goods/", "").TrimEnd('/') })">
+                                                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="...cart icon path..." fill="currentColor" />
+                                                </svg>
+                                                Детальніше
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        }
+                    }
+
+
+
+
+                </div>
+                <div class="swiper__nav--btn swiper-button-next">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=" -chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+                <div class="swiper__nav--btn swiper-button-prev">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=" -chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End product section -->
+
+</main>

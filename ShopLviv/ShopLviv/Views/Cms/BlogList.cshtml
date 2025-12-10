@@ -1,0 +1,78 @@
+﻿@using ShopLviv.Core
+@model List<BlogModel>
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdm.cshtml";
+
+}
+
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y" style="width: auto !important; min-width: 90% !important">
+
+
+        <!-- Product List Table -->
+        <div class="card">
+
+            
+
+            <table class="datatables-products table">
+                <thead>
+                    <tr>
+                        <th>Фото</th>
+                        <th>Назва</th>
+                        <th>Дія</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var blog in Model)
+                    {
+                        <tr>
+                            <td>
+                                @{
+                                    var profileImagePath = "~/Images/Blog/" + blog.id + ".jpg";
+
+                                    var defaultImagePath = "~/Template/site/assets/img/no.jpg";
+                                    var fileExists = System.IO.File.Exists(Server.MapPath(profileImagePath));
+
+
+
+                                }
+
+
+                                <img src="@Url.Content(fileExists ? profileImagePath : defaultImagePath)" alt="@blog.Title" width="100" height="auto" />
+                            </td>
+                            <td>@blog.Title</td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="icon-base ti tabler-dots-vertical"></i>
+                                    </button>
+                                    <div class="dropdown-menu" style="">
+                                        <a class="dropdown-item waves-effect" href="/Cms/EditBlog/@blog.id"><i class="icon-base ti tabler-pencil me-1"></i> Edit</a>
+                                        <a class="dropdown-item waves-effect" href="/Cms/DeleteBlog/@blog.id"><i class="icon-base ti tabler-trash me-1"></i> Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+        @*<div class="pagination pt-5">
+            @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+            {
+                string btnClass = i == ViewBag.Page
+                    ? "btn btn-sm btn-primary waves-effect waves-light disabled"
+                    : "btn btn-sm btn-primary waves-effect waves-light";
+
+                <a href="@Url.Action("Index", new { page = i, categoryId = ViewBag.SelectedCategoryId })" class="@btnClass" style="margin-right:5px; margin:3px !important">
+                    @i
+                </a>
+            }
+        </div>*@
+    </div>
+</div>
+

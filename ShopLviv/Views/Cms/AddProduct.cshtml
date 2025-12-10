@@ -1,0 +1,135 @@
+﻿@using ShopLviv.Core
+@model List<ProductModel>
+
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdm.cshtml";
+
+}
+
+<!-- Content wrapper -->
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="row g-6">
+
+
+            <!-- Form controls -->
+            <div class="col-md-12">
+                <div class="card">
+                    <h5 class="card-header">Додати товар</h5>
+                    <form class="form-repeater" method="post" action="/Cms/AddProduct" enctype="multipart/form-data">
+
+                        <input type="hidden" id="uploadedFile" name="uploadedFile" />
+
+
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <label for="exampleFormControlInput1" class="form-label">Назва товару</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="name" name="name" required />
+
+                            </div>
+                            
+                            <div>
+                                <div class="row">
+                                    <div class="col-12 col-md-6 mb-4">
+                                        <label for="exampleFormControlSelect1" class="form-label">Категорія</label>
+                                        <select class="form-select" id="categoryId" name="categoryId" aria-label="Default select example">
+
+                                            @{
+                                                var sortedCategories = ViewBag.Categories as List<CategoryInfo>;
+                                            }
+                                            @foreach (var cat in sortedCategories)
+                                            {
+                                                if (cat.FullName.Contains("/"))
+                                                {
+                                                    // Підраховуємо глибину вкладеності
+                                                    var depth = cat.FullName.Count(c => c == '/');
+                                                    var prefix = new string('–', depth); // Наприклад: "–" або "––"
+                                                    <option value="@cat.Id">@prefix @cat.FullName</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@cat.Id">🧩 @cat.FullName</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-6 mb-4">
+
+                                        <label for="exampleFormControlInput1" class="form-label">Ціна / 0 🚫</label>
+                                        <input type="number" min="0"
+                                               class="form-control"
+                                               id="price" name="price" value="0" required />
+
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="mb-4">
+
+
+                                <label for="TagifyBasic" class="form-label">Основні параметри моделі </label>
+                                <input id="TagifyBasic" class="form-control" name="TagifyBasic" value="90,65,98" />
+
+                                <!--/ Tagify -->
+                            </div>
+                            <div>
+                                <div class="row">
+
+                                    <div class="col-12 col-md-6 mb-4">
+
+                                        <label for="exampleFormControlInput1" class="form-label">Висота моделі / см</label>
+                                        <input type="number" min="0"
+                                               class="form-control"
+                                               id="height" name="height" value="175" required />
+
+
+                                    </div>
+                                    <div class="col-12 col-md-6 mb-4">
+                                        <label for="exampleFormControlSelect1" class="form-label">Розмір на моделі</label>
+                                        <select class="form-select" id="size" name="size" aria-label="Default select example">
+                                            <option value="XS">XS</option>
+                                            <option value="S">S</option>
+                                            <option value="M" selected>M</option>
+                                            <option value="L">L</option>
+                                            <option value="XL">XL</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="mb-4" style="margin-top:30px">
+                                <label for="formFileMultiple" class="form-label">Фото</label>
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy" />
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy" />
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy" />
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy" />
+                                <input class="form-control mt-2" type="file" id="fileMy" name="fileMy" />
+                            </div>
+                            <div class="mb-4">
+                                <button type="submit" class="btn btn-primary mt-xl-6">
+                                    <i class="i" icon-base ti tabler-plus me-1"></i>
+                                    <span class="align-middle">Додати</span>
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / Content -->
+</div>
+<!-- Content wrapper -->
+

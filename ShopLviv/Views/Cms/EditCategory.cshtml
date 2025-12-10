@@ -1,0 +1,66 @@
+﻿
+@{
+    
+    Layout = "~/Views/Shared/_LayoutAdm.cshtml";
+}
+@model ShopLviv.Core.CategoryInfo
+@{
+    var categories = ViewBag.Categories as List<ShopLviv.Core.CategoryInfo>;
+}
+
+<!-- Content wrapper -->
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="row gy-6">
+
+
+
+            <!-- Form Repeater -->
+            <div class="col-12">
+                <div class="card">
+                    <h5 class="card-header">Редагувати категорію</h5>
+                    <div class="card-body">
+                        <form class="form-repeater" method="post" action="/Cms/EditCategory">
+                            <div data-repeater-list="Categories">
+                                <div data-repeater-item>
+                                    <div class="row">
+                                        <div class="mb-6 col-lg-6 col-xl-5 col-12 mb-0">
+                                            <label class="form-label">Назва</label>
+                                            <input type="text" name="Name" value="@Model.Name" class="form-control" required />
+                                            <input type="hidden" name="Id" value="@Model.Id" />
+                                        </div>
+
+                                        <div class="mb-6 col-lg-6 col-xl-5 col-12 mb-0">
+                                            <label class="form-label">Батьківська категорія</label>
+                                            <select name="ParentId" class="form-select">
+                                                <option value="">— Без батьківської —</option>
+                                                @foreach (var cat in ViewBag.Categories as List<ShopLviv.Core.CategoryInfo>)
+                                                {
+                                                    <option value="@cat.Id" @(cat.Id == Model.ParentId ? "selected" : "")>🧩 @cat.Name</option>
+                                                }
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-6 col-lg-12 col-xl-2 col-12 d-flex align-items-center mb-0">
+                                            <button type="submit" class="btn btn-primary mt-xl-6 col-12">
+                                                <i class="i" icon-base ti tabler-plus me-1"></i>
+                                                <span class="align-middle">Редагувати категорію</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- /Form Repeater -->
+        </div>
+    </div>
+    <!-- / Content -->
+
+</div>
+<!-- Content wrapper -->

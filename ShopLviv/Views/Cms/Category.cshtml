@@ -1,0 +1,135 @@
+﻿@using ShopLviv.Core
+
+@model List<ShopLviv.Core.CategoryInfo>
+@{
+    var categoryMap = ViewBag.CategoryMap as Dictionary<string, string>;
+}
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdm.cshtml";
+
+}
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="row gy-6 pb-7">
+
+
+
+            <!-- Form Repeater -->
+            <div class="col-12">
+                <div class="card">
+                    <h5 class="card-header">Додати категорію</h5>
+                    <div class="card-body">
+                        <form class="form-repeater" method="post" action="/Cms/AddCategory">
+                            <div data-repeater-list="Categories">
+                                <div data-repeater-item>
+                                    <div class="row">
+                                        <div class="mb-6 col-lg-6 col-xl-5 col-12 mb-0">
+                                            <label class="form-label">Назва</label>
+                                            <input type="text" name="Name" class="form-control" required />
+                                        </div>
+
+                                        <div class="mb-6 col-lg-6 col-xl-5 col-12 mb-0">
+                                            <label class="form-label">Батьківська категорія</label>
+                                            <select name="ParentId" class="form-select">
+                                                <option value="">— Без батьківської —</option>
+                                              
+                                                @foreach (var cat in Model)
+                                                {
+
+
+                                                    if (cat.FullName.Contains("/"))
+                                                    {
+                                                        
+                                                        @*<option value="@cat.Id">@cat.FullName</option>*@
+                                                    }
+                                                    else
+                                                    {
+                                                       <option value="@cat.Id">🧩 @cat.FullName</option>
+
+                                                    }
+
+                                                  
+                                                }
+
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-6 col-lg-12 col-xl-2 col-12 d-flex align-items-center mb-0">
+                                            <button type="submit" class="btn btn-primary mt-xl-6 col-12">
+                                                <i class="i"icon-base ti tabler-plus me-1"></i>
+                                                <span class="align-middle">Додати категорію</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                           
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+            <!-- /Form Repeater -->
+        </div>
+
+        <!-- Product List Table -->
+        <div class="card">
+
+           
+            <table class="datatables-products table">
+                <thead>
+                    <tr>
+
+
+                        <th>Категорія</th>
+                        <th>Дія</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var cat in Model)
+                    {
+                        <tr>
+
+
+                            <td>
+                                <p class="mb-0">
+                                    @if (cat.FullName.Contains("/"))
+                                    {
+                                        <span style="margin-left:40px">@cat.FullName</span>
+                                    }
+                                    else
+                                    {
+                                <strong>🧩 @cat.FullName</strong>
+                                    }
+                                </p>
+                            </td>
+
+
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="icon-base ti tabler-dots-vertical"></i>
+                                    </button>
+                                    <div class="dropdown-menu" style="">
+                                        <a class="dropdown-item waves-effect" href="/Cms/EditCategory/@cat.Id"><i class="icon-base ti tabler-pencil me-1"></i> Edit</a>
+                                        <a class="dropdown-item waves-effect" href="/Cms/DeleteCategory/@cat.Id"><i class="icon-base ti tabler-trash me-1"></i> Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
