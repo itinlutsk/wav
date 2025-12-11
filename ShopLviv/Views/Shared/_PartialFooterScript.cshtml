@@ -1,4 +1,77 @@
 ﻿<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const trigger = document.querySelector(".cart-open-trigger");
+        const floatingTrigger = document.querySelector(".cart-floating-btn");
+        const popup = document.querySelector(".cart-popup");
+        const overlay = document.querySelector(".cart-popup-overlay");
+        const closeBtn = document.querySelector(".cart-popup-close");
+        function closeCart() {
+            popup.classList.remove("open");
+            overlay.classList.remove("open");
+        }
+        function toggleCart() {
+            const isOpen = popup.classList.contains("open");
+            if (isOpen) {
+                closeCart();
+            } else {
+                popup.classList.add("open");
+                overlay.classList.add("open");
+            }
+        }
+        // Клік по основній кнопці
+        trigger?.addEventListener("click", toggleCart);
+        // Клік по плаваючій кнопці
+        floatingTrigger?.addEventListener("click", toggleCart);
+        // Закриття по кнопці Х
+        closeBtn?.addEventListener("click", closeCart);
+        // Закриття по кліку на фон
+        overlay?.addEventListener("click", closeCart);
+        // Клік будь-де поза попапом → закриття
+        document.addEventListener("click", function (e) {
+            const isOpen = popup.classList.contains("open");
+            if (!isOpen) return;
+            const clickedInsidePopup = popup.contains(e.target);
+            const clickedTrigger = trigger?.contains(e.target) || floatingTrigger?.contains(e.target);
+            if (!clickedInsidePopup && !clickedTrigger) {
+                closeCart();
+            }
+        });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.querySelector(".theme-toggle-btn");
+        // при завантаженні сторінки перевіряємо, чи є збережена тема
+        if (localStorage.getItem("theme") === "light") {
+            document.body.classList.add("light-theme");
+        }
+        btn.addEventListener("click", () => {
+            document.body.classList.toggle("light-theme");
+            // зберігаємо вибір
+            if (document.body.classList.contains("light-theme")) {
+                localStorage.setItem("theme", "light");
+            } else {
+                localStorage.setItem("theme", "dark");
+            }
+        });
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
     // Функція читання cookies
     function getCookie(name) {
         const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
@@ -133,6 +206,7 @@
                     basket = basket.filter(x => x.Id !== id);
                     setBasket(basket);
                     itemDiv.remove();
+                    window.location.reload();
                 }
             }
         });

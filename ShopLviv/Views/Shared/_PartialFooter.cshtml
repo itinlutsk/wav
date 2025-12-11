@@ -78,7 +78,22 @@
     </div>
 </section>
 
+<div class="cart-floating-btn">
+    <div class="cart-icon w-embed">
+        <svg width="28" height="28" viewbox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.44062 10.3883H26.1695L23.7811 20.401H9.81851L5.50111 8H1" stroke="currentcolor" stroke-width="1.83719"></path>
+        </svg>
+    </div>
+    @{
+        var basket = ViewBag.Basket as List<BasketItem> ?? new List<BasketItem>();
 
+
+
+        // Загальна кількість товарів
+        var totalCount = basket.Count();
+    }
+    <p class="cart-count">@totalCount</p>
+</div>
 
 
 

@@ -56,9 +56,9 @@
                                     </div>
                                     <div class="swiper myswiper2 height">
                                         <div class="swiper-wrapper img-prod-list2">
-                                            <div class="swiper-slide img-prod-slide-home"><img src="../../Template/site/images/IMG_3923.avif" loading="lazy" alt="" class="img-slider relative"></div>
-                                            <div class="swiper-slide img-prod-slide-home"><img src="../../Template/site/images/IMG_3924.avif" loading="lazy" alt="" class="img-slider relative"></div>
-                                            <div class="swiper-slide img-prod-slide-home"><img src="../../Template/site/images/IMG_3925.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img style="padding-top:80px !important" src="../../Template/site/images/IMG_3923.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img style="padding-top:80px !important" src="../../Template/site/images/IMG_3924.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img style="padding-top:80px !important" src="../../Template/site/images/IMG_3925.avif" loading="lazy" alt="" class="img-slider relative"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -252,7 +252,7 @@
                                                      loading="lazy"
                                                      sizes="(max-width: 580px) 100vw, 580px"
                                                      alt="product"
-                                                     class="popular-image" />
+                                                     class="popular-image"  />
 
                                                 <div class="popular-info">
                                                     <div class="popular-top">
@@ -406,14 +406,7 @@
 
             @Html.Partial("_PartialFooter")
 
-            <div class="cart-floating-btn">
-                <div class="cart-icon w-embed">
-                    <svg width="28" height="28" viewbox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M8.44062 10.3883H26.1695L23.7811 20.401H9.81851L5.50111 8H1" stroke="currentcolor" stroke-width="1.83719"></path>
-                    </svg>
-                </div>
-                <p class="cart-count">1</p>
-            </div>
+            
         </main>
         <div class="style w-embed">
 
@@ -423,112 +416,8 @@
     <script src="../../Template/site/js/webflow.js" type="text/javascript"></script>
     <script src="https://cdn.prod.website-files.com/gsap/3.13.0/gsap.min.js" type="text/javascript"></script> <!--  Swiper JS  -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const trigger = document.querySelector(".cart-open-trigger");
-            const floatingTrigger = document.querySelector(".cart-floating-btn");
-            const popup = document.querySelector(".cart-popup");
-            const overlay = document.querySelector(".cart-popup-overlay");
-            const closeBtn = document.querySelector(".cart-popup-close");
-            function closeCart() {
-                popup.classList.remove("open");
-                overlay.classList.remove("open");
-            }
-            function toggleCart() {
-                const isOpen = popup.classList.contains("open");
-                if (isOpen) {
-                    closeCart();
-                } else {
-                    popup.classList.add("open");
-                    overlay.classList.add("open");
-                }
-            }
-            // Клік по основній кнопці
-            trigger?.addEventListener("click", toggleCart);
-            // Клік по плаваючій кнопці
-            floatingTrigger?.addEventListener("click", toggleCart);
-            // Закриття по кнопці Х
-            closeBtn?.addEventListener("click", closeCart);
-            // Закриття по кліку на фон
-            overlay?.addEventListener("click", closeCart);
-            // Клік будь-де поза попапом → закриття
-            document.addEventListener("click", function (e) {
-                const isOpen = popup.classList.contains("open");
-                if (!isOpen) return;
-                const clickedInsidePopup = popup.contains(e.target);
-                const clickedTrigger = trigger?.contains(e.target) || floatingTrigger?.contains(e.target);
-                if (!clickedInsidePopup && !clickedTrigger) {
-                    closeCart();
-                }
-            });
-        });
-    </script>
-    @*<script>
-        document.addEventListener("DOMContentLoaded", function () {
-          // Знаходимо всі quantity блоки
-          const quantities = document.querySelectorAll("[data-quantity]");
-          quantities.forEach(qty => {
-            const plusBtn = qty.querySelector("[data-plus]");
-            const minusBtn = qty.querySelector("[data-minus]");
-            const numberEl = qty.querySelector("[data-number]");
-            let value = parseInt(numberEl.textContent);
-            // ДОДАТИ
-            plusBtn.addEventListener("click", () => {
-              value++;
-              numberEl.textContent = value;
-            });
-            // ЗМЕНШИТИ
-            minusBtn.addEventListener("click", () => {
-              if (value > 1) {
-                value--;
-                numberEl.textContent = value;
-              }
-            });
-          });
-        });
-            </script>*@
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const btn = document.querySelector(".theme-toggle-btn");
-            // при завантаженні сторінки перевіряємо, чи є збережена тема
-            if (localStorage.getItem("theme") === "light") {
-                document.body.classList.add("light-theme");
-            }
-            btn.addEventListener("click", () => {
-                document.body.classList.toggle("light-theme");
-                // зберігаємо вибір
-                if (document.body.classList.contains("light-theme")) {
-                    localStorage.setItem("theme", "light");
-                } else {
-                    localStorage.setItem("theme", "dark");
-                }
-            });
-        });
-    </script>
-    @*<script>
-        document.addEventListener("DOMContentLoaded", function () {
-          // Знаходимо всі quantity блоки
-          const quantities = document.querySelectorAll("[data-quantity]");
-          quantities.forEach(qty => {
-            const plusBtn = qty.querySelector("[data-plus]");
-            const minusBtn = qty.querySelector("[data-minus]");
-            const numberEl = qty.querySelector("[data-number]");
-            let value = parseInt(numberEl.textContent);
-            // ДОДАТИ
-            plusBtn.addEventListener("click", () => {
-              value++;
-              numberEl.textContent = value;
-            });
-            // ЗМЕНШИТИ
-            minusBtn.addEventListener("click", () => {
-              if (value > 1) {
-                value--;
-                numberEl.textContent = value;
-              }
-            });
-          });
-        });
-            </script>*@
+    
+   
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             // шукаємо всі блоки wrapper-item-size
