@@ -77,6 +77,13 @@ namespace ShopLviv.Controllers
             return View();
         }
 
+        public ActionResult Cart()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+
         public ActionResult CheckBasket()
         {
             // читаємо cookie "basket"

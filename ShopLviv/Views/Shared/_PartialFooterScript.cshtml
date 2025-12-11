@@ -129,10 +129,10 @@
             const size = card.querySelector(".wrapper-item-size.active .size-label").innerText.trim();
 
             addToBasket(productGuid, productName, price, size);
-            // Перезавантажити сторінку через 2 секунди (2000 мс)
+            // Перезавантажити сторінку через 5 секунди (5000 мс)
             setTimeout(function () {
                 window.location.reload();
-            }, 2000);
+            }, 5000);
         }
 
         // Вибір розміру
