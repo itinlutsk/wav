@@ -22,23 +22,75 @@ using System.Threading.Tasks;
 
 namespace ShopLviv.Controllers
 {
-    
 
-    public class HomeController : Controller
+    public class BaseController : Controller
+    {
+        protected List<BasketItem> GetBasketFromCookie()
+        {
+            var cookieValue = Request.Cookies?["basket"]?.Value;
+
+            if (string.IsNullOrEmpty(cookieValue))
+                return new List<BasketItem>();
+
+            try
+            {
+                // Декодуємо URL-кодований JSON
+                var json = Uri.UnescapeDataString(cookieValue);
+                return JsonConvert.DeserializeObject<List<BasketItem>>(json) ?? new List<BasketItem>();
+            }
+            catch
+            {
+                return new List<BasketItem>();
+            }
+        }
+
+        protected void SetBasketToViewBag()
+        {
+            ViewBag.Basket = GetBasketFromCookie();
+        }
+    }
+    public class HomeController : BaseController
     {
         
 
         public HomeController() 
         {
             ViewBag.Categories = CategoryInfo.LoadCategory();
+
+            
         }
       
         public ActionResult Index()
         {
             ViewBag.RandomProducts = ProductDto.RandomItems();
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+
 
             return View();     
         }
+
+        public ActionResult Delivery()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+
+        public ActionResult CheckBasket()
+        {
+            // читаємо cookie "basket"
+            var basketCookie = Request.Cookies["basket"]?.Value;
+
+            if (string.IsNullOrEmpty(basketCookie))
+            {
+                return Content("Кошик порожній");
+            }
+
+            // повертаємо вміст cookie просто текстом
+            return Content(basketCookie, "application/json");
+        }
+
 
         public ActionResult Category()
         {

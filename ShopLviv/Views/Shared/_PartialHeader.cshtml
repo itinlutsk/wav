@@ -6,7 +6,7 @@
         <div class="container-medium w-container">
             <div class="navbar-wrapper">
                 <a href="#" class="navbar-link cart-open-trigger">кошик</a>
-                <a href="index.html" aria-current="page" class="navbar-brand w-nav-brand w--current">
+                <a href="/" aria-current="page" class="navbar-brand w-nav-brand w--current">
                     <div class="logo-code-svg w-embed">
                         <svg width="162" height="7" viewbox="0 0 162 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M8.28613 0.123108H9.42251L7.35808 6.75201H6.39216L4.71599 2.47163L3.0777 6.75201H2.11178L0 0.123108H1.15532L2.65156 5.01903L4.50765 0.217807H4.91486L6.8183 5.01903L8.28613 0.123108Z" fill="currentcolor"></path>
@@ -60,15 +60,19 @@
                         <p class="mobile-nav-title">Навігація</p>
                         <div class="mobile-nav-links">
                             <div class="mobile-nav-column">
-                                <a href="#" class="mobile-nav-link">ГОЛОВНА</a>
-                                <a href="#" class="mobile-nav-link">КАТАЛОГ</a>
+                                <a href="/" class="mobile-nav-link">ГОЛОВНА</a>
+                                <a href="/Catalog/Index/2" class="mobile-nav-link">КАТАЛОГ</a>
                                 <a href="#" class="mobile-nav-link">ПРО НАС</a>
+                                <a href="/Home/Delivery" class="mobile-nav-link">ДОСТАВКА</a>
                             </div>
-                            <div class="mobile-nav-column">
-                                <a href="#" class="mobile-nav-link">ГОЛОВНА</a>
-                                <a href="#" class="mobile-nav-link">КАТАЛОГ</a>
-                                <a href="#" class="mobile-nav-link">ПРО НАС</a>
-                            </div>
+                            @*<div class="mobile-nav-column">
+                               
+                                @foreach (var cat in sortedCategories)
+                                {
+                                    <a href="/Catalog/Index/@cat.Id" class="mobile-nav-link">@cat.FullName.ToUpper()</a>
+                                }
+                                
+                            </div>*@
                         </div>
                     </div>
                     <div class="divider-nav"></div>
@@ -141,103 +145,57 @@
             </div>
         </div>
         <div class="cart-popup-items">
-            <div class="cart-popup-item">
-                <div class="cart-popup-item-top">
-                    <div class="cart-popup-image-wrapper"><img src="../../Template/site/images/Rectangle-62.jpg" loading="lazy" alt="" class="cart-popup-image"></div>
-                    <div class="cart-popup-info">
-                        <a href="#" class="cart-popup-name">Bodysuits long Sleeve</a>
-                        <div class="cart-popup-details">
-                            <p class="cart-popup-price">1200 UaH</p>
-                            <div class="cart-popup-size">
-                                <p class="cart-popup-size-label">Розмір:</p>
-                                <p class="cart-popup-size-value">m</p>
+            
+            @{
+                var basket = ViewBag.Basket as List<BasketItem> ?? new List<BasketItem>();
+
+                // Загальна сума
+                var totalSum = basket.Sum(item => item.Price * item.Count);
+            }
+
+            @foreach (var item in basket)
+            {
+                <div class="cart-popup-item" data-id="@item.Id">
+                    <div class="cart-popup-item-top">
+                        <div class="cart-popup-image-wrapper">
+                            @{
+                                // Шукаємо зображення продукту
+                                var imgPath = "~/Images/Products/" + item.ProductGuid + "/1.png";
+                                var noImg = "~/Template/site/images/Rectangle-62.jpg";
+                                var fileExists = System.IO.File.Exists(Server.MapPath(imgPath));
+                            }
+                            <img src="@Url.Content(fileExists ? imgPath : noImg)" loading="lazy" alt="@item.Name" class="cart-popup-image" />
+                        </div>
+                        <div class="cart-popup-info">
+                            <a href="/Product/Details/@item.ProductGuid" class="cart-popup-name">@item.Name</a>
+                            <div class="cart-popup-details">
+                                <p class="cart-popup-price">@item.Price UaH</p>
+                                <div class="cart-popup-size">
+                                    <p class="cart-popup-size-label">Розмір:</p>
+                                    <p class="cart-popup-size-value">@item.Size</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="cart-popup-item-bottom">
-                    <div data-quantity="" class="cart-popup-quantity">
-                        <a data-minus="" href="#" class="quantity-btn w-button">-</a>
-                        <div data-number="" class="quantity-number">1</div>
-                        <a data-plus="" href="#" class="quantity-btn w-button">+</a>
-                    </div>
-                    <a href="#" class="cart-popup-remove w-button">ВИДАЛИТИ</a>
-                </div>
-            </div>
-            <div class="cart-popup-item">
-                <div class="cart-popup-item-top">
-                    <div class="cart-popup-image-wrapper"><img src="../../Template/site/images/Rectangle-62.jpg" loading="lazy" alt="" class="cart-popup-image"></div>
-                    <div class="cart-popup-info">
-                        <a href="#" class="cart-popup-name">Bodysuits long Sleeve</a>
-                        <div class="cart-popup-details">
-                            <p class="cart-popup-price">1200 UaH</p>
-                            <div class="cart-popup-size">
-                                <p class="cart-popup-size-label">Розмір:</p>
-                                <p class="cart-popup-size-value">m</p>
+
+                    <div class="cart-popup-item-bottom">
+                        <div data-quantity="" class="cart-popup-quantity">
+                            <div class="cart-popup-quantity" data-id="@item.Id">
+                                <a href="#" class="quantity-btn w-button" data-minus="">-</a>
+                                <div class="quantity-number" data-number>@item.Count</div>
+                                <a href="#" class="quantity-btn w-button" data-plus="">+</a>
                             </div>
                         </div>
+                        <a href="/Product/Remove/@item.Id" class="cart-popup-remove w-button" >ВИДАЛИТИ</a>
                     </div>
                 </div>
-                <div class="cart-popup-item-bottom">
-                    <div data-quantity="" class="cart-popup-quantity">
-                        <a data-minus="" href="#" class="quantity-btn w-button">-</a>
-                        <div data-number="" class="quantity-number">1</div>
-                        <a data-plus="" href="#" class="quantity-btn w-button">+</a>
-                    </div>
-                    <a href="#" class="cart-popup-remove w-button">ВИДАЛИТИ</a>
-                </div>
-            </div>
-            <div class="cart-popup-item">
-                <div class="cart-popup-item-top">
-                    <div class="cart-popup-image-wrapper"><img src="../../Template/site/images/Rectangle-62.jpg" loading="lazy" alt="" class="cart-popup-image"></div>
-                    <div class="cart-popup-info">
-                        <a href="#" class="cart-popup-name">Bodysuits long Sleeve</a>
-                        <div class="cart-popup-details">
-                            <p class="cart-popup-price">1200 UaH</p>
-                            <div class="cart-popup-size">
-                                <p class="cart-popup-size-label">Розмір:</p>
-                                <p class="cart-popup-size-value">m</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="cart-popup-item-bottom">
-                    <div data-quantity="" class="cart-popup-quantity">
-                        <a data-minus="" href="#" class="quantity-btn w-button">-</a>
-                        <div data-number="" class="quantity-number">1</div>
-                        <a data-plus="" href="#" class="quantity-btn w-button">+</a>
-                    </div>
-                    <a href="#" class="cart-popup-remove w-button">ВИДАЛИТИ</a>
-                </div>
-            </div>
-            <div class="cart-popup-item">
-                <div class="cart-popup-item-top">
-                    <div class="cart-popup-image-wrapper"><img src="../../Template/site/images/Rectangle-62.jpg" loading="lazy" alt="" class="cart-popup-image"></div>
-                    <div class="cart-popup-info">
-                        <a href="#" class="cart-popup-name">Bodysuits long Sleeve</a>
-                        <div class="cart-popup-details">
-                            <p class="cart-popup-price">1200 UaH</p>
-                            <div class="cart-popup-size">
-                                <p class="cart-popup-size-label">Розмір:</p>
-                                <p class="cart-popup-size-value">m</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="cart-popup-item-bottom">
-                    <div data-quantity="" class="cart-popup-quantity">
-                        <a data-minus="" href="#" class="quantity-btn w-button">-</a>
-                        <div data-number="" class="quantity-number">1</div>
-                        <a data-plus="" href="#" class="quantity-btn w-button">+</a>
-                    </div>
-                    <a href="#" class="cart-popup-remove w-button">ВИДАЛИТИ</a>
-                </div>
-            </div>
+            }
+            
         </div>
         <div class="cart-popup-summary">
             <div class="summary-row">
                 <p class="summary-label">До сплати</p>
-                <p class="summary-value">2400 UAH</p>
+                <p class="summary-value">@totalSum UAH</p>
             </div>
             <a href="#" class="summary-checkout-btn w-button">Офомити замовлення</a>
         </div>

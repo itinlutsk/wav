@@ -15,7 +15,7 @@ using System.Web.Mvc;
 
 namespace ShopLviv.Controllers
 {
-    public class ProductController : Controller
+    public class ProductController : BaseController
     {
 
         public ProductController()
@@ -26,6 +26,10 @@ namespace ShopLviv.Controllers
        
            public ActionResult Details(string id)
         {
+
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+
             var product = ProductDto.GetByGuid(id);
 
             if (product == null)
@@ -45,10 +49,51 @@ namespace ShopLviv.Controllers
             return View(product);
         }
 
-        
+       
 
-       
-       
+
+        // GET: Basket/Remove/{id}
+        public ActionResult Remove(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+                return Redirect(Request.UrlReferrer?.ToString() ?? "/"); // якщо немає реферера — на головну
+
+            // Читаємо cookie
+            var basketCookie = Request.Cookies?["basket"]?.Value;
+
+            List<BasketItem> basketItems;
+            if (string.IsNullOrEmpty(basketCookie))
+            {
+                basketItems = new List<BasketItem>();
+            }
+            else
+            {
+                try
+                {
+                    var json = Uri.UnescapeDataString(basketCookie);
+                    basketItems = JsonConvert.DeserializeObject<List<BasketItem>>(json);
+                }
+                catch
+                {
+                    basketItems = new List<BasketItem>();
+                }
+            }
+
+            // Видаляємо позицію за Id
+            basketItems.RemoveAll(x => x.Id.ToString() == id);
+
+            // Оновлюємо cookie
+            var newCookie = JsonConvert.SerializeObject(basketItems);
+            Response.Cookies.Add(new HttpCookie("basket", newCookie)
+            {
+                Path = "/",
+                Expires = DateTime.Now.AddDays(30)
+            });
+
+            return Redirect(Request.UrlReferrer?.ToString() ?? "/"); // якщо немає реферера — на головну
+        }
     }
 
+
 }
+

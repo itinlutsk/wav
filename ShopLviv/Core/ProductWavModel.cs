@@ -7,6 +7,31 @@ using System.Web;
 
 namespace ShopLviv.Core
 {
+
+    public class BasketItem
+    {
+        // Унікальний ідентифікатор позиції (як crypto.randomUUID() в JS)
+        public Guid Id { get; set; }
+
+        // Guid продукту
+        public string ProductGuid { get; set; }
+
+        // Назва продукту
+        public string Name { get; set; }
+
+        // Ціна
+        public int Price { get; set; }
+
+        // Розмір
+        public string Size { get; set; }
+
+        // Кількість
+        public int Count { get; set; }
+    }
+
+
+
+
     public class ProductDto
     {
         public string Guid { get; set; }
@@ -101,8 +126,6 @@ namespace ShopLviv.Core
             return randomProducts;
         }
 
-
-
         public static ProductDto GetByGuid(string guid)
         {
             string filePath = System.Web.Hosting.HostingEnvironment.MapPath("~/Data/products.json");
@@ -158,7 +181,6 @@ namespace ShopLviv.Core
             // якщо товар не знайдено
             return null;
         }
-
 
         public static IEnumerable<ProductDto> GetProductsByCategory(string categoryId)
         {

@@ -24,7 +24,7 @@ namespace ShopLviv.Controllers
 {
     
 
-    public class CatalogController : Controller
+    public class CatalogController : BaseController
     {
         
 
@@ -42,7 +42,8 @@ namespace ShopLviv.Controllers
             ViewBag.Products = res;
             ViewBag.Pr = res.Count();
 
-
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
             return View();     
         }
 
