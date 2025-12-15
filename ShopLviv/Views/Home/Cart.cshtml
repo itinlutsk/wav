@@ -24,42 +24,42 @@
     <div class="page-wrapper">
         <div class="global-styles w-embed">
             <style>
-                                /* Make text look crisper and more legible in all browsers */
-                                body {
-                                    -webkit-font-smoothing: antialiased;
-                                    -moz-osx-font-smoothing: grayscale;
-                                    font-smoothing: antialiased;
-                                    text-rendering: optimizeLegibility;
-                                }
-                                /* Focus state style for keyboard navigation for the focusable elements */
-                                *[tabindex]:focus-visible,
-                                input[type="file"]:focus-visible {
-                                    outline: 0.125rem solid #4d65ff;
-                                    outline-offset: 0.125rem;
-                                }
-                                /* Set color style to inherit */
-                                .inherit-color * {
-                                    color: inherit;
-                                }
-                                /* Get rid of top margin on first element in any rich text element */
-                                .w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
-                                    margin-top: 0 !important;
-                                }
-                                /* Get rid of bottom margin on last element in any rich text element */
-                                .w-richtext > :last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
-                                    margin-bottom: 0 !important;
-                                }
-                                /* Make sure containers never lose their center alignment */
-                                .container-medium, .container-small, .container-large {
-                                    margin-right: auto !important;
-                                    margin-left: auto !important;
-                                }
-                                /*
+                /* Make text look crisper and more legible in all browsers */
+                body {
+                    -webkit-font-smoothing: antialiased;
+                    -moz-osx-font-smoothing: grayscale;
+                    font-smoothing: antialiased;
+                    text-rendering: optimizeLegibility;
+                }
+                /* Focus state style for keyboard navigation for the focusable elements */
+                *[tabindex]:focus-visible,
+                input[type="file"]:focus-visible {
+                    outline: 0.125rem solid #4d65ff;
+                    outline-offset: 0.125rem;
+                }
+                /* Set color style to inherit */
+                .inherit-color * {
+                    color: inherit;
+                }
+                /* Get rid of top margin on first element in any rich text element */
+                .w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+                    margin-top: 0 !important;
+                }
+                /* Get rid of bottom margin on last element in any rich text element */
+                .w-richtext > :last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+                    margin-bottom: 0 !important;
+                }
+                /* Make sure containers never lose their center alignment */
+                .container-medium, .container-small, .container-large {
+                    margin-right: auto !important;
+                    margin-left: auto !important;
+                }
+                /*
                 Make the following elements inherit typography styles from the parent and not have hardcoded values.
                 Important: You will not be able to style for example "All Links" in Designer with this CSS applied.
                 Uncomment this CSS to use it in the project. Leave this message for future hand-off.
                 */
-                                /*
+                /*
                 a,
                 .w-input,
                 .w-select,
@@ -73,123 +73,123 @@
                   font-size: inherit;
                 }
                 */
-                                /* Apply "..." after 3 lines of text */
-                                .text-style-3lines {
-                                    display: -webkit-box;
-                                    overflow: hidden;
-                                    -webkit-line-clamp: 3;
-                                    -webkit-box-orient: vertical;
-                                }
-                                /* Apply "..." after 2 lines of text */
-                                .text-style-2lines {
-                                    display: -webkit-box;
-                                    overflow: hidden;
-                                    -webkit-line-clamp: 2;
-                                    -webkit-box-orient: vertical;
-                                }
-                                /* These classes are never overwritten */
-                                .hide {
-                                    display: none !important;
-                                }
+                /* Apply "..." after 3 lines of text */
+                .text-style-3lines {
+                    display: -webkit-box;
+                    overflow: hidden;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                }
+                /* Apply "..." after 2 lines of text */
+                .text-style-2lines {
+                    display: -webkit-box;
+                    overflow: hidden;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                }
+                /* These classes are never overwritten */
+                .hide {
+                    display: none !important;
+                }
 
-                                @@media screen and (max-width: 991px) {
-                                    .hide, .hide-tablet {
-                                        display: none !important;
-                                    }
-                                }
+                @@media screen and (max-width: 991px) {
+                    .hide, .hide-tablet {
+                        display: none !important;
+                    }
+                }
 
-                                @@media screen and (max-width: 767px) {
-                                    .hide-mobile-landscape {
-                                        display: none !important;
-                                    }
-                                }
+                @@media screen and (max-width: 767px) {
+                    .hide-mobile-landscape {
+                        display: none !important;
+                    }
+                }
 
-                                @@media screen and (max-width: 479px) {
-                                    .hide-mobile {
-                                        display: none !important;
-                                    }
-                                }
+                @@media screen and (max-width: 479px) {
+                    .hide-mobile {
+                        display: none !important;
+                    }
+                }
 
-                                .margin-0 {
-                                    margin: 0rem !important;
-                                }
+                .margin-0 {
+                    margin: 0rem !important;
+                }
 
-                                .padding-0 {
-                                    padding: 0rem !important;
-                                }
+                .padding-0 {
+                    padding: 0rem !important;
+                }
 
-                                .spacing-clean {
-                                    padding: 0rem !important;
-                                    margin: 0rem !important;
-                                }
+                .spacing-clean {
+                    padding: 0rem !important;
+                    margin: 0rem !important;
+                }
 
-                                .margin-top {
-                                    margin-right: 0rem !important;
-                                    margin-bottom: 0rem !important;
-                                    margin-left: 0rem !important;
-                                }
+                .margin-top {
+                    margin-right: 0rem !important;
+                    margin-bottom: 0rem !important;
+                    margin-left: 0rem !important;
+                }
 
-                                .padding-top {
-                                    padding-right: 0rem !important;
-                                    padding-bottom: 0rem !important;
-                                    padding-left: 0rem !important;
-                                }
+                .padding-top {
+                    padding-right: 0rem !important;
+                    padding-bottom: 0rem !important;
+                    padding-left: 0rem !important;
+                }
 
-                                .margin-right {
-                                    margin-top: 0rem !important;
-                                    margin-bottom: 0rem !important;
-                                    margin-left: 0rem !important;
-                                }
+                .margin-right {
+                    margin-top: 0rem !important;
+                    margin-bottom: 0rem !important;
+                    margin-left: 0rem !important;
+                }
 
-                                .padding-right {
-                                    padding-top: 0rem !important;
-                                    padding-bottom: 0rem !important;
-                                    padding-left: 0rem !important;
-                                }
+                .padding-right {
+                    padding-top: 0rem !important;
+                    padding-bottom: 0rem !important;
+                    padding-left: 0rem !important;
+                }
 
-                                .margin-bottom {
-                                    margin-top: 0rem !important;
-                                    margin-right: 0rem !important;
-                                    margin-left: 0rem !important;
-                                }
+                .margin-bottom {
+                    margin-top: 0rem !important;
+                    margin-right: 0rem !important;
+                    margin-left: 0rem !important;
+                }
 
-                                .padding-bottom {
-                                    padding-top: 0rem !important;
-                                    padding-right: 0rem !important;
-                                    padding-left: 0rem !important;
-                                }
+                .padding-bottom {
+                    padding-top: 0rem !important;
+                    padding-right: 0rem !important;
+                    padding-left: 0rem !important;
+                }
 
-                                .margin-left {
-                                    margin-top: 0rem !important;
-                                    margin-right: 0rem !important;
-                                    margin-bottom: 0rem !important;
-                                }
+                .margin-left {
+                    margin-top: 0rem !important;
+                    margin-right: 0rem !important;
+                    margin-bottom: 0rem !important;
+                }
 
-                                .padding-left {
-                                    padding-top: 0rem !important;
-                                    padding-right: 0rem !important;
-                                    padding-bottom: 0rem !important;
-                                }
+                .padding-left {
+                    padding-top: 0rem !important;
+                    padding-right: 0rem !important;
+                    padding-bottom: 0rem !important;
+                }
 
-                                .margin-horizontal {
-                                    margin-top: 0rem !important;
-                                    margin-bottom: 0rem !important;
-                                }
+                .margin-horizontal {
+                    margin-top: 0rem !important;
+                    margin-bottom: 0rem !important;
+                }
 
-                                .padding-horizontal {
-                                    padding-top: 0rem !important;
-                                    padding-bottom: 0rem !important;
-                                }
+                .padding-horizontal {
+                    padding-top: 0rem !important;
+                    padding-bottom: 0rem !important;
+                }
 
-                                .margin-vertical {
-                                    margin-right: 0rem !important;
-                                    margin-left: 0rem !important;
-                                }
+                .margin-vertical {
+                    margin-right: 0rem !important;
+                    margin-left: 0rem !important;
+                }
 
-                                .padding-vertical {
-                                    padding-right: 0rem !important;
-                                    padding-left: 0rem !important;
-                                }
+                .padding-vertical {
+                    padding-right: 0rem !important;
+                    padding-left: 0rem !important;
+                }
             </style>
         </div>
         <main class="main-wrapper">
@@ -216,6 +216,11 @@
                                     <div class="cart-item-list not-height">
                                         @{
                                             var basket = ViewBag.Basket as List<BasketItem> ?? new List<BasketItem>();
+
+                                            // Загальна сума
+                                            var totalSum = basket.Sum(item => item.Price * item.Count);
+
+                                            var totalCount = basket.Sum(item => item.Count);
                                         }
 
                                         @if (basket.Any())
@@ -253,7 +258,7 @@
                                                             <div data-number="" class="quantity-number _w-b">@item.Count</div>
                                                             <a data-plus="" href="#" class="quantity-btn _w-b w-button">+</a>
                                                         </div>
-                                                        <a href="#" class="cart-popup-remove small w-button" data-id="@item.Id">ВИДАЛИТИ</a>
+                                                        <a href="/Product/Remove/@item.Id" class="cart-popup-remove small w-button" data-id="@item.Id">ВИДАЛИТИ</a>
                                                     </div>
                                                 </div>
                                             }
@@ -266,22 +271,97 @@
 
                                     </div>
                                 </div>
-                                <div class="cart-right">
-                                    <p class="cart-title">Замовлення</p>
-                                    <div class="order-summary">
-                                        <div class="summary-row-cart">
-                                            <p class="summary-value">Сума</p>
-                                            <p class="summary-label">2400 UAH</p>
+                                <div class="cart-right" style="max-width:100% !important; padding:70px; padding-top:0 !important">
+                                    <div class="checkout-wrapper">
+                                        <div class="checkout-row">
+                                            <p class="checkout-title">Сума</p>
+                                            <p class="checkout-title">@totalSum UAH</p>
                                         </div>
-                                        <div class="cart-summary">
-                                            <div class="summary-row">
-                                                <p class="summary-label-cart">До сплати</p>
-                                                <p class="summary-value-cart">2400 UAH</p>
+                                        <div class="checkout-form-wrapper w-form">
+                                            <form id="email-form" name="email-form" data-name="Email Form" method="get" class="checkout-form" data-wf-page-id="691c8ce7fa94042a91c894cb" data-wf-element-id="eb323ba4-333b-f682-8256-89ecfaab748b">
+                                                <div class="checkout-section">
+                                                    <p class="checkout-section-title">Спосіб оплати</p>
+                                                    <div class="checkout-options">
+                                                        @*<label class="w-checkbox checkout-checkbox-field">
+                                                                <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox"></div><input type="checkbox" id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1"><span class="checkout-checkbox-label w-form-label" for="checkbox">Онлайн</span>
+                                                            </label>*@
+                                                        <label class="w-checkbox checkout-checkbox-field">
+                                                            <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox w--redirected-checked">
+                                                            </div>
+                                                            <input type="checkbox" checked id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1"><span class="checkout-checkbox-label w-form-label" for="checkbox">Оплата при отриманні</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="checkout-section not-padding">
+                                                    <p class="checkout-section-title">Персональні дані</p>
+                                                    <div class="checkout-section-content">
+                                                        <input class="checkout-input w-input" maxlength="256" name="field" data-name="Field" placeholder="Прізвище та Ім’я" type="text" id="name" required="">
+                                                        <input class="checkout-input w-input" maxlength="256" name="field" data-name="Field" placeholder="Контактний телефон" type="tel" id="phone" required="">
+
+                                                    </div>
+                                                </div>
+                                                <div class="checkout-section not-padding">
+                                                    <p class="checkout-section-title">Доставка</p>
+                                                    <div class="checkout-section-content">
+                                                        <label class="w-checkbox checkout-checkbox-field" style="padding-bottom:20px !important">
+                                                            <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox w--redirected-checked"></div>
+                                                            <input type="checkbox" checked id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1">
+                                                            <span class="checkout-checkbox-label w-form-label" for="checkbox">Нова Пошта</span>
+                                                        </label>
+                                                        <input type="text"
+                                                               class="checkout-input w-input mt-6"
+                                                               id="citySearch"
+                                                               placeholder="Почніть вводити місто">
+
+                                                        <select class="checkout-input w-input mt-2"
+                                                                name="CityRef"
+                                                                id="city"
+                                                                size="5"
+                                                                style="display:none;">
+                                                        </select>
+
+                                                        <select class="checkout-input w-input mt-6" style="background-color: transparent !important;" name="WarehouseRef" id="warehouse" disabled>
+                                                            <option value="" disabled selected>Оберіть відділення</option>
+                                                        </select>
+
+
+
+
+
+                                                    </div>
+                                                </div>
+                                                <div class="cart-summary check">
+                                                    <div class="summary-row">
+                                                        <p class="summary-label-cart">До сплати</p>
+                                                        <p class="summary-value-cart">@totalSum UAH</p>
+                                                    </div><input type="submit" data-wait="Please wait..." class="summary-checkout-btn w-button" value="Офомити замовлення">
+                                                </div>
+                                            </form>
+                                            <div class="w-form-done">
+                                                <div>Thank you! Your submission has been received!</div>
                                             </div>
-                                            <a href="checkout.html" class="summary-checkout-btn w-button">Офомити замовлення</a>
+                                            <div class="w-form-fail">
+                                                <div>Oops! Something went wrong while submitting the form.</div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
+                                @*<div class="cart-right">
+                                        <p class="cart-title">Замовлення</p>
+                                        <div class="order-summary">
+                                            <div class="summary-row-cart">
+                                                <p class="summary-value">Сума</p>
+                                                <p class="summary-label">2400 UAH</p>
+                                            </div>
+                                            <div class="cart-summary">
+                                                <div class="summary-row">
+                                                    <p class="summary-label-cart">До сплати</p>
+                                                    <p class="summary-value-cart">2400 UAH</p>
+                                                </div>
+                                                <a href="checkout.html" class="summary-checkout-btn w-button">Офомити замовлення</a>
+                                            </div>
+                                        </div>
+                                    </div>*@
                             </div>
                         </div>
                     </div>
@@ -1212,6 +1292,88 @@
         document.querySelector('.navbar-link.cart-open-trigger').textContent = "";
 
     </script>
-    
+
+    <script>
+        $(document).ready(function () {
+
+            $.getJSON('/Product/Cities', { term: '' }, function (data) {
+                $('#city').empty().append(
+                    '<option class="cart-floating-btn" value="" disabled selected>Оберіть місто</option>'
+                );
+
+                $.each(data, function (i, item) {
+                    $('#city').append(
+                        `<option class="cart-floating-btn" value="${item.Ref}">${item.Name}</option>`
+                    );
+                });
+            });
+
+            // 2️⃣ При зміні міста — тягнемо відділення
+            $('#city').on('change', function () {
+                let cityRef = $(this).val();
+
+                $('#warehouse')
+                    .prop('disabled', true)
+                    .empty()
+                    .append('<option class="cart-floating-btn" disabled selected>Завантаження...</option>');
+
+                $.getJSON('/Product/Warehouses', { cityRef: cityRef }, function (data) {
+                    $('#warehouse').empty().append(
+                        '<option value="" class="cart-floating-btn" disabled selected>Оберіть відділення</option>'
+                    );
+
+                    $.each(data, function (i, item) {
+                        $('#warehouse').append(
+                            `<option class="cart-floating-btn" value="${item.Ref}">${item.Name}</option>`
+                        );
+                    });
+
+                    $('#warehouse').prop('disabled', false);
+                });
+            });
+
+        });
+    </script>
+    <script>
+        let cityTimer = null;
+
+        $('#citySearch').on('input', function () {
+            let term = $(this).val();
+
+            if (term.length < 3) {
+                $('#city').hide();
+                return;
+            }
+
+            clearTimeout(cityTimer);
+
+            cityTimer = setTimeout(function () {
+                $.getJSON('/Product/Cities', { term: term }, function (data) {
+
+                    $('#city').empty().show();
+
+                    if (data.length === 0) {
+                        $('#city').append('<option disabled>Нічого не знайдено</option>');
+                        return;
+                    }
+
+                    $.each(data, function (i, item) {
+                        $('#city').append(
+                            `<option value="${item.Ref}">${item.Name}</option>`
+                        );
+                    });
+                });
+            }, 300); // debounce
+        });
+
+        // вибір міста
+        $('#city').on('change', function () {
+            let text = $('#city option:selected').text();
+            $('#citySearch').val(text);
+            $('#city').hide();
+        });
+    </script>
+
+
 </body>
 </html>

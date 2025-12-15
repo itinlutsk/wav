@@ -18,13 +18,27 @@ namespace ShopLviv.Controllers
     public class ProductController : BaseController
     {
 
+        private readonly NovaPoshtaService _npService = new NovaPoshtaService("75584b06d658b370093167b9bed142a0");
+
         public ProductController()
         {
             ViewBag.Categories = CategoryInfo.LoadCategory();
         }
 
-       
-           public ActionResult Details(string id)
+        public async Task<ActionResult> Cities(string term)
+        {
+            var cities = await _npService.GetCitiesAsync(term);
+            return Json(cities, JsonRequestBehavior.AllowGet);
+        }
+
+        public async Task<ActionResult> Warehouses(string cityRef)
+        {
+            var warehouses = await _npService.GetWarehousesAsync(cityRef);
+            return Json(warehouses, JsonRequestBehavior.AllowGet);
+        }
+
+
+        public ActionResult Details(string id)
         {
 
             // Заповнюємо кошик у ViewBag
@@ -92,8 +106,14 @@ namespace ShopLviv.Controllers
 
             return Redirect(Request.UrlReferrer?.ToString() ?? "/"); // якщо немає реферера — на головну
         }
+
+
+      
+        }
+
+
     }
 
 
-}
+
 
