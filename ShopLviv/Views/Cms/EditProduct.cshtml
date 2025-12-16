@@ -131,8 +131,8 @@
                                     <div class="mb-2 mt-2 d-flex align-items-center gap-3">
                                         <img src="@imagePath" class="img-thumbnail" style="max-height: 150px;" />
                                         <form action="/Cms/DeletePhoto" method="post">
-                                            <input type="hidden" name="productId" value="@Model.Guid" />
-                                            <input type="hidden" name="photoNumber" value="@i" />
+                                            <input type="hidden" id="guid" name="guid" value="@Model.Guid" />
+                                            <input type="hidden" id="photoNumber" name="photoNumber" value="@i" />
                                             <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
                                         </form>
                                     </div>

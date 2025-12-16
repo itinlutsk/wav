@@ -434,6 +434,152 @@
         });
     </script>
 
-    @Html.Partial("_PartialFooterScript")
+    <script>
+        // Функція читання cookies
+        function getCookie(name) {
+            const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? decodeURIComponent(match[2]) : null;
+        }
+
+        // Функція запису cookies
+        function setCookie(name, value, days = 30) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            document.cookie = name + "=" + encodeURIComponent(value) + "; path=/; expires=" + date.toUTCString();
+        }
+
+        // Додаємо в кошик
+        function addToBasket(productGuid, productName, price, size) {
+
+            let basket = getCookie("basket");
+            basket = basket ? JSON.parse(basket) : [];
+
+            // шукаємо товар з таким же GUID + розміром
+            let item = basket.find(x => x.ProductGuid === productGuid && x.Size === size);
+
+            if (item) {
+                item.Count += 1;     // якщо вже є — збільшуємо кількість
+            } else {
+                basket.push({
+                    Id: crypto.randomUUID(),
+                    ProductGuid: productGuid,
+                    Name: productName,
+                    Price: price,
+                    Size: size,
+                    Count: 1
+                });
+            }
+
+            setCookie("basket", JSON.stringify(basket));
+            // alert("Додано в кошик!");
+        }
+
+
+        // Обробка кліку на кнопку корзини
+        document.addEventListener("click", function (e) {
+
+            // Клік по кнопці addcart
+            if (e.target.closest(".addcart")) {
+                e.preventDefault();
+
+                const card = e.target.closest(".popular-item");
+
+                const productGuid = card.getAttribute("data-guid");
+                const productName = card.getAttribute("data-name");
+                const price = parseInt(card.getAttribute("data-price"));
+
+                // знаходимо активний розмір
+                const size = card.querySelector(".wrapper-item-size.active .size-label").innerText.trim();
+
+                addToBasket(productGuid, productName, price, size);
+                // Перезавантажити сторінку через 5 секунди (5000 мс)
+                setTimeout(function () {
+                    window.location.reload();
+                }, 5000);
+            }
+
+            // Вибір розміру
+            if (e.target.closest(".wrapper-item-size")) {
+                const sizeBlock = e.target.closest(".wrapper-item-size");
+                const sizes = sizeBlock.parentElement.querySelectorAll(".wrapper-item-size");
+
+                sizes.forEach(s => s.classList.remove("active"));
+                sizeBlock.classList.add("active");
+            }
+
+        });
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+
+            // Функції для роботи з cookie
+            function getBasket() {
+                const cookie = document.cookie.split('; ').find(row => row.startsWith('basket='));
+                if (!cookie) return [];
+                try {
+                    return JSON.parse(decodeURIComponent(cookie.split('=')[1]));
+                } catch {
+                    return [];
+                }
+            }
+
+            function setBasket(basket) {
+                document.cookie = "basket=" + encodeURIComponent(JSON.stringify(basket)) + ";path=/;max-age=" + 30 * 24 * 60 * 60;
+            }
+
+            // Оновлення числа на сторінці
+            function updateNumber(itemDiv, count) {
+                const numberDiv = itemDiv.querySelector('[data-number]');
+                if (numberDiv) numberDiv.textContent = count;
+            }
+
+            // Делегування подій
+            document.addEventListener('click', function (e) {
+                const itemDiv = e.target.closest('.cart-popup-item');
+                if (!itemDiv) return; // якщо не клік на товар — виходимо
+                const id = itemDiv.dataset.id;
+                let basket = getBasket();
+                const item = basket.find(x => x.Id === id);
+
+                // Кнопка "+"
+                if (e.target.matches('[data-plus]')) {
+                    e.preventDefault();
+                    if (item) {
+                        item.Count += 1;
+                        setBasket(basket);
+                        updateNumber(itemDiv, item.Count);
+                        window.location.reload();
+                    }
+                }
+
+                // Кнопка "-"
+                if (e.target.matches('[data-minus]')) {
+                    e.preventDefault();
+                    if (item && item.Count > 1) {
+                        item.Count -= 1;
+                        setBasket(basket);
+                        updateNumber(itemDiv, item.Count);
+                        window.location.reload();
+                    }
+                }
+
+                // Кнопка видалення
+                if (e.target.matches('.cart-popup-remove')) {
+                    e.preventDefault();
+                    if (item) {
+                        basket = basket.filter(x => x.Id !== id);
+                        setBasket(basket);
+                        itemDiv.remove();
+                        window.location.reload();
+                    }
+                }
+            });
+
+
+        });
+
+
+    </script>
 </body>
 </html>

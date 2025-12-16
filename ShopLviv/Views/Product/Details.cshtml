@@ -1,4 +1,6 @@
-﻿@using ShopLviv.Core
+﻿@using Newtonsoft.Json.Linq
+
+@using ShopLviv.Core
 @using System.Text.RegularExpressions;
 @model ProductDto
 
@@ -47,7 +49,7 @@
                 <div class="padding-global mob-nw">
                     <div class="container-medium position-relative">
                         <div class="product-info-slider">
-                            <div class="breadcrumbs product" >
+                            <div class="breadcrumbs product">
                                 <a href="/" class="breadcrumbs-link">Головна</a>
                                 <div class="arrow-breadcrumbs w-embed">
                                     <svg width="6" height="6" viewbox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -60,22 +62,30 @@
                                         <path d="M4.24961 2.32225L4.25833 2.31417L5 3.00058L1.75787 6L1.01745 5.31474L3.50794 3.0075L1 0.686407L1.74042 0L4.24961 2.32225Z" fill="currentcolor"></path>
                                     </svg>
                                 </div>
-                                <a href="#"  class="breadcrumbs-link last">товар</a>
+                                <a href="#" class="breadcrumbs-link last">товар</a>
                             </div>
                             <img src="../../Template/site/images/фон.mob.d.avif" loading="lazy" alt="" class="hero_bodi-image-mob bg-mob-prdct">
                             <div class="hero-wrapper">
                                 <div class="grid-hero-content flex">
                                     <div class="product-info" style="margin-top:100px !important">
                                         <div class="product-title-wrapper">
-                                            <h1 class="product-title max-width-small pt-5">@Model.Name</h1>
-                                            <p class="product-price">@Model.Price UaH</p>
+                                            <h1 class="product-title max-width-small pt-5" data-name="@Model.Name">@Model.Name</h1>
+                                            <p class="product-price" data-price="@Model.Price">@Model.Price UaH</p>
                                         </div>
                                         <div class="product-params">
                                             <div class="product-param">
+                                                @{
+                                                    var values = new List<string>();
 
+                                                    if (!string.IsNullOrEmpty(Model.Wav.Param))
+                                                    {
+                                                        var arr = JArray.Parse(Model.Wav.Param);
+                                                        values = arr.Select(x => x["value"]?.ToString()).Where(x => !string.IsNullOrEmpty(x)).ToList();
+                                                    }
+                                                }
 
                                                 <p class="param-label">Параметри моделі:</p>
-                                                <p class="param-value">90,65,98</p>
+                                                <p class="param-value">@string.Join(", ", values)</p>
                                             </div>
                                             <div class="product-param">
                                                 <p class="param-label">Зріст моделі:</p>
@@ -91,32 +101,33 @@
                                                 <p class="product-size-title">Розмірна сітка</p>
                                                 <a href="#" class="product-size-guide">Довідник розмірів</a>
                                             </div>
-                                            <div class="product-size-list">
-                                                <div class="size-item active">
-                                                    <p class="size-label-product">xS</p>
-                                                    <div class="size-marker-product"></div>
+                                            <div class="product-size-list" style="margin-top:30px !important">
+                                                <div class="wrapper-item-size active">
+                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">XS</p>
+                                                    <div class="size-marker"></div>
                                                 </div>
-                                                <div class="size-item">
-                                                    <p class="size-label-product">S</p>
-                                                    <div class="size-marker-product"></div>
+                                                <div class="wrapper-item-size">
+                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">S</p>
+                                                    <div class="size-marker"></div>
                                                 </div>
-                                                <div class="size-item">
-                                                    <p class="size-label-product">m</p>
-                                                    <div class="size-marker-product"></div>
+                                                <div class="wrapper-item-size">
+                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">M</p>
+                                                    <div class="size-marker"></div>
                                                 </div>
-                                                <div class="size-item">
-                                                    <p class="size-label-product">l</p>
-                                                    <div class="size-marker-product"></div>
+                                                <div class="wrapper-item-size">
+                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">L</p>
+                                                    <div class="size-marker"></div>
                                                 </div>
-                                                <div class="size-item">
-                                                    <p class="size-label-product">xl</p>
-                                                    <div class="size-marker-product"></div>
+                                                <div class="wrapper-item-size">
+                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">XL</p>
+                                                    <div class="size-marker"></div>
                                                 </div>
                                             </div>
+                                           
                                         </div>
                                         <div class="popular-footer button-head">
-                                            <a id="w-node-e4a35b97-1c9d-e5ba-e281-b93f309abe6f-c560e7f2" href="#" class="popular-button-text head-text-button">Офомити замовлення</a>
-                                            <a href="#" class="addcart w-inline-block">
+                                            <a id="w-node-e4a35b97-1c9d-e5ba-e281-b93f309abe6f-c560e7f2" href="#" class="popular-button-text head-text-button">Виберіть розмір</a>
+                                            <a href="#" class="addcart w-inline-block" data-guid="@Model.Guid">
                                                 <div class="popular-icon w-embed">
                                                     <svg width="26" height="26" viewbox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <path d="M9.05839 10.1185H24L21.8175 19H9.05839L5.11314 8H1" stroke="currentcolor" stroke-width="1.4"></path>
@@ -140,9 +151,9 @@
                                                     <path d="M13.1163 4.21734C13.0593 4.15284 12.9887 4.10026 12.9091 4.06295C12.8294 4.02564 12.7423 4.00441 12.6535 4.00062C12.5646 3.99683 12.4759 4.01056 12.393 4.04093C12.3101 4.07131 12.2347 4.11767 12.1718 4.17705C12.109 4.23643 12.0599 4.30753 12.0277 4.38582C11.9955 4.46411 11.981 4.54787 11.985 4.63176C11.989 4.71565 12.0115 4.79783 12.051 4.87307C12.0905 4.9483 12.1462 5.01493 12.2145 5.06871L16.8153 9.41754H1.60804C1.44387 9.42576 1.2893 9.49312 1.17618 9.60574C1.06306 9.71836 1 9.86765 1 10.0229C1 10.1781 1.06306 10.3274 1.17618 10.44C1.2893 10.5526 1.44387 10.62 1.60804 10.6282H16.8153L12.2073 14.9719C12.0913 15.0866 12.0266 15.239 12.0266 15.3976C12.0266 15.5562 12.0913 15.7086 12.2073 15.8233C12.2665 15.8793 12.3367 15.9237 12.4141 15.9541C12.4915 15.9844 12.5744 16 12.6582 16C12.742 16 12.8249 15.9844 12.9023 15.9541C12.9797 15.9237 13.0499 15.8793 13.1091 15.8233L18.8082 10.4426C18.8688 10.3875 18.9171 10.3214 18.9501 10.2482C18.983 10.1751 19 10.0964 19 10.0169C19 9.93742 18.983 9.85874 18.9501 9.7856C18.9171 9.71245 18.8688 9.64634 18.8082 9.59122L13.1163 4.21734Z" fill="currentcolor"></path>
                                                 </svg>
                                             </div>
-                                        
+
                                             @*<div class="swiper-button-des swiper-button-prev-prod pp"></div>
-                                            <div class="swiper-button-des swiper-button-next-prod"></div>*@
+                                                <div class="swiper-button-des swiper-button-next-prod"></div>*@
                                         </div>
                                         @{
                                             var img1 = Url.Content("~/Images/Products/" + Model.Guid + "/1.png");
@@ -333,46 +344,7 @@
     <script src="../../Template/site/js/webflow.js" type="text/javascript"></script>
     <script src="https://cdn.prod.website-files.com/gsap/3.13.0/gsap.min.js" type="text/javascript"></script> <!--  Swiper JS  -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const trigger = document.querySelector(".cart-open-trigger");
-            const floatingTrigger = document.querySelector(".cart-floating-btn");
-            const popup = document.querySelector(".cart-popup");
-            const overlay = document.querySelector(".cart-popup-overlay");
-            const closeBtn = document.querySelector(".cart-popup-close");
-            function closeCart() {
-                popup.classList.remove("open");
-                overlay.classList.remove("open");
-            }
-            function toggleCart() {
-                const isOpen = popup.classList.contains("open");
-                if (isOpen) {
-                    closeCart();
-                } else {
-                    popup.classList.add("open");
-                    overlay.classList.add("open");
-                }
-            }
-            // Клік по основній кнопці
-            trigger?.addEventListener("click", toggleCart);
-            // Клік по плаваючій кнопці
-            floatingTrigger?.addEventListener("click", toggleCart);
-            // Закриття по кнопці Х
-            closeBtn?.addEventListener("click", closeCart);
-            // Закриття по кліку на фон
-            overlay?.addEventListener("click", closeCart);
-            // Клік будь-де поза попапом → закриття
-            document.addEventListener("click", function (e) {
-                const isOpen = popup.classList.contains("open");
-                if (!isOpen) return;
-                const clickedInsidePopup = popup.contains(e.target);
-                const clickedTrigger = trigger?.contains(e.target) || floatingTrigger?.contains(e.target);
-                if (!clickedInsidePopup && !clickedTrigger) {
-                    closeCart();
-                }
-            });
-        });
-    </script>
+    
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             // Знаходимо всі quantity блоки
@@ -557,7 +529,192 @@
         });
     </script>
 
-    @Html.Partial("_PartialFooterScript")
+    <script>
+        // Функція читання cookies
+        function getCookie(name) {
+            const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? decodeURIComponent(match[2]) : null;
+        }
+
+        // Функція запису cookies
+        function setCookie(name, value, days = 30) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            document.cookie = name + "=" + encodeURIComponent(value) + "; path=/; expires=" + date.toUTCString();
+        }
+
+        // Додаємо в кошик
+        function addToBasket(productGuid, productName, price, size) {
+
+            let basket = getCookie("basket");
+            basket = basket ? JSON.parse(basket) : [];
+
+            // шукаємо товар з таким же GUID + розміром
+            let item = basket.find(x => x.ProductGuid === productGuid && x.Size === size);
+
+            if (item) {
+                item.Count += 1;     // якщо вже є — збільшуємо кількість
+            } else {
+                basket.push({
+                    Id: crypto.randomUUID(),
+                    ProductGuid: productGuid,
+                    Name: productName,
+                    Price: price,
+                    Size: size,
+                    Count: 1
+                });
+            }
+
+            setCookie("basket", JSON.stringify(basket));
+            // alert("Додано в кошик!");
+        }
+
+
+        // Обробка кліку на кнопку корзини
+        document.addEventListener("click", function (e) {
+
+            // Клік по кнопці addcart
+            if (e.target.closest(".addcart")) {
+                e.preventDefault();
+
+                const card = e.target.closest(".popular-item");
+
+                const productGuid = card.getAttribute("data-guid");
+                const productName = card.getAttribute("data-name");
+                const price = parseInt(card.getAttribute("data-price"));
+
+                // знаходимо активний розмір
+                const size = card.querySelector(".wrapper-item-size.active .size-label").innerText.trim();
+
+                addToBasket(productGuid, productName, price, size);
+                // Перезавантажити сторінку через 5 секунди (5000 мс)
+                setTimeout(function () {
+                    window.location.reload();
+                }, 5000);
+            }
+
+            document.addEventListener("click", function (e) {
+
+                const addCartBtn = e.target.closest(".addcart");
+                if (!addCartBtn) return;
+
+                e.preventDefault();
+
+                // === GUID ===
+                const productGuid = addCartBtn.dataset.guid;
+
+                // === Назва товару ===
+                const productNameEl = document.querySelector(".product-title");
+                const productName = productNameEl?.dataset.name || productNameEl?.innerText.trim();
+
+                // === Ціна ===
+                const priceText = document.querySelector(".product-price")?.innerText || "0";
+                const price = parseInt(priceText.replace(/\D/g, ""), 10);
+
+                // === Активний розмір ===
+                const activeSize = document.querySelector(".wrapper-item-size.active .size-label");
+
+                if (!activeSize) {
+                    alert("Будь ласка, виберіть розмір");
+                    return;
+                }
+
+                const size = activeSize.innerText.trim();
+
+                // === Додаємо в корзину ===
+                addToBasket(productGuid, productName, price, size);
+
+                // === Перезавантаження ===
+                setTimeout(function () {
+                    window.location.reload();
+                }, 5000);
+            });
+
+
+            // Вибір розміру
+            if (e.target.closest(".wrapper-item-size")) {
+                const sizeBlock = e.target.closest(".wrapper-item-size");
+                const sizes = sizeBlock.parentElement.querySelectorAll(".wrapper-item-size");
+
+                sizes.forEach(s => s.classList.remove("active"));
+                sizeBlock.classList.add("active");
+            }
+
+        });
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+
+            // Функції для роботи з cookie
+            function getBasket() {
+                const cookie = document.cookie.split('; ').find(row => row.startsWith('basket='));
+                if (!cookie) return [];
+                try {
+                    return JSON.parse(decodeURIComponent(cookie.split('=')[1]));
+                } catch {
+                    return [];
+                }
+            }
+
+            function setBasket(basket) {
+                document.cookie = "basket=" + encodeURIComponent(JSON.stringify(basket)) + ";path=/;max-age=" + 30 * 24 * 60 * 60;
+            }
+
+            // Оновлення числа на сторінці
+            function updateNumber(itemDiv, count) {
+                const numberDiv = itemDiv.querySelector('[data-number]');
+                if (numberDiv) numberDiv.textContent = count;
+            }
+
+            // Делегування подій
+            document.addEventListener('click', function (e) {
+                const itemDiv = e.target.closest('.cart-popup-item');
+                if (!itemDiv) return; // якщо не клік на товар — виходимо
+                const id = itemDiv.dataset.id;
+                let basket = getBasket();
+                const item = basket.find(x => x.Id === id);
+
+                // Кнопка "+"
+                if (e.target.matches('[data-plus]')) {
+                    e.preventDefault();
+                    if (item) {
+                        item.Count += 1;
+                        setBasket(basket);
+                        updateNumber(itemDiv, item.Count);
+                        window.location.reload();
+                    }
+                }
+
+                // Кнопка "-"
+                if (e.target.matches('[data-minus]')) {
+                    e.preventDefault();
+                    if (item && item.Count > 1) {
+                        item.Count -= 1;
+                        setBasket(basket);
+                        updateNumber(itemDiv, item.Count);
+                        window.location.reload();
+                    }
+                }
+
+                // Кнопка видалення
+                if (e.target.matches('.cart-popup-remove')) {
+                    e.preventDefault();
+                    if (item) {
+                        basket = basket.filter(x => x.Id !== id);
+                        setBasket(basket);
+                        itemDiv.remove();
+                        window.location.reload();
+                    }
+                }
+            });
+
+
+        });
+
+
+    </script>
+
 </body>
 </html>
 

@@ -669,10 +669,10 @@ namespace ShopLviv.Controllers
 
 
         [HttpPost]
-        public ActionResult DeletePhoto(int productId, int photoNumber)
+        public ActionResult DeletePhoto(Guid guid, int photoNumber)
         {
 
-            string fullPath = Server.MapPath($"~/Images/Product/{productId}/{photoNumber}.jpg");
+            string fullPath = Server.MapPath($"~/Images/Products/{guid}/{photoNumber}.png");
 
             if (System.IO.File.Exists(fullPath))
             {
@@ -683,27 +683,14 @@ namespace ShopLviv.Controllers
             return Redirect(urlReferrer);
         }
 
-        [HttpPost]
-        public ActionResult DeleteBlogPhoto(int blogId)
-        {
-
-            string fullPath = Server.MapPath($"~/Images/Blog/{blogId}.jpg");
-
-            if (System.IO.File.Exists(fullPath))
-            {
-                System.IO.File.Delete(Path.Combine(fullPath));
-            }
-
-            string urlReferrer = HttpContext.Request.UrlReferrer.ToString();
-            return Redirect(urlReferrer);
-        }
+       
 
         [HttpPost]
-        public ActionResult AddPhoto(int productId, HttpPostedFileBase fileMy)
+        public ActionResult AddPhoto(string productId, HttpPostedFileBase fileMy)
         {
             if (fileMy != null && fileMy.ContentLength > 0)
             {
-                string folderPath = Server.MapPath($"~/Images/Product/{productId}/");
+                string folderPath = Server.MapPath($"~/Images/Products/{productId}/");
 
                 // Створити папку, якщо не існує
                 if (!Directory.Exists(folderPath))
@@ -711,87 +698,24 @@ namespace ShopLviv.Controllers
 
                 // Знайти перший вільний номер (від 1 до 5)
                 int photoNumber = Enumerable.Range(1, 5)
-                    .FirstOrDefault(i => !System.IO.File.Exists(Path.Combine(folderPath, $"{i}.jpg")));
+                    .FirstOrDefault(i => !System.IO.File.Exists(Path.Combine(folderPath, $"{i}.png")));
 
                 // Якщо всі зайняті, можна відмовити або перезаписати
                 if (photoNumber == 0)
                     return Content("Максимум 5 фото вже завантажено.");
 
                 // Зберегти файл
-                string fullPath = Path.Combine(folderPath, $"{photoNumber}.jpg");
+                string fullPath = Path.Combine(folderPath, $"{photoNumber}.png");
                 fileMy.SaveAs(fullPath);
             }
 
             return Redirect(Request.UrlReferrer?.ToString() ?? "/");
         }
 
-        [HttpPost]
-        public ActionResult AddBlogPhoto(int blogId, HttpPostedFileBase fileMy)
-        {
-            if (fileMy != null && fileMy.ContentLength > 0)
-            {
-                string folderPath = Server.MapPath($"~/Images/Blog/");
+       
 
-              
-                // Зберегти файл
-                string fullPath = Path.Combine(folderPath, $"{blogId}.jpg");
-                fileMy.SaveAs(fullPath);
-            }
-
-            return Redirect(Request.UrlReferrer?.ToString() ?? "/");
-        }
-
-
-
-
-        [HttpGet]
-        public ActionResult AddBlog()
-        { 
-           return View();
-        }
-        [HttpPost]
-        [ValidateInput(false)]
-        public ActionResult AddBlog(string name, string text, HttpPostedFileBase fileMy)
-        {
-            string blogJsonPath = Server.MapPath("~/Data/blog.json");
-            List<BlogModel> blogs = new List<BlogModel>();
-
-            // 1. Якщо файл існує – читаємо список
-            if (System.IO.File.Exists(blogJsonPath))
-            {
-                var jsonData = System.IO.File.ReadAllText(blogJsonPath);
-                blogs = JsonConvert.DeserializeObject<List<BlogModel>>(jsonData) ?? new List<BlogModel>();
-            }
-
-            // 2. Генеруємо новий ID
-            int newId = blogs.Any() ? blogs.Max(b => b.id) + 1 : 1;
-
-            // 3. Додаємо новий запис
-            var newBlog = new BlogModel
-            {
-                id = newId,
-                Title = name,
-                Text = text
-            };
-            blogs.Add(newBlog);
-
-            // 4. Зберігаємо оновлений список
-            string updatedJson = JsonConvert.SerializeObject(blogs, Newtonsoft.Json.Formatting.Indented);
-            System.IO.File.WriteAllText(blogJsonPath, updatedJson);
-
-            // 5. Зберігаємо фото (якщо є)
-            if (fileMy != null && fileMy.ContentLength > 0)
-            {
-                string photoFolder = Server.MapPath("~/Images/Blog/");
-                if (!Directory.Exists(photoFolder))
-                    Directory.CreateDirectory(photoFolder);
-
-                string photoPath = Path.Combine(photoFolder, $"{newId}.jpg");
-                fileMy.SaveAs(photoPath);
-            }
-
-            return RedirectToAction("BlogList"); // або назад, або на /Cms/BlogList
-        }
+       
+       
         string ExtractCData(JToken token)
         {
             if (token == null) return string.Empty;
