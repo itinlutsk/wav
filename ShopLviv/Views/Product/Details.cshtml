@@ -13,7 +13,8 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>product-page</title>
+    <title>@Model.Name WAV WOOMEN 👗</title>
+    <meta name="description" content="@Model.CategoryName @Model.Name Ідеальна посадка, преміальні матеріали, багато кольорів і розмірів 🎨. Новинка в Україні 🇺🇦." />
     <meta content="width=device-width, initial-scale=1" name="viewport">
 
     <link href="../../Template/site/css/normalize.css" rel="stylesheet" type="text/css">
@@ -46,7 +47,7 @@
                 <div class="padding-global mob-nw">
                     <div class="container-medium position-relative">
                         <div class="product-info-slider">
-                            <div class="breadcrumbs product">
+                            <div class="breadcrumbs product" >
                                 <a href="/" class="breadcrumbs-link">Головна</a>
                                 <div class="arrow-breadcrumbs w-embed">
                                     <svg width="6" height="6" viewbox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -59,14 +60,14 @@
                                         <path d="M4.24961 2.32225L4.25833 2.31417L5 3.00058L1.75787 6L1.01745 5.31474L3.50794 3.0075L1 0.686407L1.74042 0L4.24961 2.32225Z" fill="currentcolor"></path>
                                     </svg>
                                 </div>
-                                <a href="#" class="breadcrumbs-link last">товар</a>
+                                <a href="#"  class="breadcrumbs-link last">товар</a>
                             </div>
                             <img src="../../Template/site/images/фон.mob.d.avif" loading="lazy" alt="" class="hero_bodi-image-mob bg-mob-prdct">
                             <div class="hero-wrapper">
                                 <div class="grid-hero-content flex">
-                                    <div class="product-info">
+                                    <div class="product-info" style="margin-top:100px !important">
                                         <div class="product-title-wrapper">
-                                            <h1 class="product-title max-width-small">@Model.Name</h1>
+                                            <h1 class="product-title max-width-small pt-5">@Model.Name</h1>
                                             <p class="product-price">@Model.Price UaH</p>
                                         </div>
                                         <div class="product-params">
@@ -78,11 +79,11 @@
                                             </div>
                                             <div class="product-param">
                                                 <p class="param-label">Зріст моделі:</p>
-                                                <p class="param-value">175 cm</p>
+                                                <p class="param-value">@Model.Wav.Height cm</p>
                                             </div>
                                             <div class="product-param">
                                                 <p class="param-label">Розмір на моделі:</p>
-                                                <p class="param-value">m</p>
+                                                <p class="param-value">@Model.Wav.Size</p>
                                             </div>
                                         </div>
                                         <div class="product-size-section">
@@ -91,7 +92,7 @@
                                                 <a href="#" class="product-size-guide">Довідник розмірів</a>
                                             </div>
                                             <div class="product-size-list">
-                                                <div class="size-item ">
+                                                <div class="size-item active">
                                                     <p class="size-label-product">xS</p>
                                                     <div class="size-marker-product"></div>
                                                 </div>
@@ -125,7 +126,10 @@
                                         </div>
                                     </div>
                                     <div class="gallery-wrapper pp">
+
+                                        <!-- Навігація -->
                                         <div class="wrapper-nav">
+
                                             <div class="swiper-button-des swiper-button-prev-prod pp w-embed">
                                                 <svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M13.1163 4.21734C13.0593 4.15284 12.9887 4.10026 12.9091 4.06295C12.8294 4.02564 12.7423 4.00441 12.6535 4.00062C12.5646 3.99683 12.4759 4.01056 12.393 4.04093C12.3101 4.07131 12.2347 4.11767 12.1718 4.17705C12.109 4.23643 12.0599 4.30753 12.0277 4.38582C11.9955 4.46411 11.981 4.54787 11.985 4.63176C11.989 4.71565 12.0115 4.79783 12.051 4.87307C12.0905 4.9483 12.1462 5.01493 12.2145 5.06871L16.8153 9.41754H1.60804C1.44387 9.42576 1.2893 9.49312 1.17618 9.60574C1.06306 9.71836 1 9.86765 1 10.0229C1 10.1781 1.06306 10.3274 1.17618 10.44C1.2893 10.5526 1.44387 10.62 1.60804 10.6282H16.8153L12.2073 14.9719C12.0913 15.0866 12.0266 15.239 12.0266 15.3976C12.0266 15.5562 12.0913 15.7086 12.2073 15.8233C12.2665 15.8793 12.3367 15.9237 12.4141 15.9541C12.4915 15.9844 12.5744 16 12.6582 16C12.742 16 12.8249 15.9844 12.9023 15.9541C12.9797 15.9237 13.0499 15.8793 13.1091 15.8233L18.8082 10.4426C18.8688 10.3875 18.9171 10.3214 18.9501 10.2482C18.983 10.1751 19 10.0964 19 10.0169C19 9.93742 18.983 9.85874 18.9501 9.7856C18.9171 9.71245 18.8688 9.64634 18.8082 9.59122L13.1163 4.21734Z" fill="currentcolor"></path>
@@ -136,44 +140,56 @@
                                                     <path d="M13.1163 4.21734C13.0593 4.15284 12.9887 4.10026 12.9091 4.06295C12.8294 4.02564 12.7423 4.00441 12.6535 4.00062C12.5646 3.99683 12.4759 4.01056 12.393 4.04093C12.3101 4.07131 12.2347 4.11767 12.1718 4.17705C12.109 4.23643 12.0599 4.30753 12.0277 4.38582C11.9955 4.46411 11.981 4.54787 11.985 4.63176C11.989 4.71565 12.0115 4.79783 12.051 4.87307C12.0905 4.9483 12.1462 5.01493 12.2145 5.06871L16.8153 9.41754H1.60804C1.44387 9.42576 1.2893 9.49312 1.17618 9.60574C1.06306 9.71836 1 9.86765 1 10.0229C1 10.1781 1.06306 10.3274 1.17618 10.44C1.2893 10.5526 1.44387 10.62 1.60804 10.6282H16.8153L12.2073 14.9719C12.0913 15.0866 12.0266 15.239 12.0266 15.3976C12.0266 15.5562 12.0913 15.7086 12.2073 15.8233C12.2665 15.8793 12.3367 15.9237 12.4141 15.9541C12.4915 15.9844 12.5744 16 12.6582 16C12.742 16 12.8249 15.9844 12.9023 15.9541C12.9797 15.9237 13.0499 15.8793 13.1091 15.8233L18.8082 10.4426C18.8688 10.3875 18.9171 10.3214 18.9501 10.2482C18.983 10.1751 19 10.0964 19 10.0169C19 9.93742 18.983 9.85874 18.9501 9.7856C18.9171 9.71245 18.8688 9.64634 18.8082 9.59122L13.1163 4.21734Z" fill="currentcolor"></path>
                                                 </svg>
                                             </div>
+                                        
+                                            @*<div class="swiper-button-des swiper-button-prev-prod pp"></div>
+                                            <div class="swiper-button-des swiper-button-next-prod"></div>*@
                                         </div>
-                                        @*<div class="swiper myswiper2">
-                                                <div class="swiper-wrapper img-prod-list2">
-                                                    <div class="swiper-slide img-prod-slide2"><img src="../../Images/Products/@Model.Guid/1.png" loading="lazy" sizes="(max-width: 3801px) 100vw, 3801px" srcset="../../Images/Products/@Model.Guid/1.png 500w, ../../Images/Products/@Model.Guid/1.png 800w, ../../Images/Products/@Model.Guid/1.png 1080w, ../../Images/Products/@Model.Guid/1.png 1600w, ../../Images/Products/@Model.Guid/1.png 3801w" alt="" class="img-slider product"></div>
-                                                    <div class="swiper-slide img-prod-slide2"><img src="../../Images/Products/@Model.Guid/2.png" loading="lazy" sizes="(max-width: 3801px) 100vw, 3801px" srcset="../../Images/Products/@Model.Guid/2.png 500w, ../../Images/Products/@Model.Guid/2.png 800w, ../../Images/Products/@Model.Guid/2.png 1080w, ../../Images/Products/@Model.Guid/2.png 1600w, ../../Images/Products/@Model.Guid/2.png 3801w" alt="" class="img-slider product"></div>
-                                                    <div class="swiper-slide img-prod-slide2"><img src="../../Images/Products/@Model.Guid/3.png" loading="lazy" sizes="(max-width: 3801px) 100vw, 3801px" srcset="../../Images/Products/@Model.Guid/3.png 500w, ../../Images/Products/@Model.Guid/3.png 800w, ../../Images/Products/@Model.Guid/3.png 1080w, ../../Images/Products/@Model.Guid/3.png 1600w, ../../Images/Products/@Model.Guid/3.png 3801w" alt="" class="img-slider product"></div>
+                                        @{
+                                            var img1 = Url.Content("~/Images/Products/" + Model.Guid + "/1.png");
+                                            var img2 = Url.Content("~/Images/Products/" + Model.Guid + "/2.png");
+                                            var img3 = Url.Content("~/Images/Products/" + Model.Guid + "/3.png");
+                                        }
 
-                                                </div>
-                                            </div>
-                                            <div thumbsslider="" class="swiper myswiper">
-                                                <div class="swiper-wrapper img-prod-list2">
-                                                    <div class="swiper-slide img-prod-slide2"><img src="../../Images/Products/@Model.Guid/1.png" loading="lazy" sizes="(max-width: 3801px) 100vw, 3801px" srcset="images/IMG_9796-p-500.avif 500w, images/IMG_9796-p-800.avif 800w, images/IMG_9796-p-1080.avif 1080w, images/IMG_9796-p-1600.avif 1600w, images/IMG_9796.avif 3801w" alt="" class="img-slider"></div>
-                                                    <div class="swiper-slide img-prod-slide2"><img src="../../Images/Products/@Model.Guid/1.png" loading="lazy" sizes="(max-width: 1746px) 100vw, 1746px" srcset="images/IMG_9795-p-500.avif 500w, images/IMG_9795-p-800.avif 800w, images/IMG_9795.avif 1746w" alt="" class="img-slider"></div>
-                                                    <div class="swiper-slide img-prod-slide2"><img src="../../Images/Products/@Model.Guid/1.png" loading="lazy" sizes="(max-width: 2683px) 100vw, 2683px" srcset="images/IMG_9790-p-500.avif 500w, images/IMG_9790-p-800.avif 800w, images/IMG_9790-p-1080.avif 1080w, images/IMG_9790.avif 2683w" alt="" class="img-slider"></div>
-                                                </div>
-                                            </div>*@
-                                        <div class="swiper mySwiper2">
+                                        <!-- ВЕЛИКИЙ СЛАЙДЕР -->
+                                        <div class="swiper myswiper2" style="margin-top:40px !important">
                                             <div class="swiper-wrapper">
-                                                <div class="swiper-slide"><img src="~/Images/Products/@Model.Guid/1.png" /></div>
-                                                <div class="swiper-slide"><img src="~/Images/Products/@Model.Guid/2.png" /></div>
-                                                <div class="swiper-slide"><img src="~/Images/Products/@Model.Guid/3.png" /></div>
+
+                                                <div class="swiper-slide">
+                                                    <img src="@img1" class="img-slider product" loading="lazy" />
+                                                </div>
+
+                                                <div class="swiper-slide">
+                                                    <img src="@img2" class="img-slider product" loading="lazy" />
+                                                </div>
+
+                                                <div class="swiper-slide">
+                                                    <img src="@img3" class="img-slider product" loading="lazy" />
+                                                </div>
+
                                             </div>
                                         </div>
 
-                                        <div class="swiper myswiper" thumbsslider="">
-                                            <div class="swiper-wrapper img-prod-list2">
-                                                @foreach (var photo in ViewBag.Photos)
-                                                {
-                                                    <div class="swiper-slide img-prod-slide2">
-                                                        <img src="~/Images/Products/@Model.Guid/@photo"
-                                                             class="img-slider"
-                                                             loading="lazy" />
-                                                    </div>
-                                                }
+                                        <!-- МАЛИЙ СЛАЙДЕР (ПРЕВʼЮ) -->
+                                        <div class="swiper myswiper">
+                                            <div class="swiper-wrapper">
+
+                                                <div class="swiper-slide">
+                                                    <img src="@img1" class="img-slider" loading="lazy" />
+                                                </div>
+
+                                                <div class="swiper-slide">
+                                                    <img src="@img2" class="img-slider" loading="lazy" />
+                                                </div>
+
+                                                <div class="swiper-slide">
+                                                    <img src="@img3" class="img-slider" loading="lazy" />
+                                                </div>
+
                                             </div>
                                         </div>
 
                                     </div>
+
                                 </div>
                             </div>
                         </div>
@@ -202,9 +218,9 @@
                                             <div class="popular-card">
 
                                                 @{
-                                                    var img1 = "~/Images/Products/" + product.Guid + "/1.png";
-                                                    var img2 = "~/Images/Products/" + product.Guid + "/2.png";
-                                                    var img3 = "~/Images/Products/" + product.Guid + "/3.png";
+                                                    img1 = "~/Images/Products/" + product.Guid + "/1.png";
+                                                    img2 = "~/Images/Products/" + product.Guid + "/2.png";
+                                                    img3 = "~/Images/Products/" + product.Guid + "/3.png";
 
                                                     var noImg = "~/Template/site/assets/img/no.jpg";
 
