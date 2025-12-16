@@ -277,6 +277,8 @@
                                             <p class="checkout-title">Сума</p>
                                             <p class="checkout-title">@totalSum UAH</p>
                                         </div>
+                                        @if (totalSum != 0)
+                                        {
                                         <div class="checkout-form-wrapper w-form">
                                             <form id="email-form" name="email-form" data-name="Email Form" method="get" class="checkout-form" data-wf-page-id="691c8ce7fa94042a91c894cb" data-wf-element-id="eb323ba4-333b-f682-8256-89ecfaab748b">
                                                 <div class="checkout-section">
@@ -344,6 +346,8 @@
                                                 <div>Oops! Something went wrong while submitting the form.</div>
                                             </div>
                                         </div>
+
+                                        }
                                     </div>
                                 </div>
                                 @*<div class="cart-right">

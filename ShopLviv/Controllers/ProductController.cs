@@ -41,6 +41,8 @@ namespace ShopLviv.Controllers
         public ActionResult Details(string id)
         {
 
+
+            ViewBag.RandomProducts = ProductDto.RandomItems();
             // Заповнюємо кошик у ViewBag
             SetBasketToViewBag();
 
