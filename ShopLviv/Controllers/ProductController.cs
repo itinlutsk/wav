@@ -6,7 +6,9 @@ using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
+using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -23,6 +25,54 @@ namespace ShopLviv.Controllers
         public ProductController()
         {
             ViewBag.Categories = CategoryInfo.LoadCategory();
+        }
+
+        [HttpPost]
+        public ActionResult CreateOrder(string fullName, string phone, string citySearch, string warehouse, int totalSum)
+        {
+            string result =
+                $"FullName: {fullName}<br/>" +
+                $"Phone: {phone}<br/>" +
+                $"City: {citySearch}<br/>" +
+                $"Sklad: {warehouse}<br/>" +
+                $"Total: {totalSum}<br/>";
+
+               SendToTelegram(fullName, phone, citySearch, warehouse, totalSum);
+
+            if (Request.Cookies["basket"] != null)
+            {
+                var cookie = new HttpCookie("basket");
+                cookie.Expires = DateTime.Now.AddDays(-1); // минула дата → браузер видалить
+                Response.Cookies.Add(cookie);
+            }
+
+            return Redirect("~/Success.html");
+        }
+
+        private void SendToTelegram(string fullName, string phone, string citySearch, string warehouse, int totalSum)
+        {
+            string botToken = "8585061696:AAEZTtBenXJ-rw3ymHXRneJhJ5SYFLSB9bc";
+            string chatId = "-4996028802";
+
+            string message =
+                "🛒 *Нове замовлення*\n\n" +
+                $"👤 Імʼя: {fullName}\n" +
+                $"📞 Телефон: {phone}\n" +
+                $"🏙 Місто: {citySearch}\n" +
+                $"📦 Відділення: {warehouse}\n" +
+                $"💰 Сума: {totalSum} грн";
+
+            string url =
+                $"https://api.telegram.org/bot{botToken}/sendMessage" +
+                $"?chat_id={chatId}" +
+                $"&text={Uri.EscapeDataString(message)}" +
+                $"&parse_mode=Markdown";
+
+            using (var client = new WebClient())
+            {
+                client.Encoding = Encoding.UTF8;
+                client.DownloadString(url);
+            }
         }
 
         public async Task<ActionResult> Cities(string term)

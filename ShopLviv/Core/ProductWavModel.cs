@@ -7,7 +7,7 @@ using System.Web;
 
 namespace ShopLviv.Core
 {
-
+   
     public class BasketItem
     {
         // Унікальний ідентифікатор позиції (як crypto.randomUUID() в JS)

@@ -21,7 +21,36 @@
     <link href="../../Template/site/images/webclip.png" rel="apple-touch-icon"> <!--  Link Swiper's CSS  -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <!--  Demo styles  -->
+    <style>
+        body.light-theme .popular-card {
+            background-color: #ffffff;
+        }
 
+        .popular-card.height-medium .popular-image {
+            position: absolute;
+            inset: 0; /* top:0; right:0; bottom:0; left:0 */
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* заповнює всю картку без деформації */
+            display: block;
+        }
+        .wrapper-nav.home {
+    right: 0;
+}
+
+@@media screen and (max-width: 991px) {
+    .wrapper-nav {
+        margin-right: 0;
+
+    }
+}
+
+@@media screen and (max-width: 479px) {
+    .wrapper-nav.home {
+        inset: auto -26% 50% 2%;
+    }
+}
+    </style>
 </head>
 <body>
     <div class="page-wrapper">
@@ -38,7 +67,7 @@
                         <div class="hero-wrapper">
                             <div class="grid-hero-content">
                                 <div class="hero-content">
-                                    <h1 class="hero-title">Відчувай, а не носи</h1>
+                                    <h1 class="hero-title" style="letter-spacing:1px">Відчувай, а не носи</h1>
                                     <p class="hero-text">Поєднання витонченості, унікальності та жіночності. Максимальний комфорт та легкість у використанні</p>
                                 </div>
                                 <div class="gallery-wrapper">
@@ -56,9 +85,9 @@
                                     </div>
                                     <div class="swiper myswiper2 height">
                                         <div class="swiper-wrapper img-prod-list2">
-                                            <div class="swiper-slide img-prod-slide-home"><img style="padding-top:80px !important" src="../../Template/site/images/IMG_3923.avif" loading="lazy" alt="" class="img-slider relative"></div>
-                                            <div class="swiper-slide img-prod-slide-home"><img style="padding-top:80px !important" src="../../Template/site/images/IMG_3924.avif" loading="lazy" alt="" class="img-slider relative"></div>
-                                            <div class="swiper-slide img-prod-slide-home"><img style="padding-top:80px !important" src="../../Template/site/images/IMG_3925.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img  src="../../Template/site/images/IMG_3923.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img  src="../../Template/site/images/IMG_3924.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img  src="../../Template/site/images/IMG_3925.avif" loading="lazy" alt="" class="img-slider relative"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -104,7 +133,7 @@
                                         <div class="popular-card height-medium card-3">
                                             <div class="text-card-cat-wrapper">
                                                 <p class="text-card-cat">Жіночність звучить шепотом, <span class="light-span">але</span> залишається в пам’яті надовго</p>
-                                                <p class="text-card-cat-text2">Ходімо у світ комфорту</p>
+                                                @*<p class="text-card-cat-text2">Ходімо у світ комфорту</p>*@
                                             </div>
                                         </div>
                                     </a>
@@ -320,7 +349,9 @@
                                 </div>
                             </div>
                         </div>
-                    </div><img src="../../Template/site/images/zastibka.drk.avif" loading="lazy" sizes="(max-width: 1582px) 100vw, 1582px" srcset="../../Template/site/images/zastibka.drk-p-500.png 500w, ../../Template/site/images/zastibka.drk.avif 1582w" alt="" class="zastibka-drk is-black"><img src="../../Template/site/images/zastibka.lght.avif" loading="lazy" sizes="(max-width: 1582px) 100vw, 1582px" srcset="../../Template/site/images/zastibka.lght-p-500.png 500w, ../../Template/site/images/zastibka.lght.avif 1582w" alt="" class="zastibka-drk is-white">
+                    </div>
+                    <img src="../../Template/site/images/Frame 38.png" loading="lazy" sizes="(max-width: 1582px) 100vw, 1582px" srcset="../../Template/site/images/Frame 38.png 500w, ../../Template/site/images/Frame 38.png 1582w" alt="" class="zastibka-drk is-black">
+                    <img src="../../Template/site/images/Frame 39.png" loading="lazy" sizes="(max-width: 1582px) 100vw, 1582px" srcset="../../Template/site/images/Frame 39.png 500w, ../../Template/site/images/Frame 39.png 1582w" alt="" class="zastibka-drk is-white">
                 </section>
                 <section class="section-benefits">
                     <div class="padding-global">

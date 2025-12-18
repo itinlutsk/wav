@@ -28,6 +28,26 @@
     <link href="../../Template/site/images/webclip.png" rel="apple-touch-icon"> <!--  Link Swiper's CSS  -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <style>
+        @@media (max-width: 991px) {
+            body.light-theme .product-info {
+                background-color: #f3f3f5;
+                background-image: none;
+            }
+        }
+    </style>
+    <style>
+        body.light-theme .popular-card {
+            background-color: #ffffff;
+        }
+
+        .popular-card.height-medium .popular-image {
+            position: absolute;
+            inset: 0; /* top:0; right:0; bottom:0; left:0 */
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* заповнює всю картку без деформації */
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -38,12 +58,6 @@
         <main class="main-wrapper">
 
             @Html.Partial("_PartialHeader")
-
-
-
-
-
-
 
             <section class="section-head">
                 <div class="padding-global mob-nw">
@@ -64,12 +78,11 @@
                                 </div>
                                 <a href="#" class="breadcrumbs-link last">товар</a>
                             </div>
-                            <img src="../../Template/site/images/фон.mob.d.avif" loading="lazy" alt="" class="hero_bodi-image-mob bg-mob-prdct">
                             <div class="hero-wrapper">
                                 <div class="grid-hero-content flex">
-                                    <div class="product-info" style="margin-top:100px !important">
+                                    <div class="product-info">
                                         <div class="product-title-wrapper">
-                                            <h1 class="product-title max-width-small pt-5" data-name="@Model.Name">@Model.Name</h1>
+                                            <h1 class="product-title max-width-small" data-name="@Model.Name">@Model.Name</h1>
                                             <p class="product-price" data-price="@Model.Price">@Model.Price UaH</p>
                                         </div>
                                         <div class="product-params">
@@ -123,10 +136,9 @@
                                                     <div class="size-marker"></div>
                                                 </div>
                                             </div>
-                                           
                                         </div>
                                         <div class="popular-footer button-head">
-                                            <a id="w-node-e4a35b97-1c9d-e5ba-e281-b93f309abe6f-c560e7f2" href="#" class="popular-button-text head-text-button">Виберіть розмір</a>
+                                            <a id="w-node-e4a35b97-1c9d-e5ba-e281-b93f309abe6f-c560e7f2" href="#" class="popular-button-text head-text-button">Офомити замовлення</a>
                                             <a href="#" class="addcart w-inline-block" data-guid="@Model.Guid">
                                                 <div class="popular-icon w-embed">
                                                     <svg width="26" height="26" viewbox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -136,11 +148,20 @@
                                             </a>
                                         </div>
                                     </div>
-                                    <div class="gallery-wrapper pp">
-
-                                        <!-- Навігація -->
+                                    @{
+                                        var img1 = Url.Content("~/Images/Products/" + Model.Guid + "/1.png");
+                                        var img2 = Url.Content("~/Images/Products/" + Model.Guid + "/2.png");
+                                        var img3 = Url.Content("~/Images/Products/" + Model.Guid + "/3.png");
+                                    }
+                                    <div class="swiper myswiper2">
+                                        <div class="swiper-wrapper img-prod-list2-large">
+                                            <div class="swiper-slide img-prod-slide2"><img src="@img1" loading="lazy" alt="" class="img-slider product"></div>
+                                            <div class="swiper-slide img-prod-slide2"><img src="@img2" loading="lazy" alt="" class="img-slider product"></div>
+                                            <div class="swiper-slide img-prod-slide2"><img src="@img3" loading="lazy" alt="" class="img-slider product"></div>
+                                        </div>
+                                    </div>
+                                    <div thumbsslider="" class="swiper myswiper">
                                         <div class="wrapper-nav">
-
                                             <div class="swiper-button-des swiper-button-prev-prod pp w-embed">
                                                 <svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M13.1163 4.21734C13.0593 4.15284 12.9887 4.10026 12.9091 4.06295C12.8294 4.02564 12.7423 4.00441 12.6535 4.00062C12.5646 3.99683 12.4759 4.01056 12.393 4.04093C12.3101 4.07131 12.2347 4.11767 12.1718 4.17705C12.109 4.23643 12.0599 4.30753 12.0277 4.38582C11.9955 4.46411 11.981 4.54787 11.985 4.63176C11.989 4.71565 12.0115 4.79783 12.051 4.87307C12.0905 4.9483 12.1462 5.01493 12.2145 5.06871L16.8153 9.41754H1.60804C1.44387 9.42576 1.2893 9.49312 1.17618 9.60574C1.06306 9.71836 1 9.86765 1 10.0229C1 10.1781 1.06306 10.3274 1.17618 10.44C1.2893 10.5526 1.44387 10.62 1.60804 10.6282H16.8153L12.2073 14.9719C12.0913 15.0866 12.0266 15.239 12.0266 15.3976C12.0266 15.5562 12.0913 15.7086 12.2073 15.8233C12.2665 15.8793 12.3367 15.9237 12.4141 15.9541C12.4915 15.9844 12.5744 16 12.6582 16C12.742 16 12.8249 15.9844 12.9023 15.9541C12.9797 15.9237 13.0499 15.8793 13.1091 15.8233L18.8082 10.4426C18.8688 10.3875 18.9171 10.3214 18.9501 10.2482C18.983 10.1751 19 10.0964 19 10.0169C19 9.93742 18.983 9.85874 18.9501 9.7856C18.9171 9.71245 18.8688 9.64634 18.8082 9.59122L13.1163 4.21734Z" fill="currentcolor"></path>
@@ -151,63 +172,27 @@
                                                     <path d="M13.1163 4.21734C13.0593 4.15284 12.9887 4.10026 12.9091 4.06295C12.8294 4.02564 12.7423 4.00441 12.6535 4.00062C12.5646 3.99683 12.4759 4.01056 12.393 4.04093C12.3101 4.07131 12.2347 4.11767 12.1718 4.17705C12.109 4.23643 12.0599 4.30753 12.0277 4.38582C11.9955 4.46411 11.981 4.54787 11.985 4.63176C11.989 4.71565 12.0115 4.79783 12.051 4.87307C12.0905 4.9483 12.1462 5.01493 12.2145 5.06871L16.8153 9.41754H1.60804C1.44387 9.42576 1.2893 9.49312 1.17618 9.60574C1.06306 9.71836 1 9.86765 1 10.0229C1 10.1781 1.06306 10.3274 1.17618 10.44C1.2893 10.5526 1.44387 10.62 1.60804 10.6282H16.8153L12.2073 14.9719C12.0913 15.0866 12.0266 15.239 12.0266 15.3976C12.0266 15.5562 12.0913 15.7086 12.2073 15.8233C12.2665 15.8793 12.3367 15.9237 12.4141 15.9541C12.4915 15.9844 12.5744 16 12.6582 16C12.742 16 12.8249 15.9844 12.9023 15.9541C12.9797 15.9237 13.0499 15.8793 13.1091 15.8233L18.8082 10.4426C18.8688 10.3875 18.9171 10.3214 18.9501 10.2482C18.983 10.1751 19 10.0964 19 10.0169C19 9.93742 18.983 9.85874 18.9501 9.7856C18.9171 9.71245 18.8688 9.64634 18.8082 9.59122L13.1163 4.21734Z" fill="currentcolor"></path>
                                                 </svg>
                                             </div>
-
-                                            @*<div class="swiper-button-des swiper-button-prev-prod pp"></div>
-                                                <div class="swiper-button-des swiper-button-next-prod"></div>*@
                                         </div>
-                                        @{
-                                            var img1 = Url.Content("~/Images/Products/" + Model.Guid + "/1.png");
-                                            var img2 = Url.Content("~/Images/Products/" + Model.Guid + "/2.png");
-                                            var img3 = Url.Content("~/Images/Products/" + Model.Guid + "/3.png");
-                                        }
-
-                                        <!-- ВЕЛИКИЙ СЛАЙДЕР -->
-                                        <div class="swiper myswiper2" style="margin-top:40px !important">
-                                            <div class="swiper-wrapper">
-
-                                                <div class="swiper-slide">
-                                                    <img src="@img1" class="img-slider product" loading="lazy" />
-                                                </div>
-
-                                                <div class="swiper-slide">
-                                                    <img src="@img2" class="img-slider product" loading="lazy" />
-                                                </div>
-
-                                                <div class="swiper-slide">
-                                                    <img src="@img3" class="img-slider product" loading="lazy" />
-                                                </div>
-
-                                            </div>
+                                        <div class="swiper-wrapper img-prod-list2">
+                                            <div class="swiper-slide img-prod-slide-tumb"><img src="@img1" loading="lazy" alt="" class="img-slider-prew"></div>
+                                            <div class="swiper-slide img-prod-slide-tumb"><img src="@img2" loading="lazy" alt="" class="img-slider-prew"></div>
+                                            <div class="swiper-slide img-prod-slide-tumb"><img src="@img3" loading="lazy" alt="" class="img-slider-prew"></div>
                                         </div>
-
-                                        <!-- МАЛИЙ СЛАЙДЕР (ПРЕВʼЮ) -->
-                                        <div class="swiper myswiper">
-                                            <div class="swiper-wrapper">
-
-                                                <div class="swiper-slide">
-                                                    <img src="@img1" class="img-slider" loading="lazy" />
-                                                </div>
-
-                                                <div class="swiper-slide">
-                                                    <img src="@img2" class="img-slider" loading="lazy" />
-                                                </div>
-
-                                                <div class="swiper-slide">
-                                                    <img src="@img3" class="img-slider" loading="lazy" />
-                                                </div>
-
-                                            </div>
-                                        </div>
-
                                     </div>
-
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="hero_bodi-image-wrapper"><img src="../../Template/site/images/фон.mob.d.avif" loading="lazy" alt="" class="hero_bodi-image-mob product"><img src="../../Template/site/images/Фон2.d.avif" loading="lazy" alt="" class="hero_bodi-image is-black"><img src="../../Template/site/images/Фон2.l.avif" loading="lazy" sizes="(max-width: 2846px) 100vw, 2846px" srcset="../../Template/site/images/Фон2.l-p-500.avif 500w, ../../Template/site/images/Фон2.l.avif 2846w" alt="" class="hero_bodi-image is-white"></div>
+
             </section>
+
+
+
+
+
+
 
 
 
@@ -344,31 +329,8 @@
     <script src="../../Template/site/js/webflow.js" type="text/javascript"></script>
     <script src="https://cdn.prod.website-files.com/gsap/3.13.0/gsap.min.js" type="text/javascript"></script> <!--  Swiper JS  -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            // Знаходимо всі quantity блоки
-            const quantities = document.querySelectorAll("[data-quantity]");
-            quantities.forEach(qty => {
-                const plusBtn = qty.querySelector("[data-plus]");
-                const minusBtn = qty.querySelector("[data-minus]");
-                const numberEl = qty.querySelector("[data-number]");
-                let value = parseInt(numberEl.textContent);
-                // ДОДАТИ
-                plusBtn.addEventListener("click", () => {
-                    value++;
-                    numberEl.textContent = value;
-                });
-                // ЗМЕНШИТИ
-                minusBtn.addEventListener("click", () => {
-                    if (value > 1) {
-                        value--;
-                        numberEl.textContent = value;
-                    }
-                });
-            });
-        });
-    </script>
+
+
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const btn = document.querySelector(".theme-toggle-btn");
@@ -389,6 +351,44 @@
     </script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.querySelector('.addcart-modal-overlay');
+            const modalBox = document.querySelector('.addcart-modal-window');
+            const addBtns = document.querySelectorAll('.addcart');
+            let hideTimer = null; // глобальний таймер
+            function showModal() {
+                modal.classList.add('show');       // display:flex + opacity:1
+                startHideTimer();                  // запускаємо відлік
+            }
+            function hideModal() {
+                modal.style.opacity = "0";
+                setTimeout(() => {
+                    modal.classList.remove('show');
+                    modal.style.opacity = "";
+                }, 350); // час анімації
+            }
+            function startHideTimer() {
+                clearTimeout(hideTimer); // на всяк
+                hideTimer = setTimeout(() => hideModal(), 2000);
+            }
+            // ❗ якщо миша зайшла на модальне вікно → не закривати
+            modalBox.addEventListener("mouseenter", () => {
+                clearTimeout(hideTimer); // стоп таймера
+            });
+            // ❗ коли миша пішла — продовжити відлік
+            modalBox.addEventListener("mouseleave", () => {
+                startHideTimer();
+            });
+            // по кліку add → відкриття
+            addBtns.forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    showModal();
+                })
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
             // Знаходимо всі quantity блоки
             const quantities = document.querySelectorAll("[data-quantity]");
             quantities.forEach(qty => {
@@ -411,6 +411,33 @@
             });
         });
     </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const trigger = document.querySelector(".product-size-guide"); // кнопка відкриття
+            const popup = document.querySelector("#sizeguide-id");       // сам блок
+            const overlay = document.querySelector(".sizeguide-overlay");   // фон
+            const closeBtn = document.querySelector(".sizeguide-close");     // кнопка Х (необовʼязково)
+            function closeSizeGuide() {
+                popup.classList.remove("open");
+                overlay.classList.remove("open");
+            }
+            trigger.addEventListener("click", function () {
+                const isOpen = popup.classList.contains("open");
+                if (isOpen) {
+                    closeSizeGuide();
+                } else {
+                    popup.classList.add("open");
+                    overlay.classList.add("open");
+                }
+            });
+            // Закриття по кнопці Х
+            if (closeBtn) closeBtn.addEventListener("click", closeSizeGuide);
+            // Закриття по кліку по фону
+            overlay.addEventListener("click", closeSizeGuide);
+        });
+    </script>
+
+
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             // шукаємо всі блоки wrapper-item-size
@@ -713,6 +740,64 @@
         });
 
 
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const trigger = document.querySelector(".cart-open-trigger");
+            const floatingTrigger = document.querySelector(".cart-floating-btn");
+            const popup = document.querySelector(".cart-popup");
+            const overlay = document.querySelector(".cart-popup-overlay");
+            const closeBtn = document.querySelector(".cart-popup-close");
+            function closeCart() {
+                popup.classList.remove("open");
+                overlay.classList.remove("open");
+            }
+            function toggleCart() {
+                const isOpen = popup.classList.contains("open");
+                if (isOpen) {
+                    closeCart();
+                } else {
+                    popup.classList.add("open");
+                    overlay.classList.add("open");
+                }
+            }
+            // Клік по основній кнопці
+            trigger?.addEventListener("click", toggleCart);
+            // Клік по плаваючій кнопці
+            floatingTrigger?.addEventListener("click", toggleCart);
+            // Закриття по кнопці Х
+            closeBtn?.addEventListener("click", closeCart);
+            // Закриття по кліку на фон
+            overlay?.addEventListener("click", closeCart);
+            // Клік будь-де поза попапом → закриття
+            document.addEventListener("click", function (e) {
+                const isOpen = popup.classList.contains("open");
+                if (!isOpen) return;
+                const clickedInsidePopup = popup.contains(e.target);
+                const clickedTrigger = trigger?.contains(e.target) || floatingTrigger?.contains(e.target);
+                if (!clickedInsidePopup && !clickedTrigger) {
+                    closeCart();
+                }
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btn = document.querySelector(".theme-toggle-btn");
+            // при завантаженні сторінки перевіряємо, чи є збережена тема
+            if (localStorage.getItem("theme") === "light") {
+                document.body.classList.add("light-theme");
+            }
+            btn.addEventListener("click", () => {
+                document.body.classList.toggle("light-theme");
+                // зберігаємо вибір
+                if (document.body.classList.contains("light-theme")) {
+                    localStorage.setItem("theme", "light");
+                } else {
+                    localStorage.setItem("theme", "dark");
+                }
+            });
+        });
     </script>
 
 </body>

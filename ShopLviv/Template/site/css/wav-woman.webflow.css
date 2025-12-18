@@ -1477,9 +1477,14 @@ figcaption {
 }
 
 .popular-card {
+  background-color: #110e0e;
+  flex-flow: column;
+  justify-content: flex-end;
+  align-items: center;
   width: 100%;
   height: 436px;
   transition: all .2s;
+  display: flex;
   position: relative;
 }
 
@@ -1515,9 +1520,13 @@ figcaption {
 }
 
 .popular-image {
-  object-fit: cover;
+  object-fit: contain;
+  justify-content: center;
+  align-items: flex-end;
   width: 100%;
-  height: 100%;
+  max-width: none;
+  height: 90%;
+  position: absolute;
 }
 
 .popular-grid-wrapper {
@@ -1614,7 +1623,6 @@ figcaption {
 }
 
 .popular-item {
-  height: auto;
   transition: all .2s;
 }
 
@@ -1664,7 +1672,7 @@ figcaption {
   color: #e3e3e3;
   justify-content: flex-start;
   align-items: flex-end;
-  height: 30px;
+  height: 26px;
   margin-top: -30px;
   padding-left: 28px;
   transition: all .2s;
@@ -1732,7 +1740,13 @@ figcaption {
 }
 
 .grid-hero-content.flex {
-  display: flex;
+  grid-column-gap: 40px;
+  grid-row-gap: 40px;
+  grid-template-rows: auto;
+  grid-template-columns: .5fr 1fr .5fr;
+  grid-auto-columns: 1fr;
+  place-items: center;
+  display: grid;
 }
 
 .navbar {
@@ -2107,6 +2121,10 @@ figcaption {
   display: none;
 }
 
+.hero_bodi-image-mob.product.is-white, .hero_bodi-image-mob.bg-mob-prdct.is-white {
+  display: none;
+}
+
 .image-bg-mob {
   display: none;
   position: absolute;
@@ -2457,6 +2475,7 @@ figcaption {
   width: 100%;
   max-width: 330px;
   height: 100%;
+  margin-right: auto;
   font-weight: 600;
   display: flex;
 }
@@ -2684,12 +2703,13 @@ figcaption {
 }
 
 .swiper.myswiper {
-  max-height: 300px;
+  max-width: 260px;
+  max-height: 355px;
+  margin-left: auto;
   overflow: hidden;
 }
 
 .swiper.myswiper2 {
-  height: 600px;
   overflow: hidden;
 }
 
@@ -2715,6 +2735,12 @@ figcaption {
   display: flex;
 }
 
+.swiper-wrapper.img-prod-list2-large {
+  justify-content: space-between;
+  align-items: flex-end;
+  display: flex;
+}
+
 .swiper-slide {
   width: 100%;
   height: 100%;
@@ -2737,7 +2763,8 @@ figcaption {
 .swiper-slide.img-prod-slide2 {
   flex: none;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
+  height: 90svh;
   display: flex;
 }
 
@@ -2750,6 +2777,13 @@ figcaption {
   height: 100%;
   display: flex;
   overflow: hidden;
+}
+
+.swiper-slide.img-prod-slide-tumb {
+  flex: none;
+  justify-content: center;
+  align-items: flex-end;
+  display: flex;
 }
 
 .product-info-image {
@@ -3575,6 +3609,12 @@ figcaption {
   display: flex;
 }
 
+.img-slider {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
 .img-slider.relative {
   max-width: 350px;
   height: auto;
@@ -3582,7 +3622,7 @@ figcaption {
 }
 
 .img-slider.product {
-  max-width: 400px;
+  object-fit: contain;
 }
 
 .swiper-button-next {
@@ -3612,7 +3652,10 @@ figcaption {
 }
 
 .gallery-wrapper.pp {
-  place-items: center stretch;
+  justify-content: space-between;
+  place-items: flex-end stretch;
+  max-width: none;
+  display: flex;
 }
 
 .div-block {
@@ -3642,10 +3685,10 @@ figcaption {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 25%;
+  max-width: 260px;
   display: flex;
   position: absolute;
-  inset: auto 10px 50% auto;
+  inset: auto auto 50%;
 }
 
 .wrapper-nav.home {
@@ -3793,6 +3836,49 @@ figcaption {
   display: flex;
   position: absolute;
   inset: -7% 0% auto auto;
+}
+
+.city-dropdown {
+  width: 100%;
+}
+
+.city-dropdown__toggle {
+  width: 100%;
+  padding: 0;
+}
+
+.city-dropdown__nav {
+  grid-column-gap: 2px;
+  grid-row-gap: 2px;
+  text-transform: none;
+  background-color: #fff;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-height: 106px;
+  font-size: 12px;
+  display: flex;
+  overflow: auto;
+}
+
+.link-city {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+}
+
+.img-slider-prew {
+  object-fit: contain;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.img-slider-prew.relative {
+  max-width: 350px;
+  height: auto;
+  position: relative;
 }
 
 @media screen and (max-width: 991px) {
@@ -4036,7 +4122,6 @@ figcaption {
   }
 
   .hero-wrapper {
-    height: auto;
     padding-top: 80px;
   }
 
@@ -4134,7 +4219,6 @@ figcaption {
     grid-template-rows: auto;
     grid-template-columns: 276px 1fr;
     grid-auto-columns: 1fr;
-    height: auto;
     padding-top: 32px;
     display: flex;
   }
@@ -4244,8 +4328,6 @@ figcaption {
     margin-top: 0;
     padding-top: 34px;
     padding-bottom: 52px;
-    padding-left: 8px;
-    padding-right: 8px;
   }
 
   .footer-wrapper {
@@ -4344,14 +4426,20 @@ figcaption {
   }
 
   .hero_bodi-image-mob.product {
+    object-position: 50% 100%;
     justify-content: center;
     align-items: center;
-    display: none;
+    position: absolute;
+    inset: auto 0% 24%;
   }
 
   .hero_bodi-image-mob.bg-mob-prdct {
+    object-fit: fill;
+    object-position: 50% 50%;
+    max-width: none;
+    height: 100%;
     position: absolute;
-    inset: -39% 0% 0%;
+    inset: -22% 0% 0%;
   }
 
   .image-bg-mob {
@@ -4625,15 +4713,15 @@ figcaption {
   }
 
   .swiper.myswiper {
-    max-width: 200px;
+    max-width: 180px;
+    max-height: 250px;
     display: none;
     position: absolute;
-    inset: auto 0% 0% auto;
+    inset: auto 12px 23% 0%;
   }
 
   .swiper.myswiper2 {
-    max-width: 300px;
-    height: 400px;
+    height: 600px;
   }
 
   .swiper-wrapper.product-main-wrapper {
@@ -4647,6 +4735,10 @@ figcaption {
   .swiper-slide.thumb-item {
     width: 84%;
     height: 96%;
+  }
+
+  .swiper-slide.img-prod-slide2 {
+    height: 100%;
   }
 
   .product-info-image {
@@ -4947,11 +5039,6 @@ figcaption {
     position: static;
   }
 
-  .img-slider.product {
-    max-width: none;
-    height: 100%;
-  }
-
   .swiper-button-next {
     top: -30px;
     right: 16px;
@@ -4976,7 +5063,7 @@ figcaption {
     margin-bottom: 24px;
     margin-left: auto;
     margin-right: auto;
-    inset: auto 0% 0%;
+    inset: auto 0% 24%;
   }
 
   .swiper-button-next-prod, .swiper-button-des {
@@ -4987,6 +5074,11 @@ figcaption {
   .button-medium-cart {
     padding-top: 22px;
     padding-bottom: 22px;
+  }
+
+  .img-slider-prew.product {
+    max-width: none;
+    height: 100%;
   }
 }
 
@@ -5248,6 +5340,15 @@ figcaption {
   .section-technology {
     padding-left: 12px;
     padding-right: 12px;
+  }
+
+  .footer {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .swiper.myswiper {
+    bottom: 34%;
   }
 
   .benefits-grid {
@@ -5612,6 +5713,10 @@ figcaption {
 
   .cart-floating-btn {
     bottom: 40px;
+  }
+
+  .img-slider-prew.relative {
+    max-width: 260px;
   }
 }
 

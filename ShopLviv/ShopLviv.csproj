@@ -1599,6 +1599,7 @@
     <Content Include="Template\site\seo.html" />
     <Content Include="Template\site\style-guide.html" />
     <Content Include="Template\site\thank-you.html" />
+    <Content Include="Success.html" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

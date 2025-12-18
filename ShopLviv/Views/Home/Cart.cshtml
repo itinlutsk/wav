@@ -1,4 +1,5 @@
 ﻿@using ShopLviv.Core
+@using System.Text.RegularExpressions;
 @{
 
     Layout = null;
@@ -21,6 +22,23 @@
     <link href="../../Template/site/images/favicon.png" rel="shortcut icon" type="image/x-icon">
     <link href="../../Template/site/images/webclip.png" rel="apple-touch-icon"> <!--  Link Swiper's CSS  -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        body.light-theme .popular-card {
+            background-color: #ffffff;
+        }
+
+        .popular-card.height-medium .popular-image {
+            position: absolute;
+            inset: 0; /* top:0; right:0; bottom:0; left:0 */
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* заповнює всю картку без деформації */
+            display: block;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/5.0.8/inputmask.min.js"></script>
+
+
 </head>
 <body>
     <div class="page-wrapper">
@@ -281,93 +299,115 @@
                                         </div>
                                         @if (totalSum != 0)
                                         {
-                                        <div class="checkout-form-wrapper w-form">
-                                            <form id="email-form" name="email-form" data-name="Email Form" method="get" class="checkout-form" data-wf-page-id="691c8ce7fa94042a91c894cb" data-wf-element-id="eb323ba4-333b-f682-8256-89ecfaab748b">
-                                                <div class="checkout-section">
-                                                    <p class="checkout-section-title">Спосіб оплати</p>
-                                                    <div class="checkout-options">
-                                                        @*<label class="w-checkbox checkout-checkbox-field">
-                                                                <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox"></div><input type="checkbox" id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1"><span class="checkout-checkbox-label w-form-label" for="checkbox">Онлайн</span>
-                                                            </label>*@
-                                                        <label class="w-checkbox checkout-checkbox-field">
-                                                            <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox w--redirected-checked">
+                                            <div class="checkout-form-wrapper w-form">
+                                                <form id="email-form" name="email-form" data-name="Email Form" method="post" action="/Product/CreateOrder" class="checkout-form" data-wf-page-id="691c8ce7fa94042a91c894cb" data-wf-element-id="eb323ba4-333b-f682-8256-89ecfaab748b">
+                                                    <div class="checkout-section">
+                                                        <p class="checkout-section-title">Спосіб оплати</p>
+                                                        <div class="checkout-options">
+                                                            @*<label class="w-checkbox checkout-checkbox-field">
+                                                                    <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox"></div><input type="checkbox" id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1"><span class="checkout-checkbox-label w-form-label" for="checkbox">Онлайн</span>
+                                                                </label>*@
+                                                            <label class="w-checkbox checkout-checkbox-field">
+                                                                <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox w--redirected-checked">
+                                                                </div>
+                                                                <input type="checkbox" checked id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1"><span class="checkout-checkbox-label w-form-label" for="checkbox">Оплата при отриманні</span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="checkout-section not-padding">
+                                                        <p class="checkout-section-title">Персональні дані</p>
+                                                        <div class="checkout-section-content">
+                                                            <input class="checkout-input w-input" maxlength="256" name="fullName" data-name="Field" placeholder="Прізвище та Ім’я" type="text" id="fullName" required="">
+                                                            <input class="checkout-input w-input"
+                                                                   name="phone"
+                                                                   type="tel"
+                                                                   id="phone"
+                                                                   placeholder="+38 (0__) ___-__-__"
+                                                                   required>
+
+                                                            <script>
+                                                                const phoneInput = document.getElementById('phone');
+
+                                                                phoneInput.addEventListener('input', function () {
+                                                                    // залишаємо тільки цифри
+                                                                    let numbers = this.value.replace(/\D/g, '');
+
+                                                                    // додаємо форматування +38 (0XX) XXX-XX-XX
+                                                                    if (numbers.startsWith('380')) numbers = numbers.slice(2); // прибираємо зайве 38
+                                                                    let formatted = '+38 ';
+
+                                                                    if (numbers.length > 0) formatted += '(' + numbers.substring(0, 3);
+                                                                    if (numbers.length >= 4) formatted += ') ' + numbers.substring(3, 6);
+                                                                    if (numbers.length >= 7) formatted += '-' + numbers.substring(6, 8);
+                                                                    if (numbers.length >= 9) formatted += '-' + numbers.substring(8, 10);
+
+                                                                    this.value = formatted;
+                                                                });
+                                                            </script>
+                                                        </div>
+                                                    </div>
+                                                    <div class="checkout-section not-padding">
+                                                        <p class="checkout-section-title">Доставка</p>
+                                                        <div class="checkout-section-content">
+                                                            <label class="w-checkbox checkout-checkbox-field" style="padding-bottom:20px !important">
+                                                                <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox w--redirected-checked"></div>
+                                                                <input type="checkbox" checked id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1">
+                                                                <span class="checkout-checkbox-label w-form-label" for="checkbox">Нова Пошта</span>
+                                                            </label>
+                                                            <!-- CITY DROPDOWN -->
+                                                            <div data-hover="false"
+                                                                 data-delay="0"
+                                                                 class="city-dropdown w-dropdown">
+
+                                                                <!-- TOGGLE -->
+                                                                <div class="city-dropdown__toggle w-dropdown-toggle"
+                                                                     role="button"
+                                                                     tabindex="0">
+
+                                                                    <input class="checkout-input w-input"
+                                                                           id="citySearch" name="citySearch"
+                                                                           placeholder="Почніть вводити місто"
+                                                                           autocomplete="off"
+                                                                           type="text" required />
+
+                                                                </div>
+
+                                                                <input type="hidden" name="totalSum" value="@totalSum" id="totalSum" />
+                                                                <!-- LIST -->
+                                                                <nav class="city-dropdown__list w-dropdown-list">
+                                                                    <div class="city-dropdown__nav" id="cityList">
+                                                                    </div>
+                                                                </nav>
+
                                                             </div>
-                                                            <input type="checkbox" checked id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1"><span class="checkout-checkbox-label w-form-label" for="checkbox">Оплата при отриманні</span>
-                                                        </label>
+
+                                                            <select class="checkout-input w-input mt-6" style="background-color: transparent !important; appearance: none; -webkit-appearance: none; -moz-appearance: none;" name="warehouse" id="warehouse" disabled required>
+                                                                <option value="" disabled selected>Оберіть відділення</option>
+                                                            </select>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div class="checkout-section not-padding">
-                                                    <p class="checkout-section-title">Персональні дані</p>
-                                                    <div class="checkout-section-content">
-                                                        <input class="checkout-input w-input" maxlength="256" name="field" data-name="Field" placeholder="Прізвище та Ім’я" type="text" id="name" required="">
-                                                        <input class="checkout-input w-input" maxlength="256" name="field" data-name="Field" placeholder="Контактний телефон" type="tel" id="phone" required="">
+                                                    <div class="cart-summary check">
+                                                        <div class="summary-row">
+                                                            <p class="summary-label-cart">До сплати</p>
+                                                            <p class="summary-value-cart">@totalSum UAH</p>
+                                                        </div>
 
-                                                    </div>
-                                                </div>
-                                                <div class="checkout-section not-padding">
-                                                    <p class="checkout-section-title">Доставка</p>
-                                                    <div class="checkout-section-content">
-                                                        <label class="w-checkbox checkout-checkbox-field" style="padding-bottom:20px !important">
-                                                            <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox w--redirected-checked"></div>
-                                                            <input type="checkbox" checked id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1">
-                                                            <span class="checkout-checkbox-label w-form-label" for="checkbox">Нова Пошта</span>
-                                                        </label>
-                                                        <input type="text"
-                                                               class="checkout-input w-input mt-6"
-                                                               id="citySearch"
-                                                               placeholder="Почніть вводити місто">
-
-                                                        <select class="checkout-input w-input mt-2"
-                                                                name="CityRef"
-                                                                id="city"
-                                                                size="5"
-                                                                style="display:none;">
-                                                        </select>
-
-                                                        <select class="checkout-input w-input mt-6" style="background-color: transparent !important; appearance: none; -webkit-appearance: none; -moz-appearance: none;" name="WarehouseRef" id="warehouse" disabled>
-                                                            <option value="" disabled selected>Оберіть відділення</option>
-                                                        </select>
-
-
-
-
+                                                        <input type="submit" data-wait="Please wait..." class="summary-checkout-btn w-button" value="Офомити замовлення">
 
                                                     </div>
+                                                </form>
+                                                <div class="w-form-done">
+                                                    <div>Thank you! Your submission has been received!</div>
                                                 </div>
-                                                <div class="cart-summary check">
-                                                    <div class="summary-row">
-                                                        <p class="summary-label-cart">До сплати</p>
-                                                        <p class="summary-value-cart">@totalSum UAH</p>
-                                                    </div><input type="submit" data-wait="Please wait..." class="summary-checkout-btn w-button" value="Офомити замовлення">
+                                                <div class="w-form-fail">
+                                                    <div>Oops! Something went wrong while submitting the form.</div>
                                                 </div>
-                                            </form>
-                                            <div class="w-form-done">
-                                                <div>Thank you! Your submission has been received!</div>
                                             </div>
-                                            <div class="w-form-fail">
-                                                <div>Oops! Something went wrong while submitting the form.</div>
-                                            </div>
-                                        </div>
 
                                         }
                                     </div>
                                 </div>
-                                @*<div class="cart-right">
-                                        <p class="cart-title">Замовлення</p>
-                                        <div class="order-summary">
-                                            <div class="summary-row-cart">
-                                                <p class="summary-value">Сума</p>
-                                                <p class="summary-label">2400 UAH</p>
-                                            </div>
-                                            <div class="cart-summary">
-                                                <div class="summary-row">
-                                                    <p class="summary-label-cart">До сплати</p>
-                                                    <p class="summary-value-cart">2400 UAH</p>
-                                                </div>
-                                                <a href="checkout.html" class="summary-checkout-btn w-button">Офомити замовлення</a>
-                                            </div>
-                                        </div>
-                                    </div>*@
+
                             </div>
                         </div>
                     </div>
@@ -378,7 +418,60 @@
             @Html.Partial("_PartialFooter")
         </main>
         <div class="style w-embed">
+
+
             <style>
+                /* прибрати outline при кліку */
+                input:focus,
+                input:focus-visible,
+                select:focus,
+                select:focus-visible,
+                textarea:focus,
+                textarea:focus-visible {
+                    outline: none !important;
+                    box-shadow: none !important;
+                }
+
+                .link-city {
+                    color: black;
+                    cursor: pointer;
+                    width: 100%;
+                }
+
+                option {
+                    color: black;
+                }
+
+                .city-dropdown {
+                    width: 100%;
+                }
+
+                .city-dropdown__toggle {
+                    width: 100%;
+                    padding: 0;
+                }
+
+                .city-dropdown__nav {
+                    grid-column-gap: 2px;
+                    grid-row-gap: 2px;
+                    text-transform: none;
+                    background-color: #fff;
+                    flex-flow: column;
+                    justify-content: flex-start;
+                    align-items: flex-start;
+                    max-height: 106px;
+                    font-size: 12px;
+                    display: flex;
+                    padding: 0px;
+                    overflow: auto;
+                }
+
+                    .city-dropdown__nav.is-filled {
+                        padding: 8px;
+                    }
+
+
+
                 /* активний стан */
                 .addcart-modal-overlay.show {
                     display: flex;
@@ -1300,85 +1393,227 @@
     </script>
 
     <script>
-        $(document).ready(function () {
+        /*
+                    let cityTimer = null;
 
-            $.getJSON('/Product/Cities', { term: '' }, function (data) {
-                $('#city').empty().append(
-                    '<option class="cart-floating-btn" value="" disabled selected>Оберіть місто</option>'
-                );
+                    $('#citySearch').on('input', function () {
+                        let term = $(this).val();
 
-                $.each(data, function (i, item) {
-                    $('#city').append(
-                        `<option class="cart-floating-btn" value="${item.Ref}">${item.Name}</option>`
-                    );
-                });
-            });
+                        if (term.length < 3) {
+                            $('#city').hide();
+                            return;
+                        }
 
-            // 2️⃣ При зміні міста — тягнемо відділення
-            $('#city').on('change', function () {
-                let cityRef = $(this).val();
+                        clearTimeout(cityTimer);
 
-                $('#warehouse')
-                    .prop('disabled', true)
-                    .empty()
-                    .append('<option class="cart-floating-btn" disabled selected>Завантаження...</option>');
+                        cityTimer = setTimeout(function () {
+                            $.getJSON('/Product/Cities', { term: term }, function (data) {
 
-                $.getJSON('/Product/Warehouses', { cityRef: cityRef }, function (data) {
-                    $('#warehouse').empty().append(
-                        '<option value="" class="cart-floating-btn" disabled selected>Оберіть відділення</option>'
-                    );
+                                $('#city').empty().show();
 
-                    $.each(data, function (i, item) {
-                        $('#warehouse').append(
-                            `<option class="cart-floating-btn" value="${item.Ref}">${item.Name}</option>`
-                        );
+                                if (data.length === 0) {
+                                    $('#city').append('<option disabled>Нічого не знайдено</option>');
+                                    return;
+                                }
+
+                                $.each(data, function (i, item) {
+                                    $('#city').append(
+                                        `<option value="${item.Ref}">${item.Name}</option>`
+                                    );
+                                });
+                            });
+                        }, 300); // debounce
                     });
 
-                    $('#warehouse').prop('disabled', false);
-                });
-            });
-
-        });
+                    // вибір міста
+                    $('#city').on('change', function () {
+                        let text = $('#city option:selected').text();
+                        $('#citySearch').val(text);
+                        $('#city').hide();
+                    });*/
     </script>
+
     <script>
-        let cityTimer = null;
+        $(function () {
 
-        $('#citySearch').on('input', function () {
-            let term = $(this).val();
+            let cityTimer = null;
+            let isProgrammaticCitySet = false;
 
-            if (term.length < 3) {
-                $('#city').hide();
-                return;
+            const $input = $('#citySearch');
+            const $list = $('#cityList');                 // .city-dropdown__nav
+            const $dropdown = $('.city-dropdown');
+            const $warehouse = $('#warehouse');
+
+            // hidden input для CityRef (якщо ще не існує)
+            let $cityRef = $('#cityRef');
+            if (!$cityRef.length) {
+                $cityRef = $('<input>', {
+                    type: 'hidden',
+                    id: 'cityRef',
+                    name: 'CityRef'
+                });
+                $dropdown.after($cityRef);
             }
 
-            clearTimeout(cityTimer);
+            /* =========================
+               helpers
+            ========================= */
+            function ddOpen() {
+                if (window.Webflow && Webflow.require) {
+                    try { Webflow.require('dropdown').open($dropdown); } catch (e) { }
+                }
+            }
 
-            cityTimer = setTimeout(function () {
-                $.getJSON('/Product/Cities', { term: term }, function (data) {
+            function ddClose() {
+                if (window.Webflow && Webflow.require) {
+                    try { Webflow.require('dropdown').close($dropdown); } catch (e) { }
+                }
+            }
 
-                    $('#city').empty().show();
+            function resetWarehouses() {
+                $warehouse.prop('disabled', true);
+                $warehouse.empty().append(
+                    '<option value="" disabled selected>Оберіть відділення</option>'
+                );
+            }
 
-                    if (data.length === 0) {
-                        $('#city').append('<option disabled>Нічого не знайдено</option>');
+            function clearList() {
+                $list.empty();
+                $list.removeClass('is-filled'); // ⬅️ прибираємо padding
+            }
+
+            resetWarehouses();
+            clearList();
+
+            /* =========================
+               ПОШУК МІСТ
+            ========================= */
+            $input.on('input', function () {
+                if (isProgrammaticCitySet) return;
+
+                const term = $input.val().trim();
+
+                $cityRef.val('');
+                clearList();
+                resetWarehouses();
+
+                if (term.length < 2) {
+                    ddClose();
+                    return;
+                }
+
+                clearTimeout(cityTimer);
+
+                cityTimer = setTimeout(() => {
+                    $.getJSON('/Product/Cities', { term }, function (data) {
+
+                        clearList();
+
+                        if (!data || !data.length) {
+                            // можна показати empty-state без padding
+                            $list.append('<div class="city-empty">Нічого не знайдено</div>');
+                            ddOpen();
+                            return;
+                        }
+
+                        data.forEach(item => {
+                            $list.append(`
+                                        <div class="link-city"
+                                             role="button"
+                                             tabindex="0"
+                                             data-city-ref="${item.Ref}">
+                                          ${item.Name}
+                                        </div>
+                                      `);
+                        });
+
+                        // ⬅️ padding зʼявляється ТІЛЬКИ коли є результати
+                        $list.addClass('is-filled');
+                        ddOpen();
+                    });
+                }, 300);
+            });
+
+
+
+
+            /* =========================
+               ВИБІР МІСТА
+            ========================= */
+            $(document).on('pointerdown mousedown', '#cityList .link-city', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const cityName = $(this).text().trim();
+                const cityRef = $(this).data('city-ref');
+
+
+
+                if (!cityRef) return;
+
+                isProgrammaticCitySet = true;
+                $input.val(cityName);
+                $cityRef.val(cityRef);
+                isProgrammaticCitySet = false;
+
+                // reset відділень
+                $warehouse.prop('disabled', true);
+                $warehouse.empty().append(
+                    '<option value="" disabled selected>Завантаження…</option>'
+                );
+
+                // API відділень
+                $.getJSON('/Product/Warehouses', { cityRef }, function (data) {
+
+                    $warehouse.empty();
+
+                    if (!data || !data.length) {
+                        $warehouse.append(
+                            '<option value="" disabled selected>Відділення не знайдено</option>'
+                        );
+                        $warehouse.prop('disabled', true);
                         return;
                     }
 
-                    $.each(data, function (i, item) {
-                        $('#city').append(
-                            `<option value="${item.Ref}">${item.Name}</option>`
-                        );
-                    });
-                });
-            }, 300); // debounce
-        });
+                    $warehouse.append(
+                        '<option value="" disabled selected>Оберіть відділення</option>'
+                    );
 
-        // вибір міста
-        $('#city').on('change', function () {
-            let text = $('#city option:selected').text();
-            $('#citySearch').val(text);
-            $('#city').hide();
+                    data.forEach(item => {
+                        const label =
+                            item.DescriptionUa ||
+                            item.Description ||
+                            item.Name ||
+                            'Відділення';
+
+                        $warehouse.append(`
+                                      <option value="${label}">
+                                        ${label}
+                                      </option>
+                                    `);
+                    });
+
+                    $warehouse.prop('disabled', false);
+                });
+
+                clearList();
+                ddClose();
+            });
+
+            /* =========================
+               КЛІК ПОЗА ДРОПОМ
+            ========================= */
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.city-dropdown').length) {
+                    clearList();
+                    ddClose();
+                }
+            });
+
         });
     </script>
+
+    
 
 
 </body>
