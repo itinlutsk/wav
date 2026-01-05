@@ -14,6 +14,11 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
+using System.Security.Cryptography;
+using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.Security;
+
+
 
 namespace ShopLviv.Controllers
 {
@@ -28,54 +33,158 @@ namespace ShopLviv.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateOrder(string fullName, string phone, string citySearch, string warehouse, int totalSum)
+        public ActionResult CreateOrder(OrderInfo order)
         {
-            string result =
-                $"FullName: {fullName}<br/>" +
-                $"Phone: {phone}<br/>" +
-                $"City: {citySearch}<br/>" +
-                $"Sklad: {warehouse}<br/>" +
-                $"Total: {totalSum}<br/>";
-
-               SendToTelegram(fullName, phone, citySearch, warehouse, totalSum);
-
-            if (Request.Cookies["basket"] != null)
+            if (order.PaymentType == "1") // Оплата при отриманні
             {
-                var cookie = new HttpCookie("basket");
-                cookie.Expires = DateTime.Now.AddDays(-1); // минула дата → браузер видалить
-                Response.Cookies.Add(cookie);
+                order.PaymentType = "Оплата при отриманні";
+                SendToTelegram(order);
+                ClearBasket();
+                return Redirect("~/Success.html");
+            }
+            else if (order.PaymentType == "2") // Онлайн оплата (Mono)
+            {
+                Session["PendingOrder"] = order;
+                string redirectUrl = CreateMonoInvoice(order);
+                return Redirect(redirectUrl);
             }
 
-            return Redirect("~/Success.html");
+            return Content("Невідомий тип оплати");
         }
 
-        private void SendToTelegram(string fullName, string phone, string citySearch, string warehouse, int totalSum)
+        private string CreateMonoInvoice(OrderInfo order)
         {
-            string botToken = "8585061696:AAEZTtBenXJ-rw3ymHXRneJhJ5SYFLSB9bc";
-            string chatId = "-4996028802";
+            var client = new HttpClient();
+            client.DefaultRequestHeaders.Add("X-Token", AppConfig.MonoApiToken);
 
-            string message =
-                "🛒 *Нове замовлення*\n\n" +
-                $"👤 Імʼя: {fullName}\n" +
-                $"📞 Телефон: {phone}\n" +
-                $"🏙 Місто: {citySearch}\n" +
-                $"📦 Відділення: {warehouse}\n" +
-                $"💰 Сума: {totalSum} грн";
-
-            string url =
-                $"https://api.telegram.org/bot{botToken}/sendMessage" +
-                $"?chat_id={chatId}" +
-                $"&text={Uri.EscapeDataString(message)}" +
-                $"&parse_mode=Markdown";
-
-            using (var client = new WebClient())
+            var body = new
             {
-                client.Encoding = Encoding.UTF8;
-                client.DownloadString(url);
-            }
+                amount = order.TotalSum * 100, // копійки
+                ccy = 980,
+                merchantPaymInfo = new
+                {
+                    reference = Guid.NewGuid().ToString(),
+                    destination = "Оплата замовлення",
+                    comment = order.FullName
+                },
+                redirectUrl = "https://wav.com.ua/Success.html",
+                webHookUrl = "https://wav.com.ua/api/mono/webhook"
+            };
+
+            var json = JsonConvert.SerializeObject(body);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = client.PostAsync("https://api.monobank.ua/api/merchant/invoice/create", content).Result;
+            dynamic result = JsonConvert.DeserializeObject(response.Content.ReadAsStringAsync().Result);
+
+            return result.pageUrl;
         }
 
-        public async Task<ActionResult> Cities(string term)
+       
+        [HttpPost]
+        [Route("api/mono/webhook")]
+        public ActionResult MonoWebhook()
+        {
+            string body = new StreamReader(Request.InputStream).ReadToEnd();
+            string xSign = Request.Headers["X-Sign"];
+
+            // Отримуємо/кешуємо публічний ключ
+            if (string.IsNullOrEmpty(AppConfig.MonoPublicKeyBase64))
+                AppConfig.MonoPublicKeyBase64 = GetMonoPublicKey();
+
+            // Перевірка підпису
+            if (!VerifySignatureBouncy(body, xSign, AppConfig.MonoPublicKeyBase64))
+                return new HttpStatusCodeResult(401, "Invalid signature");
+
+            dynamic data = JsonConvert.DeserializeObject(body);
+
+            if (data.status == "success")
+            {
+                var order = (OrderInfo)Session["PendingOrder"];
+                order.PaymentType = "Онлайн оплата (Mono)";
+
+                SendToTelegram(order);
+                ClearBasket();
+            }
+
+            return new HttpStatusCodeResult(200);
+        }
+
+
+
+
+
+        private string GetMonoPublicKey()
+    {
+        var client = new HttpClient();
+        client.DefaultRequestHeaders.Add("X-Token", AppConfig.MonoApiToken);
+
+        // Відправляємо GET запит
+        var response = client.GetAsync("https://api.monobank.ua/api/merchant/pubkey").Result;
+        response.EnsureSuccessStatusCode();
+
+        var content = response.Content.ReadAsStringAsync().Result;
+
+        // Відповідь: {"pubKey":"BASE64_KEY_HERE"}
+        var json = JObject.Parse(content);
+        return json["pubKey"].ToString();
+    }
+
+
+        
+
+private bool VerifySignatureBouncy(string body, string xSignBase64, string pubKeyBase64)
+    {
+        byte[] signature = Convert.FromBase64String(xSignBase64);
+        byte[] bodyBytes = Encoding.UTF8.GetBytes(body);
+        byte[] pubKeyBytes = Convert.FromBase64String(pubKeyBase64);
+
+        // Парсимо публічний ключ
+        var keyParam = (ECPublicKeyParameters)PublicKeyFactory.CreateKey(pubKeyBytes);
+
+        var signer = SignerUtilities.GetSigner("SHA256withECDSA");
+        signer.Init(false, keyParam);
+        signer.BlockUpdate(bodyBytes, 0, bodyBytes.Length);
+
+        return signer.VerifySignature(signature);
+    }
+
+
+    private void SendToTelegram(OrderInfo order)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("🛒 *Нове замовлення*");
+        sb.AppendLine();
+        sb.AppendLine($"👤 Імʼя: {order.FullName}");
+        sb.AppendLine($"📞 Телефон: {order.Phone}");
+        sb.AppendLine($"🏙 Місто: {order.CitySearch}");
+        sb.AppendLine($"📦 Відділення: {order.Warehouse}");
+        sb.AppendLine($"💳 Тип оплати: {order.PaymentType}");
+        sb.AppendLine($"💰 Сума: {order.TotalSum} грн");
+
+        string message = sb.ToString();
+
+        string url = $"https://api.telegram.org/bot{AppConfig.TelegramBotToken}/sendMessage?chat_id={AppConfig.TelegramChatId}&text={Uri.EscapeDataString(message)}&parse_mode=Markdown";
+
+        var client = new HttpClient();
+        client.GetAsync(url).Wait();
+    }
+
+
+    private void ClearBasket()
+    {
+        if (Request.Cookies["basket"] != null)
+        {
+            var cookie = new HttpCookie("basket") { Expires = DateTime.Now.AddDays(-1) };
+            Response.Cookies.Add(cookie);
+        }
+    }
+
+
+
+
+
+    public async Task<ActionResult> Cities(string term)
         {
             var cities = await _npService.GetCitiesAsync(term);
             return Json(cities, JsonRequestBehavior.AllowGet);

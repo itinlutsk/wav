@@ -44,5 +44,16 @@ namespace ShopLviv.Core
         public List<ParamModel> Params { get; set; } = new List<ParamModel>();
     }
 
-   
+    public class OrderInfo
+    {
+        public string FullName { get; set; }
+        public string PaymentType { get; set; }
+        public string Phone { get; set; }
+        public string CitySearch { get; set; }
+        public string Warehouse { get; set; }
+        public int TotalSum { get; set; }
+    }
+
+
+
 }

@@ -304,14 +304,32 @@
                                                     <div class="checkout-section">
                                                         <p class="checkout-section-title">Спосіб оплати</p>
                                                         <div class="checkout-options">
-                                                            @*<label class="w-checkbox checkout-checkbox-field">
-                                                                    <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox"></div><input type="checkbox" id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1"><span class="checkout-checkbox-label w-form-label" for="checkbox">Онлайн</span>
-                                                                </label>*@
-                                                            <label class="w-checkbox checkout-checkbox-field">
-                                                                <div class="w-checkbox-input w-checkbox-input--inputType-custom checkout-checkbox w--redirected-checked">
-                                                                </div>
-                                                                <input type="checkbox" checked id="checkbox" name="checkbox" data-name="Checkbox" style="opacity:0;position:absolute;z-index:-1"><span class="checkout-checkbox-label w-form-label" for="checkbox">Оплата при отриманні</span>
-                                                            </label>
+                                                          
+                                                            <div class="checkout-payment-group">
+
+                                                                <label class="w-checkbox checkout-checkbox-field">
+                                                                    <input type="radio"
+                                                                           name="paymentType"
+                                                                           id="payment-cod"
+                                                                           value="1"
+                                                                           checked>
+                                                                    <span class="checkout-checkbox-label w-form-label" style="margin-left:10px">
+                                                                        Оплата при отриманні
+                                                                    </span>
+                                                                </label>
+
+                                                                <label class="w-checkbox checkout-checkbox-field" style="margin-top:10px">
+                                                                    <input type="radio"
+                                                                           name="paymentType"
+                                                                           id="payment-online"
+                                                                           value="2">
+                                                                    <span class="checkout-checkbox-label w-form-label" style="margin-left:10px">
+                                                                        Онлайн оплата
+                                                                    </span>
+                                                                </label>
+
+                                                            </div>
+
                                                         </div>
                                                     </div>
                                                     <div class="checkout-section not-padding">

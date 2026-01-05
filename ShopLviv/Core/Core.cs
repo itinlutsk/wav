@@ -7,6 +7,16 @@ using System.Web;
 
 namespace ShopLviv.Core
 {
+
+    public static class AppConfig
+    {
+        public static readonly string TelegramBotToken = "8585061696:AAEZTtBenXJ-rw3ymHXRneJhJ5SYFLSB9bc";
+        public static readonly string TelegramChatId = "-4996028802";
+
+        public static readonly string MonoApiToken = "uMWrqQENuAWiE_125KJuz32JEeNVI8CB3dt1vau9jl8s";
+        public static string MonoPublicKeyBase64; // кеш для перевірки підпису
+    }
+   
     public class SimpleUser
     {
         public string Username { get; set; }
