@@ -15,6 +15,7 @@ namespace ShopLviv.Core
 
         public static readonly string MonoApiToken = "uMWrqQENuAWiE_125KJuz32JEeNVI8CB3dt1vau9jl8s";
         public static string MonoPublicKeyBase64; // кеш для перевірки підпису
+
     }
    
     public class SimpleUser

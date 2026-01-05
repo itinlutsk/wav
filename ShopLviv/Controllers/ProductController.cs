@@ -33,8 +33,18 @@ namespace ShopLviv.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateOrder(OrderInfo order)
+        public ActionResult CreateOrder(string fullName, string paymentType, string phone, string citySearch, string warehouse, int totalSum)
         {
+            OrderInfo order = new OrderInfo
+            {
+                FullName = fullName,
+                PaymentType = paymentType,
+                Phone = phone,
+                CitySearch = citySearch,
+                Warehouse = warehouse,
+                TotalSum = totalSum
+            };
+
             if (order.PaymentType == "1") // Оплата при отриманні
             {
                 order.PaymentType = "Оплата при отриманні";
@@ -77,6 +87,7 @@ namespace ShopLviv.Controllers
             var client = new HttpClient();
             client.DefaultRequestHeaders.Add("X-Token", AppConfig.MonoApiToken);
 
+           
             var body = new
             {
                 amount = order.TotalSum * 100, // копійки
@@ -131,11 +142,8 @@ namespace ShopLviv.Controllers
         }
 
 
-
-
-
         private string GetMonoPublicKey()
-    {
+        {
         var client = new HttpClient();
         client.DefaultRequestHeaders.Add("X-Token", AppConfig.MonoApiToken);
 
@@ -150,10 +158,8 @@ namespace ShopLviv.Controllers
         return json["pubKey"].ToString();
     }
 
-
-        
-
-private bool VerifySignatureBouncy(string body, string xSignBase64, string pubKeyBase64)
+       
+        private bool VerifySignatureBouncy(string body, string xSignBase64, string pubKeyBase64)
     {
         byte[] signature = Convert.FromBase64String(xSignBase64);
         byte[] bodyBytes = Encoding.UTF8.GetBytes(body);
@@ -214,7 +220,6 @@ private bool VerifySignatureBouncy(string body, string xSignBase64, string pubKe
             var client = new HttpClient();
             client.GetAsync(url).Wait();
         }
-
 
 
         private void ClearBasket()

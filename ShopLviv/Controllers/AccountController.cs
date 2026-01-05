@@ -22,7 +22,9 @@ namespace ShopLviv.Controllers
 
         public AccountController()
         {
+
         }
+
         [HttpGet]
         public ActionResult Login()
         { 
@@ -53,7 +55,7 @@ namespace ShopLviv.Controllers
 
         public ActionResult Logout()
         {
-            Session.Clear(); // або Session.Abandon()
+            Session.Clear();
             return RedirectToAction("Login", "Account");
         }
 

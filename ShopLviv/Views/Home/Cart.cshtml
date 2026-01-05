@@ -1,5 +1,6 @@
 ﻿@using ShopLviv.Core
 @using System.Text.RegularExpressions;
+@model ShopLviv.Core.OrderInfo
 @{
 
     Layout = null;
@@ -304,7 +305,7 @@
                                                     <div class="checkout-section">
                                                         <p class="checkout-section-title">Спосіб оплати</p>
                                                         <div class="checkout-options">
-                                                          
+
                                                             <div class="checkout-payment-group">
 
                                                                 <label class="w-checkbox checkout-checkbox-field">
@@ -1536,13 +1537,13 @@
 
                         data.forEach(item => {
                             $list.append(`
-                                        <div class="link-city"
-                                             role="button"
-                                             tabindex="0"
-                                             data-city-ref="${item.Ref}">
-                                          ${item.Name}
-                                        </div>
-                                      `);
+                                            <div class="link-city"
+                                                 role="button"
+                                                 tabindex="0"
+                                                 data-city-ref="${item.Ref}">
+                                              ${item.Name}
+                                            </div>
+                                          `);
                         });
 
                         // ⬅️ padding зʼявляється ТІЛЬКИ коли є результати
@@ -1605,10 +1606,10 @@
                             'Відділення';
 
                         $warehouse.append(`
-                                      <option value="${label}">
-                                        ${label}
-                                      </option>
-                                    `);
+                                          <option value="${label}">
+                                            ${label}
+                                          </option>
+                                        `);
                     });
 
                     $warehouse.prop('disabled', false);
@@ -1631,7 +1632,7 @@
         });
     </script>
 
-    
+
 
 
 </body>
