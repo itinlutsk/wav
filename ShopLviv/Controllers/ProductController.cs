@@ -52,6 +52,26 @@ namespace ShopLviv.Controllers
             return Content("Невідомий тип оплати");
         }
 
+        private List<BasketItem> GetBasketItems()
+        {
+            var cookieValue = Request.Cookies?["basket"]?.Value;
+
+            if (string.IsNullOrEmpty(cookieValue))
+                return new List<BasketItem>();
+
+            try
+            {
+                var json = Uri.UnescapeDataString(cookieValue);
+                return JsonConvert.DeserializeObject<List<BasketItem>>(json)
+                       ?? new List<BasketItem>();
+            }
+            catch
+            {
+                return new List<BasketItem>();
+            }
+        }
+
+
         private string CreateMonoInvoice(OrderInfo order)
         {
             var client = new HttpClient();
@@ -150,28 +170,54 @@ private bool VerifySignatureBouncy(string body, string xSignBase64, string pubKe
     }
 
 
-    private void SendToTelegram(OrderInfo order)
-    {
-        var sb = new StringBuilder();
-        sb.AppendLine("🛒 *Нове замовлення*");
-        sb.AppendLine();
-        sb.AppendLine($"👤 Імʼя: {order.FullName}");
-        sb.AppendLine($"📞 Телефон: {order.Phone}");
-        sb.AppendLine($"🏙 Місто: {order.CitySearch}");
-        sb.AppendLine($"📦 Відділення: {order.Warehouse}");
-        sb.AppendLine($"💳 Тип оплати: {order.PaymentType}");
-        sb.AppendLine($"💰 Сума: {order.TotalSum} грн");
+        private void SendToTelegram(OrderInfo order)
+        {
+            var items = GetBasketItems();
 
-        string message = sb.ToString();
+            var sb = new StringBuilder();
 
-        string url = $"https://api.telegram.org/bot{AppConfig.TelegramBotToken}/sendMessage?chat_id={AppConfig.TelegramChatId}&text={Uri.EscapeDataString(message)}&parse_mode=Markdown";
+            sb.AppendLine("🛒 *Нове замовлення*");
+            sb.AppendLine();
 
-        var client = new HttpClient();
-        client.GetAsync(url).Wait();
-    }
+            sb.AppendLine($"👤 Імʼя: {order.FullName}");
+            sb.AppendLine($"📞 Телефон: {order.Phone}");
+            sb.AppendLine($"🏙 Місто: {order.CitySearch}");
+            sb.AppendLine($"📦 Відділення: {order.Warehouse}");
+            sb.AppendLine($"💳 Тип оплати: {order.PaymentType}");
+            sb.AppendLine();
+
+            sb.AppendLine("📋 *Товари:*");
+
+            int calculatedTotal = 0;
+
+            foreach (var item in items)
+            {
+                int itemSum = item.Price * item.Count;
+                calculatedTotal += itemSum;
+
+                sb.AppendLine(
+                    $"• {item.Name} ({item.Size}) × {item.Count} = {itemSum} грн"
+                );
+            }
+
+            sb.AppendLine();
+            sb.AppendLine($"💰 *Разом:* {order.TotalSum} грн");
+
+            string message = sb.ToString();
+
+            string url =
+                $"https://api.telegram.org/bot{AppConfig.TelegramBotToken}/sendMessage" +
+                $"?chat_id={AppConfig.TelegramChatId}" +
+                $"&text={Uri.EscapeDataString(message)}" +
+                $"&parse_mode=Markdown";
+
+            var client = new HttpClient();
+            client.GetAsync(url).Wait();
+        }
 
 
-    private void ClearBasket()
+
+        private void ClearBasket()
     {
         if (Request.Cookies["basket"] != null)
         {
