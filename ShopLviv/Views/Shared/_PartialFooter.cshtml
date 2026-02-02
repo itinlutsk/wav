@@ -22,15 +22,7 @@
                     </a>
                     <div class="footer-nav-columns">
                         <div class="footer-column">
-                            <p class="footer-column-title">Навігація</p>
-                            <a href="/" class="footer-link">ГОЛОВНА</a>
-                            <a href="/Catalog/Index/2" class="footer-link">КАТАЛОГ</a>
-                            <a href="/Home/Index#About" class="footer-link">ПРО НАС</a>
-                            <a href="/Home/Delivery" class="footer-link">ДОСТАВКА</a>
-                           
-                            
-                        </div>
-                        <div class="footer-column">
+
                             <p class="footer-column-title">Категорії</p>
                             @{
                                 var sortedCategories = ViewBag.Categories as List<CategoryInfo>;
@@ -39,6 +31,25 @@
                             {
                                 <a href="/Catalog/Index/@cat.Id" class="footer-link">@cat.Name.ToUpper()</a>
                             }
+
+                            <p class="footer-column-title">Навігація</p>
+                            <a href="/" class="footer-link">ГОЛОВНА</a>
+                            <a href="/Catalog/Index/2" class="footer-link">КАТАЛОГ</a>
+                            <a href="/#About" class="footer-link">ПРО НАС</a>
+                            <a href="/Delivery" class="footer-link">ДОСТАВКА</a>
+                            
+
+
+                        </div>
+                        <div class="footer-column">
+                            <a href="/Returns" class="footer-link">УМОВИ ПОВЕРНЕННЯ</a>
+                            <a href="/Shipping" class="footer-link">ОПЛАТА ТА ДОСТАВКА</a>
+                            <a href="/Policy" class="footer-link">ПОЛІТИКА КОНФІДЕНЦІЙНОСТІ</a>
+                            <a href="/Cookies" class="footer-link">ПОЛІТИКА COOKIES</a>
+                            <a href="/Payment" class="footer-link">БЕЗПЕКА ПЛАТЕЖІВ</a>
+                            <a href="/Contacts" class="footer-link">РЕКВІЗИТИ</a>
+                            <a href="/Terms" class="footer-link">ДОГОВІР ОФЕРТИ</a>
+
                         </div>
                     </div>
                 </div>

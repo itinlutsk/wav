@@ -248,6 +248,7 @@
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include="Data\products.json" />
     <Content Include="Data\users.json" />
+    <Content Include="Pdf\wav.pdf" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -1796,11 +1797,19 @@
     <Content Include="Views\Shared\_PartialFooterScript.cshtml" />
     <Content Include="Views\Home\Cart.cshtml" />
     <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Home\Povernennia.cshtml" />
+    <Content Include="Views\Home\Info.cshtml" />
+    <Content Include="Views\Home\PrivacyPolicy.cshtml" />
+    <Content Include="Views\Home\Cookies.cshtml" />
+    <Content Include="Views\Home\PaymentsSecurity.cshtml" />
+    <Content Include="Views\Home\Contacts.cshtml" />
+    <Content Include="Views\Home\Terms.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Images\Blog\" />
     <Folder Include="Images\Product\" />
+    <Folder Include="Servises\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />

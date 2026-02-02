@@ -30,6 +30,25 @@ namespace ShopLviv.Core
     }
 
 
+    public class ProductsRoot
+    {
+        public List<ProductDto> Offer { get; set; }
+    }
+
+    public class SizeToggleDto
+    {
+        public string Guid { get; set; }
+        public string Size { get; set; }
+        public bool Value { get; set; }
+    }
+    public class ProductSize 
+    {
+        public bool XS { get; set; } = true;
+        public bool S { get; set; } = true;
+        public bool M { get; set; } = true;
+        public bool L { get; set; } = true;
+        public bool XL { get; set; } = true;
+    }
 
 
     public class ProductDto
@@ -41,6 +60,8 @@ namespace ShopLviv.Core
         public string CategoryName { get; set; }
         public int Price { get; set; }
         public WavModelParam Wav { get; set; }
+
+        public ProductSize Sizes { get; set; }
 
         public static IEnumerable<ProductDto> RandomItems(int count = 4)
         {
@@ -102,7 +123,16 @@ namespace ShopLviv.Core
                         Param = item.wav?.Param?.ToString(),
                         Height = item.wav?.Height?.ToString(),
                         Size = item.wav?.Size?.ToString()
+                    },
+                    Sizes = new ProductSize
+                    {
+                        XS = item.sizes?.XS != "false",
+                        S = item.sizes?.S != "false",
+                        M = item.sizes?.M != "false",
+                        L = item.sizes?.L != "false",
+                        XL = item.sizes?.XL != "false"
                     }
+
                 });
             }
 
@@ -174,6 +204,14 @@ namespace ShopLviv.Core
                         Param = item.wav?.Param?.ToString(),
                         Height = item.wav?.Height?.ToString(),
                         Size = item.wav?.Size?.ToString()
+                    },
+                    Sizes = new ProductSize
+                    {
+                        XS = item.sizes?.XS != "false",
+                        S = item.sizes?.S != "false",
+                        M = item.sizes?.M != "false",
+                        L = item.sizes?.L != "false",
+                        XL = item.sizes?.XL != "false"
                     }
                 };
             }
@@ -246,6 +284,14 @@ namespace ShopLviv.Core
                             Param = item.wav?.Param?.ToString(),
                             Height = item.wav?.Height?.ToString(),
                             Size = item.wav?.Size?.ToString()
+                        },
+                        Sizes = new ProductSize
+                        {
+                            XS = item.sizes?.XS != "false",
+                            S = item.sizes?.S != "false",
+                            M = item.sizes?.M != "false",
+                            L = item.sizes?.L != "false",
+                            XL = item.sizes?.XL != "false"
                         }
                     });
                 }

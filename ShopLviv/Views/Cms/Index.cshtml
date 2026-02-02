@@ -6,117 +6,229 @@
 
 }
 
+
+@Html.AntiForgeryToken()
+
 <div class="content-wrapper">
     <!-- Content -->
     <div class="container-xxl flex-grow-1 container-p-y" style="width: auto !important; min-width: 90% !important">
 
-       
-            <!-- Product List Table -->
-            <div class="card">
 
-                <div class="card-datatable p-5">
+        <!-- Product List Table -->
+        <div class="card">
 
-                    <div class="d-md-flex justify-content-between align-items-center dt-layout-end col-md-auto ms-auto gap-md-2 gap-0 mt-0">
-                        <div class="dt-buttons btn-group flex-wrap mb-md-0 mb-6">
-                            <form method="get">
-                                <select name="categoryId" class="form-select w-auto d-inline-block me-2" onchange="this.form.submit()">
-                                    <option value="">Всі категорії</option>
-                                    @{
-                                        var sortedCategories = ViewBag.Categories as List<CategoryInfo>;
-                                    }
-                                    @foreach (var cat in sortedCategories)
+            <div class="card-datatable p-5">
+
+                <div class="d-md-flex justify-content-between align-items-center dt-layout-end col-md-auto ms-auto gap-md-2 gap-0 mt-0">
+                    <div class="dt-buttons btn-group flex-wrap mb-md-0 mb-6">
+                        <form method="get">
+                            <select name="categoryId" class="form-select w-auto d-inline-block me-2" onchange="this.form.submit()">
+                                <option value="">Всі категорії</option>
+                                @{
+                                    var sortedCategories = ViewBag.Categories as List<CategoryInfo>;
+                                }
+                                @foreach (var cat in sortedCategories)
+                                {
+                                    if (cat.FullName.Contains("/"))
                                     {
-                                        if (cat.FullName.Contains("/"))
-                                        {
-                                            // Підраховуємо глибину вкладеності
-                                            var depth = cat.FullName.Count(c => c == '/');
-                                            var prefix = new string('–', depth); // Наприклад: "–" або "––"
-                                            <option value="@cat.Id">@prefix @cat.FullName</option>
-                                        }
-                                        else
-                                        {
-                                            <option value="@cat.Id">🧩 @cat.FullName</option>
-                                        }
+                                        // Підраховуємо глибину вкладеності
+                                        var depth = cat.FullName.Count(c => c == '/');
+                                        var prefix = new string('–', depth); // Наприклад: "–" або "––"
+                                        <option value="@cat.Id">@prefix @cat.FullName</option>
                                     }
-                                </select>
-                            </form>
+                                    else
+                                    {
+                                        <option value="@cat.Id">🧩 @cat.FullName</option>
+                                    }
+                                }
+                            </select>
+                        </form>
 
-                        </div>
-                        <div class="dt-buttons btn-group flex-wrap mb-md-0 mb-6">
-                            <a href="/Cms/Index" class="btn add-new btn-primary" tabindex="0" aria-controls="DataTables_Table_0" type="button">
-                                <span>
-                                    <i class="icon-base ti tabler-adjustments-x me-0 me-sm-1 icon-16px"></i>
-                                    @*<span class="d-none d-sm-inline-block">Очистити</span>*@
-                                </span>
-                            </a>
-                              <a href="/Cms/AddProduct" class="btn add-new btn-primary" tabindex="0" aria-controls="DataTables_Table_0" type="button">
-                                <span>
-                                    <i class="icon-base ti tabler-plus me-0 me-sm-1 icon-16px"></i>
-                                    @*<span class="d-none d-sm-inline-block">Додати позицію</span>*@
-                                </span>
-                            </a>
-                        </div>
+                    </div>
+                    <div class="dt-buttons btn-group flex-wrap mb-md-0 mb-6">
+                        <a href="/Cms/Index" class="btn add-new btn-primary" tabindex="0" aria-controls="DataTables_Table_0" type="button">
+                            <span>
+                                <i class="icon-base ti tabler-adjustments-x me-0 me-sm-1 icon-16px"></i>
+                                @*<span class="d-none d-sm-inline-block">Очистити</span>*@
+                            </span>
+                        </a>
+                        <a href="/Cms/AddProduct" class="btn add-new btn-primary" tabindex="0" aria-controls="DataTables_Table_0" type="button">
+                            <span>
+                                <i class="icon-base ti tabler-plus me-0 me-sm-1 icon-16px"></i>
+                                @*<span class="d-none d-sm-inline-block">Додати позицію</span>*@
+                            </span>
+                        </a>
                     </div>
                 </div>
+            </div>
 
-                <table class="datatables-products table">
-                    <thead>
+            <table class="datatables-products table">
+                <thead>
+                    <tr>
+                        <th>Фото</th>
+                        <th>Назва</th>
+
+                        <th>Розмір</th>
+
+
+                        <th>Вартість</th>
+                        <th>Дія</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model)
+                    {
                         <tr>
-                            <th>Фото</th>
-                            <th>Назва</th>
-                            
+                            <td>
+                                @{
+                                    var profileImagePath = "~/Images/Products/" + product.Guid + "/1.png";
 
-                           
-                            <th>Вартість</th>
-                            <th>Дія</th>
+                                    var defaultImagePath = "~/Template/site/assets/img/no.jpg";
+                                    var fileExists = System.IO.File.Exists(Server.MapPath(profileImagePath));
+
+
+
+                                }
+
+
+                                <img src="@Url.Content(fileExists ? profileImagePath : defaultImagePath)" alt="@product.Name" width="auto" height="100" />
+                            </td>
+                            @{
+                                string pdfPath = Server.MapPath("~/Pdf/" + product.Guid + ".pdf");
+                                bool hasPdf = System.IO.File.Exists(pdfPath);
+                            }
+                        <td>
+                            <a href="/Cms/EditProduct/@product.Guid">
+                                @product.Name
+                            </a>
+
+                            @if (hasPdf)
+                            {
+                                <a href="/Pdf/@(product.Guid).pdf"
+                                   target="_blank"
+                                   title="Відкрити PDF"
+                                   style="margin-left:8px;">
+                                    <i class="icon-base ti tabler-pdf"></i>
+                                </a>
+                                
+                            }
+                        </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button"
+                                            class="btn p-0 dropdown-toggle hide-arrow"
+                                            data-bs-toggle="dropdown">
+                                        <i class="icon-base ti tabler-dots-vertical"></i>
+                                    </button>
+
+                                    <div class="dropdown-menu p-2">
+
+                                        <label class="dropdown-item">
+                                            <input type="checkbox"
+                                                   class="form-check-input me-2 size-checkbox"
+                                                   data-guid="@product.Guid"
+                                                   data-size="XS"
+                                                   @(product.Sizes.XS ? "checked" : "") />
+                                            XS
+                                        </label>
+
+                                        <label class="dropdown-item">
+                                            <input type="checkbox"
+                                                   class="form-check-input me-2 size-checkbox"
+                                                   data-guid="@product.Guid"
+                                                   data-size="S"
+                                                   @(product.Sizes.S ? "checked" : "") />
+                                            S
+                                        </label>
+
+                                        <label class="dropdown-item">
+                                            <input type="checkbox"
+                                                   class="form-check-input me-2 size-checkbox"
+                                                   data-guid="@product.Guid"
+                                                   data-size="M"
+                                                   @(product.Sizes.M ? "checked" : "") />
+                                            M
+                                        </label>
+
+                                        <label class="dropdown-item">
+                                            <input type="checkbox"
+                                                   class="form-check-input me-2 size-checkbox"
+                                                   data-guid="@product.Guid"
+                                                   data-size="L"
+                                                   @(product.Sizes.L ? "checked" : "") />
+                                            L
+                                        </label>
+
+                                        <label class="dropdown-item">
+                                            <input type="checkbox"
+                                                   class="form-check-input me-2 size-checkbox"
+                                                   data-guid="@product.Guid"
+                                                   data-size="XL"
+                                                   @(product.Sizes.XL ? "checked" : "") />
+                                            XL
+                                        </label>
+
+                                    </div>
+                                </div>
+                            </td>
+
+
+                            <td>
+
+                                <p class="mb-0">
+                                    @String.Format("{0:N0} грн", Convert.ToInt32(product.Price))
+                                </p>
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="icon-base ti tabler-dots-vertical"></i>
+                                    </button>
+                                    <div class="dropdown-menu" style="">
+                                        <a class="dropdown-item waves-effect" href="/Cms/EditProduct/@product.Guid"><i class="icon-base ti tabler-pencil me-1"></i> Edit</a>
+                                        <a class="dropdown-item waves-effect" href="/Cms/DeleteProduct/@product.Guid"><i class="icon-base ti tabler-trash me-1"></i> Delete</a>
+                                        
+                                        @{
+                                            pdfPath = Server.MapPath("~/Pdf/" + product.Guid + ".pdf");
+                                            hasPdf = System.IO.File.Exists(pdfPath);
+                                        }
+
+                                        @if (hasPdf)
+                                        {
+                                            <a class="dropdown-item" href="/Cms/DeletePdf?productGuid=@product.Guid">
+                                                <i class="icon-base ti tabler-http-delete me-1"></i> Delete PDF
+                                            </a>
+                                        }
+                                        else
+                                        { 
+                                    <a class="dropdown-item waves-effect" href="#" onclick="openPdfUpload('@product.Guid')">
+                                        <i class="icon-base ti tabler-upload me-1"></i> Upload PDF
+                                    </a>
+                                        }
+
+
+
+                                            <form id="pdfUploadForm"
+                                                  method="post"
+                                                  enctype="multipart/form-data"
+                                                  action="/Cms/UploadPdf"
+                                                  style="display:none">
+
+                                                <input type="hidden" name="productGuid" id="pdfProductGuid" />
+                                                <input type="file" name="pdfFile" id="pdfFile" accept="application/pdf" />
+                                            </form>
+                                        </div>
+                                </div>
+                            </td>
 
                         </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var product in Model)
-                        {
-                            <tr>
-                                <td>
-                                    @{
-                                        var profileImagePath = "~/Images/Products/" + product.Guid + "/1.png";
+                    }
+                </tbody>
 
-                                        var defaultImagePath = "~/Template/site/assets/img/no.jpg";
-                                        var fileExists = System.IO.File.Exists(Server.MapPath(profileImagePath));
+            </table>
+        </div>
 
-
-
-                                    }
-
-
-                                    <img src="@Url.Content(fileExists ? profileImagePath : defaultImagePath)" alt="@product.Name" width="auto" height="100" />
-                                </td>
-                                <td><a href="/Cms/EditProduct/@product.Guid">@product.Name</a></td>
-                               
-                                <td>
-
-                                    <p class="mb-0">
-                                        @String.Format("{0:N0} грн", Convert.ToInt32(product.Price))
-                                    </p>
-                                </td>
-                                <td>
-                                    <div class="dropdown">
-                                        <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">
-                                            <i class="icon-base ti tabler-dots-vertical"></i>
-                                        </button>
-                                        <div class="dropdown-menu" style="">
-                                            <a class="dropdown-item waves-effect" href="/Cms/EditProduct/@product.Guid"><i class="icon-base ti tabler-pencil me-1"></i> Edit</a>
-                                            <a class="dropdown-item waves-effect" href="/Cms/DeleteProduct/@product.Guid"><i class="icon-base ti tabler-trash me-1"></i> Delete</a>
-                                        </div>
-                                    </div>
-                                </td>
-
-                            </tr>
-                        }
-                    </tbody>
-
-                </table>
-            </div>
-        
         <div class="pagination pt-5">
             @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
             {
@@ -131,4 +243,60 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.querySelectorAll('.size-checkbox').forEach(cb => {
+        cb.addEventListener('change', function () {
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            fetch('/Cms/ToggleSize', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json; charset=utf-8'
+                },
+                body: JSON.stringify({
+                    Guid: this.dataset.guid,
+                    Size: this.dataset.size,
+                    Value: this.checked
+                })
+            });
+
+
+        });
+    });
+</script>
+<script>
+    function openPdfUpload(guid) {
+        document.getElementById("pdfProductGuid").value = guid;
+
+        const fileInput = document.getElementById("pdfFile");
+        fileInput.value = "";
+
+        fileInput.onchange = function () {
+            document.getElementById("pdfUploadForm").submit();
+        };
+
+        fileInput.click();
+    }
+</script>
+<script>
+    function deletePdf(guid) {
+        if (!confirm("Видалити PDF файл?")) return;
+
+        fetch('/Cms/DeletePdf', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: 'productGuid=' + guid
+        })
+            .then(r => {
+                if (r.ok) location.reload();
+                else alert("Помилка видалення PDF");
+            });
+    }
+</script>
+
+
 

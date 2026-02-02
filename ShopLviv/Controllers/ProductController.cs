@@ -37,6 +37,7 @@ namespace ShopLviv.Controllers
         {
             OrderInfo order = new OrderInfo
             {
+                OrderId = new Random().Next(100000, 999999),
                 FullName = fullName,
                 PaymentType = paymentType,
                 Phone = phone,
@@ -56,8 +57,16 @@ namespace ShopLviv.Controllers
             {
                 Session["PendingOrder"] = order;
                 string redirectUrl = CreateMonoInvoice(order);
+
+                if (string.IsNullOrWhiteSpace(redirectUrl))
+                {
+                    TempData["PaymentError"] = "Система оплати тимчасово перевантажена. Спробуйте пізніше.";
+                    return Redirect("~/404.html"); // дружнє повідомлення
+                }
+
                 return Redirect(redirectUrl);
             }
+
 
             return Content("Невідомий тип оплати");
         }
@@ -81,37 +90,91 @@ namespace ShopLviv.Controllers
             }
         }
 
-
         private string CreateMonoInvoice(OrderInfo order)
         {
-            var client = new HttpClient();
-            client.DefaultRequestHeaders.Add("X-Token", AppConfig.MonoApiToken);
-
-           
-            var body = new
+            using (var client = new HttpClient())
             {
-                amount = order.TotalSum * 100, // копійки
-                ccy = 980,
-                merchantPaymInfo = new
+                client.DefaultRequestHeaders.Add("X-Token", AppConfig.MonoApiToken);
+
+                var body = new
                 {
-                    reference = Guid.NewGuid().ToString(),
-                    destination = "Оплата замовлення",
-                    comment = order.FullName
-                },
-                redirectUrl = "https://wav.com.ua/Success.html",
-                webHookUrl = "https://wav.com.ua/api/mono/webhook"
-            };
+                    amount = (int)order.TotalSum * 100,
+                    ccy = 980,
+                    merchantPaymInfo = new
+                    {
+                        reference = $"order_{order.OrderId}",
+                        destination = "Оплата замовлення " + order.OrderId,
+                        comment = order.FullName
+                    },
+                    redirectUrl = "https://wav.com.ua/Success.html",
+                    webHookUrl = "https://wav.com.ua/api/mono/webhook"
+                };
 
-            var json = JsonConvert.SerializeObject(body);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var json = JsonConvert.SerializeObject(body);
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = client.PostAsync("https://api.monobank.ua/api/merchant/invoice/create", content).Result;
-            dynamic result = JsonConvert.DeserializeObject(response.Content.ReadAsStringAsync().Result);
+                var response = client.PostAsync(
+                    "https://api.monobank.ua/api/merchant/invoice/create",
+                    content
+                ).Result;
 
-            return result.pageUrl;
+                var responseText = response.Content.ReadAsStringAsync().Result;
+
+                var logPath = System.Web.Hosting.HostingEnvironment.MapPath("~/App_Data/MonoResponse.txt");
+
+                if (!string.IsNullOrEmpty(logPath))
+                {
+                    System.IO.File.AppendAllText(logPath, responseText + Environment.NewLine);
+                }
+
+                dynamic result = JsonConvert.DeserializeObject(responseText);
+
+                // Перевірка на помилку або null
+                if (!response.IsSuccessStatusCode || result.invoiceUrl == null)
+                {
+                    // Повертаємо null, контролер обробить редірект
+                    return null;
+                }
+
+                return result.invoiceUrl;
+            }
         }
 
-       
+
+
+
+        //private string CreateMonoInvoice(OrderInfo order)
+        //{
+        //    var client = new HttpClient();
+        //    client.DefaultRequestHeaders.Add("X-Token", AppConfig.MonoApiToken);
+
+
+        //    var body = new
+        //    {
+        //        amount = order.TotalSum * 100, // копійки
+        //        ccy = 980,
+
+
+        //        merchantPaymInfo = new
+        //        {
+        //            reference = $"order_{order.OrderId}",
+        //            destination = "Оплата замовлення " + order.OrderId,
+        //            comment = order.FullName
+        //        },
+        //        redirectUrl = "https://wav.com.ua/Success.html",
+        //        webHookUrl = "https://wav.com.ua/api/mono/webhook"
+        //    };
+
+        //    var json = JsonConvert.SerializeObject(body);
+        //    var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+        //    var response = client.PostAsync("https://api.monobank.ua/api/merchant/invoice/create", content).Result;
+        //    dynamic result = JsonConvert.DeserializeObject(response.Content.ReadAsStringAsync().Result);
+
+        //    return result.invoiceUrl;
+        //}
+
+
         [HttpPost]
         [Route("api/mono/webhook")]
         public ActionResult MonoWebhook()
@@ -181,10 +244,12 @@ namespace ShopLviv.Controllers
             var items = GetBasketItems();
 
             var sb = new StringBuilder();
+            DateTime now = DateTime.Now;
 
-            sb.AppendLine("🛒 *Нове замовлення*");
+            sb.AppendLine("🛒 Замовлення №" + order.OrderId );
             sb.AppendLine();
 
+            sb.AppendLine($"📅 Дата: {now}");
             sb.AppendLine($"👤 Імʼя: {order.FullName}");
             sb.AppendLine($"📞 Телефон: {order.Phone}");
             sb.AppendLine($"🏙 Місто: {order.CitySearch}");
@@ -263,14 +328,27 @@ namespace ShopLviv.Controllers
 
             string folder = Server.MapPath($"~/Images/Products/{id}/");
 
+            //var photos = Directory.Exists(folder)
+            //    ? Directory.GetFiles(folder)
+            //              .Select(Path.GetFileName)
+            //              .Where(f => f.EndsWith(".png"))
+            //              .ToList()
+            //    : new List<string>();
+
+            //ViewBag.Photos = photos;
+
+            
+
             var photos = Directory.Exists(folder)
                 ? Directory.GetFiles(folder)
-                          .Select(Path.GetFileName)
-                          .Where(f => f.EndsWith(".png"))
-                          .ToList()
+                    .Select(Path.GetFileName)
+                    .Where(f => f.EndsWith(".png"))
+                    .ToList()
                 : new List<string>();
 
             ViewBag.Photos = photos;
+            ViewBag.PhotoPath = "/Images/Products/" + id + "/";
+
 
             return View(product);
         }

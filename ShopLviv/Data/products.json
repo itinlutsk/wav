@@ -1,4 +1,4 @@
-﻿{
+{
   "?xml": {
     "@version": "1.0",
     "@encoding": "UTF-8"
@@ -25,14 +25,345 @@
       "offers": {
         "offer": [
           {
-            "guid": "3fea6ca9-cc33-4a14-9b49-2fec868c0733",
-            "name": "Bodysuits long Sleeve",
-            "price": 1010,
+            "guid": "2917c394-0fb9-44c9-bf98-ae9e8202af6a",
+            "name": "фіолетовий",
+            "price": 1000,
             "categoryId": "2",
             "wav": {
               "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
               "Height": "175",
-              "Size": "M"
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": false,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "8ad83932-5dac-43dd-83d9-c2c1f4bcc5e0",
+            "name": "блакитний",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "b9464f2e-227d-4693-a87c-8d98ba1fdff3",
+            "name": "червоний",
+            "price": 1,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "2448b9be-3665-4d42-87fb-89e3973e2a4a",
+            "name": "меланж",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "315fcf38-9c80-4dd4-8121-234bc6e64b5e",
+            "name": "чорний",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "fab5e953-da39-4826-aa07-c9a8a9d53d73",
+            "name": "малина",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "c488189f-a737-410d-be70-097af7feac84",
+            "name": "малина",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "330c773f-12f5-405c-a489-c30d48a70ac3",
+            "name": "коричневий рубчик",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "f3c36210-8667-4d18-89d6-995c21866917",
+            "name": "фіолетовий",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "8e0d4bdf-5c8c-4e9a-9648-a1e2855914b4",
+            "name": "білий",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "f7f19e11-2350-4f41-8d61-77732b1901f7",
+            "name": "пісок",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "fcfd48ff-f4c3-4067-9a65-62a504ada96d",
+            "name": "темно-сірий",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": false
+            }
+          },
+          {
+            "guid": "46fab8e3-b479-46be-b322-a8a8cfa423df",
+            "name": "сірий",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "ec6e4714-6bc0-4d6c-a6e2-966fb3169a70",
+            "name": "фіолетовий лодочка",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "8153c609-5e69-438a-8845-d721de30ec2c",
+            "name": "хакі",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "5fc9b6c6-11ba-40f8-903d-6d05f38d2ef0",
+            "name": "хакі",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": false,
+              "M": false,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "dd491f4b-99c4-4264-8cd9-92c072569533",
+            "name": "білий",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "1e2cb2ea-093e-42d7-b78c-7d40199b21e9",
+            "name": "меланж",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": true,
+              "L": true,
+              "XL": true
+            }
+          },
+          {
+            "guid": "34f2ce44-0f55-4c4e-a2e1-c8153afbc485",
+            "name": "меланж",
+            "price": 1000,
+            "categoryId": "2",
+            "wav": {
+              "Param": "[{\"value\":\"90\"},{\"value\":\"65\"},{\"value\":\"98\"}]",
+              "Height": "175",
+              "Size": "S"
+            },
+            "sizes": {
+              "XS": true,
+              "S": true,
+              "M": false,
+              "L": false,
+              "XL": false
             }
           }
         ]

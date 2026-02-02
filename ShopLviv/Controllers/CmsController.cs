@@ -93,7 +93,16 @@ namespace ShopLviv.Controllers
                         Param = item.wav.Param,
                         Height = item.wav.Height,
                         Size = item.wav.Size
-                    }
+                    },
+                    Sizes = item.sizes != null ? new ProductSize
+                    {
+                        XS = item.sizes.XS != null ? (bool)item.sizes.XS : false,
+                        S = item.sizes.S != null ? (bool)item.sizes.S : false,
+                        M = item.sizes.M != null ? (bool)item.sizes.M : false,
+                        L = item.sizes.L != null ? (bool)item.sizes.L : false,
+                        XL = item.sizes.XL != null ? (bool)item.sizes.XL : false
+                    } : new ProductSize()
+
                 });
             }
 
@@ -836,6 +845,136 @@ namespace ShopLviv.Controllers
 
             return RedirectToAction("BlogList");
         }
+
+        
+        public ActionResult DeletePdf(Guid productGuid)
+        {
+            string path = Server.MapPath("~/Pdf/" + productGuid + ".pdf");
+
+            if (System.IO.File.Exists(path))
+                System.IO.File.Delete(path);
+
+            return RedirectToAction("Index");
+        }
+
+
+
+        [HttpPost]
+        public ActionResult UploadPdf(Guid productGuid, HttpPostedFileBase pdfFile)
+        {
+            if (pdfFile == null || pdfFile.ContentLength == 0)
+                return RedirectToAction("Index");
+
+            if (Path.GetExtension(pdfFile.FileName).ToLower() != ".pdf")
+                return RedirectToAction("Index");
+
+            string folderPath = Server.MapPath("~/Pdf");
+            if (!Directory.Exists(folderPath))
+                Directory.CreateDirectory(folderPath);
+
+            string filePath = Path.Combine(folderPath, productGuid + ".pdf");
+
+            pdfFile.SaveAs(filePath);
+
+            return RedirectToAction("Index");
+        }
+
+
+
+
+
+
+        [HttpPost]
+        [ValidateInput(false)]
+        
+        public ActionResult ToggleSize(string Guid, string Size, bool Value)
+        {
+            try
+            {
+                string filePath = Server.MapPath("~/Data/products.json");
+                var jsonContent = System.IO.File.ReadAllText(filePath);
+
+                dynamic raw = JsonConvert.DeserializeObject(jsonContent);
+
+                // дістаємо offers
+                JArray offers = raw.yml_catalog.shop.offers.offer as JArray;
+                if (offers == null)
+                    return new HttpStatusCodeResult(500, "Offers not found");
+
+                // шукаємо товар
+                JObject product = offers
+                    .FirstOrDefault(o => o["guid"]?.ToString() == Guid) as JObject;
+
+                if (product == null)
+                    return HttpNotFound("Product not found");
+
+                // якщо sizes нема — створюємо
+                if (product["sizes"] == null)
+                {
+                    product["sizes"] = new JObject
+                    {
+                        ["XS"] = false,
+                        ["S"] = false,
+                        ["M"] = false,
+                        ["L"] = false,
+                        ["XL"] = false
+                    };
+                }
+
+                // міняємо конкретний розмір
+                product["sizes"][Size] = Value;
+
+                // зберігаємо файл
+                string updatedJson = JsonConvert.SerializeObject(raw, Newtonsoft.Json.Formatting.Indented);
+                System.IO.File.WriteAllText(filePath, updatedJson);
+
+                return Json(true);
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult(500, ex.Message);
+            }
+        }
+
+
+
+
+        public ActionResult LoadSize()
+        {
+            string filePath = Server.MapPath("~/Data/products.json");
+
+            if (!System.IO.File.Exists(filePath))
+                return HttpNotFound("Файл продуктів не знайдено.");
+
+            // читаємо JSON
+            string jsonContent = System.IO.File.ReadAllText(filePath);
+            JObject raw = JObject.Parse(jsonContent);
+
+            // список товарів
+            JArray offers = (JArray)raw["yml_catalog"]["shop"]["offers"]["offer"];
+
+            foreach (var offer in offers)
+            { 
+               offer["sizes"] = new JObject
+                {
+                    ["XS"] = true,
+                    ["S"] = true,
+                    ["M"] = true,
+                    ["L"] = true,
+                    ["XL"] = true
+                };
+            }
+
+            
+            System.IO.File.WriteAllText(
+                filePath,
+                JsonConvert.SerializeObject(raw, Newtonsoft.Json.Formatting.Indented)
+            );
+
+            TempData["ok"] = "✔ Товар оновлено!";
+            return RedirectToAction("Index");
+        }
+
 
 
 

@@ -112,30 +112,51 @@
                                         <div class="product-size-section">
                                             <div class="product-size-head">
                                                 <p class="product-size-title">Розмірна сітка</p>
-                                                <a href="#" class="product-size-guide">Довідник розмірів</a>
+                                                @{
+                                                    string productPdfPath = Server.MapPath("~/Pdf/" + Model.Guid + ".pdf");
+                                                    bool hasProductPdf = System.IO.File.Exists(productPdfPath);
+
+                                                    string pdfUrl = hasProductPdf
+                                                        ? Url.Content("~/Pdf/" + Model.Guid + ".pdf")
+                                                        : Url.Content("~/Pdf/wav.pdf");
+                                                }
+
+                                                <a href="@pdfUrl"
+                                                   class="product-size-guide"
+                                                   target="_blank">
+                                                    Довідник розмірів
+                                                </a>
+
                                             </div>
                                             <div class="product-size-list" style="margin-top:30px !important">
-                                                <div class="wrapper-item-size active">
-                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">XS</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">S</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">M</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">L</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label" style="font-weight:bold !important; font-size:18px">XL</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
+                                                @* Створюємо список доступних розмірів *@
+                                                @{
+                                                    var sizes = new List<string>();
+                                                    if (Model.Sizes.XS)
+                                                    {
+                                                        sizes.Add("XS");
+                                                    }
+
+                                                    if (Model.Sizes.S) { sizes.Add("S"); }
+                                                    if (Model.Sizes.M) { sizes.Add("M"); }
+                                                    if (Model.Sizes.L) { sizes.Add("L"); }
+                                                    if (Model.Sizes.XL) { sizes.Add("XL"); }
+                                                }
+
+                                                @for (int i = 0; i < sizes.Count; i++)
+                                                {
+                                                    var size = sizes[i];
+                                                    <div class="wrapper-item-size @(i == 0 ? "active" : "")">
+                                                        <p class="size-label" style="font-weight:bold !important; font-size:18px">@size</p>
+                                                        <div class="size-marker"></div>
+                                                    </div>
+
+                                                   
+                                                }
                                             </div>
+
+                                          
+
                                         </div>
                                         <div class="popular-footer button-head">
                                             <a id="w-node-e4a35b97-1c9d-e5ba-e281-b93f309abe6f-c560e7f2" href="#" class="popular-button-text head-text-button">Офомити замовлення</a>
@@ -148,18 +169,22 @@
                                             </a>
                                         </div>
                                     </div>
-                                    @{
-                                        var img1 = Url.Content("~/Images/Products/" + Model.Guid + "/1.png");
-                                        var img2 = Url.Content("~/Images/Products/" + Model.Guid + "/2.png");
-                                        var img3 = Url.Content("~/Images/Products/" + Model.Guid + "/3.png");
-                                    }
+
                                     <div class="swiper myswiper2">
                                         <div class="swiper-wrapper img-prod-list2-large">
-                                            <div class="swiper-slide img-prod-slide2"><img src="@img1" loading="lazy" alt="" class="img-slider product"></div>
-                                            <div class="swiper-slide img-prod-slide2"><img src="@img2" loading="lazy" alt="" class="img-slider product"></div>
-                                            <div class="swiper-slide img-prod-slide2"><img src="@img3" loading="lazy" alt="" class="img-slider product"></div>
+
+                                            @foreach (string photo in ViewBag.Photos)
+                                            {
+                                                <div class="swiper-slide img-prod-slide2">
+                                                    <img src="@(ViewBag.PhotoPath + photo)"
+                                                         loading="lazy"
+                                                         class="img-slider product" />
+                                                </div>
+                                            }
+
                                         </div>
                                     </div>
+
                                     <div thumbsslider="" class="swiper myswiper">
                                         <div class="wrapper-nav">
                                             <div class="swiper-button-des swiper-button-prev-prod pp w-embed">
@@ -174,10 +199,22 @@
                                             </div>
                                         </div>
                                         <div class="swiper-wrapper img-prod-list2">
-                                            <div class="swiper-slide img-prod-slide-tumb"><img src="@img1" loading="lazy" alt="" class="img-slider-prew"></div>
-                                            <div class="swiper-slide img-prod-slide-tumb"><img src="@img2" loading="lazy" alt="" class="img-slider-prew"></div>
-                                            <div class="swiper-slide img-prod-slide-tumb"><img src="@img3" loading="lazy" alt="" class="img-slider-prew"></div>
+
+                                            @if (ViewBag.Photos != null && ViewBag.Photos.Count > 0)
+                                            {
+                                                foreach (string photo in ViewBag.Photos)
+                                                {
+                                                    <div class="swiper-slide img-prod-slide-tumb">
+                                                        <img src="@(ViewBag.PhotoPath + photo)"
+                                                             loading="lazy"
+                                                             alt=""
+                                                             class="img-slider-prew" />
+                                                    </div>
+                                                }
+                                            }
+
                                         </div>
+
                                     </div>
                                 </div>
                             </div>
@@ -206,6 +243,7 @@
                                 <div class="popular-grid">
                                     @foreach (var product in ViewBag.RandomProducts)
                                     {
+
                                         <div class="popular-item"
                                              data-guid="@product.Guid"
                                              data-name="@product.Name"
@@ -214,9 +252,9 @@
                                             <div class="popular-card">
 
                                                 @{
-                                                    img1 = "~/Images/Products/" + product.Guid + "/1.png";
-                                                    img2 = "~/Images/Products/" + product.Guid + "/2.png";
-                                                    img3 = "~/Images/Products/" + product.Guid + "/3.png";
+                                                    var img1 = "~/Images/Products/" + product.Guid + "/1.png";
+                                                    var img2 = "~/Images/Products/" + product.Guid + "/2.png";
+                                                    var img3 = "~/Images/Products/" + product.Guid + "/3.png";
 
                                                     var noImg = "~/Template/site/assets/img/no.jpg";
 
@@ -260,7 +298,7 @@
 
                                                 <div class="popular-info">
                                                     <div class="popular-top">
-                                                        <p class="popular-category">@product.CategoryName</p>
+                                                        <p class="popular-category">@product.Name</p>
                                                         <p class="popular-price">@product.Price uah</p>
                                                     </div>
                                                 </div>
@@ -280,29 +318,60 @@
 
                                             <!-- РОЗМІРИ ТУТ — ПІСЛЯ popular-card -->
                                             <div class="popular-sizes">
-                                                <div class="wrapper-item-size active">
-                                                    <p class="size-label">XS</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label">S</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label">M</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label">L</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label">XL</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
+                                                @{
+                                                    bool isFir = true;
+                                                }
+
+                                                @if (product.Sizes.XS)
+                                                {
+                                                    <div class="wrapper-item-size @(isFir ? "active" : "")">
+                                                        <p class="size-label">XS</p>
+                                                        <div class="size-marker"></div>
+                                                    </div>
+                                                    isFir = false;
+                                                }
+
+                                                @if (product.Sizes.S)
+                                                {
+                                                    <div class="wrapper-item-size @(isFir ? "active" : "")">
+                                                        <p class="size-label">S</p>
+                                                        <div class="size-marker"></div>
+                                                    </div>
+                                                    isFir = false;
+                                                }
+
+                                                @if (product.Sizes.M)
+                                                {
+                                                    <div class="wrapper-item-size @(isFir ? "active" : "")">
+                                                        <p class="size-label">M</p>
+                                                        <div class="size-marker"></div>
+                                                    </div>
+                                                    isFir = false;
+                                                }
+
+                                                @if (product.Sizes.L)
+                                                {
+                                                    <div class="wrapper-item-size @(isFir ? "active" : "")">
+                                                        <p class="size-label">L</p>
+                                                        <div class="size-marker"></div>
+                                                    </div>
+                                                    isFir = false;
+                                                }
+
+                                                @if (product.Sizes.XL)
+                                                {
+                                                    <div class="wrapper-item-size @(isFir ? "active" : "")">
+                                                        <p class="size-label">XL</p>
+                                                        <div class="size-marker"></div>
+                                                    </div>
+                                                    isFir = false;
+                                                }
                                             </div>
 
+
+
                                         </div>
+
                                     }
                                 </div>
                             </div>
@@ -438,20 +507,8 @@
     </script>
 
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            // шукаємо всі блоки wrapper-item-size
-            const sizeItems = document.querySelectorAll('.wrapper-item-size');
-            sizeItems.forEach(item => {
-                item.addEventListener('click', () => {
-                    // забираємо active з усіх
-                    sizeItems.forEach(el => el.classList.remove('active'));
-                    // додаємо active по кліку
-                    item.classList.add('active');
-                });
-            });
-        });
-    </script>
+
+
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const modal = document.querySelector('.addcart-modal-overlay');
@@ -572,6 +629,8 @@
 
         // Додаємо в кошик
         function addToBasket(productGuid, productName, price, size) {
+
+           
 
             let basket = getCookie("basket");
             basket = basket ? JSON.parse(basket) : [];
@@ -800,6 +859,23 @@
         });
     </script>
 
+    @Html.Partial("_PartialFooterScript")
+
+
+
+    @*<script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sizeItems = document.querySelectorAll('.wrapper-item-size');
+            sizeItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // видаляємо active з усіх
+                    sizeItems.forEach(el => el.classList.remove('active'));
+                    // додаємо active на клік
+                    item.classList.add('active');
+                });
+            });
+        });
+    </script>*@
 </body>
 </html>
 

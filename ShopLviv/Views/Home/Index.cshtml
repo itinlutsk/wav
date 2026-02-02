@@ -1,6 +1,7 @@
 ﻿@using ShopLviv.Core
+@using ShopLviv.Models
 @{
-    
+
     Layout = null;
 
 }
@@ -34,31 +35,32 @@
             object-fit: cover; /* заповнює всю картку без деформації */
             display: block;
         }
+
         .wrapper-nav.home {
-    right: 0;
-}
+            right: 0;
+        }
+
         img.img-slider.relative {
             padding-top: 70px;
         }
 
         @@media screen and (max-width: 991px) {
-  img.img-slider.relative {
-    padding-top: 0;
-  }
-}
+            img.img-slider.relative {
+                padding-top: 0;
+            }
+        }
 
-@@media screen and (max-width: 991px) {
-    .wrapper-nav {
-        margin-right: 0;
+        @@media screen and (max-width: 991px) {
+            .wrapper-nav {
+                margin-right: 0;
+            }
+        }
 
-    }
-}
-
-@@media screen and (max-width: 479px) {
-    .wrapper-nav.home {
-        inset: auto -26% 50% 2%;
-    }
-}
+        @@media screen and (max-width: 479px) {
+            .wrapper-nav.home {
+                inset: auto -26% 50% 2%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -94,9 +96,9 @@
                                     </div>
                                     <div class="swiper myswiper2 height">
                                         <div class="swiper-wrapper img-prod-list2">
-                                            <div class="swiper-slide img-prod-slide-home"><img  src="../../Template/site/images/IMG_3923.avif" loading="lazy" alt="" class="img-slider relative"></div>
-                                            <div class="swiper-slide img-prod-slide-home"><img  src="../../Template/site/images/IMG_3924.avif" loading="lazy" alt="" class="img-slider relative"></div>
-                                            <div class="swiper-slide img-prod-slide-home"><img  src="../../Template/site/images/IMG_3925.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img src="../../Template/site/images/IMG_3923.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img src="../../Template/site/images/IMG_3924.avif" loading="lazy" alt="" class="img-slider relative"></div>
+                                            <div class="swiper-slide img-prod-slide-home"><img src="../../Template/site/images/IMG_3925.avif" loading="lazy" alt="" class="img-slider relative"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -240,104 +242,135 @@
                                 <div class="popular-grid">
                                     @foreach (var product in ViewBag.RandomProducts)
                                     {
-                                        <div class="popular-item"
-                                             data-guid="@product.Guid"
-                                             data-name="@product.Name"
-                                             data-price="@product.Price">
+                                       
+                                       
+                                            <div class="popular-item"
+                                                 data-guid="@product.Guid"
+                                                 data-name="@product.Name"
+                                                 data-price="@product.Price">
+                                                
+                                                <div class="popular-card">
 
-                                            <div class="popular-card">
+                                                    @{
+                                                        var img1 = "~/Images/Products/" + product.Guid + "/1.png";
+                                                        var img2 = "~/Images/Products/" + product.Guid + "/2.png";
+                                                        var img3 = "~/Images/Products/" + product.Guid + "/3.png";
 
-                                                @{
-                                                    var img1 = "~/Images/Products/" + product.Guid + "/1.png";
-                                                    var img2 = "~/Images/Products/" + product.Guid + "/2.png";
-                                                    var img3 = "~/Images/Products/" + product.Guid + "/3.png";
+                                                        var noImg = "~/Template/site/assets/img/no.jpg";
 
-                                                    var noImg = "~/Template/site/assets/img/no.jpg";
+                                                        bool img1Exists = System.IO.File.Exists(Server.MapPath(img1));
+                                                        bool img2Exists = System.IO.File.Exists(Server.MapPath(img2));
+                                                        bool img3Exists = System.IO.File.Exists(Server.MapPath(img3));
 
-                                                    bool img1Exists = System.IO.File.Exists(Server.MapPath(img1));
-                                                    bool img2Exists = System.IO.File.Exists(Server.MapPath(img2));
-                                                    bool img3Exists = System.IO.File.Exists(Server.MapPath(img3));
-
-                                                    // srcset: беремо тільки існуючі фото
-                                                    var srcset = "";
+                                                        // srcset: беремо тільки існуючі фото
+                                                        var srcset = "";
 
 
-                                                    if (img1Exists)
-                                                    {
-                                                        srcset += Url.Content(img1) + " 580w, ";
+                                                        if (img1Exists)
+                                                        {
+                                                            srcset += Url.Content(img1) + " 580w, ";
+                                                        }
+
+                                                        if (img2Exists)
+                                                        {
+                                                            srcset += Url.Content(img2) + " 800w, ";
+                                                        }
+
+                                                        if (img3Exists)
+                                                        {
+                                                            srcset += Url.Content(img3) + " 1200w, ";
+                                                        }
+
+                                                        if (string.IsNullOrWhiteSpace(srcset))
+                                                        {
+                                                            srcset = Url.Content(noImg);
+                                                        }
+
+
                                                     }
-
-                                                    if (img2Exists)
-                                                    {
-                                                        srcset += Url.Content(img2) + " 800w, ";
-                                                    }
-
-                                                    if (img3Exists)
-                                                    {
-                                                        srcset += Url.Content(img3) + " 1200w, ";
-                                                    }
-
-                                                    if (string.IsNullOrWhiteSpace(srcset))
-                                                    {
-                                                        srcset = Url.Content(noImg);
-                                                    }
-
-
-                                                }
-
-                                                <img src="@Url.Content(img1Exists ? img1 : noImg)"
-                                                     srcset="@srcset"
-                                                     loading="lazy"
-                                                     sizes="(max-width: 580px) 100vw, 580px"
-                                                     alt="product"
-                                                     class="popular-image"  />
-
-                                                <div class="popular-info">
-                                                    <div class="popular-top">
-                                                        <p class="popular-category">@product.CategoryName</p>
-                                                        <p class="popular-price">@product.Price uah</p>
-                                                    </div>
-                                                </div>
-
-                                                <div class="popular-footer">
-                                                    <a href="/Product/Details/@product.Guid" class="popular-button-text">Переглянути</a>
-                                                    <a href="#" class="addcart w-inline-block" data-guid="@product.Guid">
-                                                        <div class="popular-icon w-embed">
-                                                            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-                                                                <path d="M9.05839 10.1185H24L21.8175 19H9.05839L5.11314 8H1"
-                                                                      stroke="currentcolor" stroke-width="1.4"></path>
-                                                            </svg>
+                                                        <img src="@Url.Content(img1Exists ? img1 : noImg)"
+                                                             srcset="@srcset"
+                                                             loading="lazy"
+                                                             sizes="(max-width: 580px) 100vw, 580px"
+                                                             alt="product"
+                                                             class="popular-image" />
+                                                    
+                                                        <div class="popular-info">
+                                                            <div class="popular-top">
+                                                                <p class="popular-category">@product.Name</p>
+                                                                <p class="popular-price">@product.Price uah</p>
+                                                            </div>
                                                         </div>
-                                                    </a>
+                                                        
+                                                        <div class="popular-footer">
+                                                            <a href="/Product/Details/@product.Guid" class="popular-button-text">Переглянути</a>
+                                                            <a href="#" class="addcart w-inline-block" data-guid="@product.Guid">
+                                                                <div class="popular-icon w-embed">
+                                                                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                                                                        <path d="M9.05839 10.1185H24L21.8175 19H9.05839L5.11314 8H1"
+                                                                              stroke="currentcolor" stroke-width="1.4"></path>
+                                                                    </svg>
+                                                                </div>
+                                                            </a>
+                                                        </div>
                                                 </div>
-                                            </div>
+                                               
+                                                    <!-- РОЗМІРИ ТУТ — ПІСЛЯ popular-card -->
+                                                    <div class="popular-sizes">
+                                                        @{
+                                                            bool isFirst = true;
+                                                        }
 
-                                            <!-- РОЗМІРИ ТУТ — ПІСЛЯ popular-card -->
-                                            <div class="popular-sizes">
-                                                <div class="wrapper-item-size active">
-                                                    <p class="size-label">XS</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label">S</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label">M</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label">L</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                                <div class="wrapper-item-size">
-                                                    <p class="size-label">XL</p>
-                                                    <div class="size-marker"></div>
-                                                </div>
-                                            </div>
+                                                        @if (product.Sizes.XS)
+                                                        {
+                                                            <div class="wrapper-item-size @(isFirst ? "active" : "")">
+                                                                <p class="size-label">XS</p>
+                                                                <div class="size-marker"></div>
+                                                            </div>
+                                                            isFirst = false;
+                                                        }
 
-                                        </div>
-                                    }
+                                                        @if (product.Sizes.S)
+                                                        {
+                                                            <div class="wrapper-item-size @(isFirst ? "active" : "")">
+                                                                <p class="size-label">S</p>
+                                                                <div class="size-marker"></div>
+                                                            </div>
+                                                            isFirst = false;
+                                                        }
+
+                                                        @if (product.Sizes.M)
+                                                        {
+                                                            <div class="wrapper-item-size @(isFirst ? "active" : "")">
+                                                                <p class="size-label">M</p>
+                                                                <div class="size-marker"></div>
+                                                            </div>
+                                                            isFirst = false;
+                                                        }
+
+                                                        @if (product.Sizes.L)
+                                                        {
+                                                            <div class="wrapper-item-size @(isFirst ? "active" : "")">
+                                                                <p class="size-label">L</p>
+                                                                <div class="size-marker"></div>
+                                                            </div>
+                                                            isFirst = false;
+                                                        }
+
+                                                        @if (product.Sizes.XL)
+                                                        {
+                                                            <div class="wrapper-item-size @(isFirst ? "active" : "")">
+                                                                <p class="size-label">XL</p>
+                                                                <div class="size-marker"></div>
+                                                            </div>
+                                                            isFirst = false;
+                                                        }
+                                                    </div>
+                                               
+
+                                            </div>
+                                        
+                                     }
                                 </div>
                             </div>
                         </div>
@@ -444,7 +477,7 @@
 
             @Html.Partial("_PartialFooter")
 
-            
+
         </main>
         <div class="style w-embed">
 
@@ -454,8 +487,8 @@
     <script src="../../Template/site/js/webflow.js" type="text/javascript"></script>
     <script src="https://cdn.prod.website-files.com/gsap/3.13.0/gsap.min.js" type="text/javascript"></script> <!--  Swiper JS  -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
-   
+
+
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             // шукаємо всі блоки wrapper-item-size

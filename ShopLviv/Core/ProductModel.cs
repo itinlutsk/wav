@@ -46,6 +46,7 @@ namespace ShopLviv.Core
 
     public class OrderInfo
     {
+        public int OrderId { get; set; }
         public string FullName { get; set; }
         public string PaymentType { get; set; }
         public string Phone { get; set; }

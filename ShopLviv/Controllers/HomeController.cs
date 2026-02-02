@@ -70,12 +70,69 @@ namespace ShopLviv.Controllers
             return View();     
         }
 
+        [Route("Delivery")]
         public ActionResult Delivery()
         {
             // Заповнюємо кошик у ViewBag
             SetBasketToViewBag();
             return View();
         }
+
+        [Route("Contacts")]
+        public ActionResult Contacts()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+
+        
+        [Route("Returns")]
+        public ActionResult Povernennia()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+
+        [Route("Policy")]
+        public ActionResult PrivacyPolicy()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+
+        [Route("Cookies")]
+        public ActionResult Cookies()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+        [Route("Payment")]
+        public ActionResult PaymentsSecurity()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+        [Route("Shipping")] 
+        public ActionResult Info()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+
+        [Route("Terms")]
+        public ActionResult Terms()
+        {
+            // Заповнюємо кошик у ViewBag
+            SetBasketToViewBag();
+            return View();
+        }
+        
 
         public ActionResult Cart()
         {
